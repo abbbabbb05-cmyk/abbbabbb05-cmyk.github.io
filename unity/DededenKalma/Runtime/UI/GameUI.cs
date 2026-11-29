@@ -298,7 +298,17 @@ namespace DededenKalma
             if (S.energy == 0) N(T("ui.notice.tired"), "warn");
         }
 
-        public void SetHint(string key) { _hint.text = T(key); }
+        public void SetHint(string key)
+        {
+            _hint.style.display = key == null ? DisplayStyle.None : DisplayStyle.Flex;
+            if (key != null) _hint.text = T(key);
+        }
+
+        public void SetHintText(string text)
+        {
+            _hint.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
+            _hint.text = text ?? "";
+        }
 
         // ------------------------------------------------------------------ Paneller
         public void OpenPanel(string title, Func<string> sub, Action<VisualElement> build, bool narrow = false)

@@ -21,6 +21,7 @@ namespace DededenKalma
         PlayerAvatar _player;
         HerdView _herd;
         FamilyView _family;
+        GuideArrow _arrow;
         DayNight _sky;
         Weather _weather;
         PointerInput _input;
@@ -76,6 +77,10 @@ namespace DededenKalma
             _family = new GameObject("Aile").AddComponent<FamilyView>();
             _family.transform.SetParent(transform, false);
             _family.Init();
+
+            _arrow = new GameObject("Rehber").AddComponent<GuideArrow>();
+            _arrow.transform.SetParent(transform, false);
+            _arrow.Init();
 
             _player = new GameObject("Oyuncu").AddComponent<PlayerAvatar>();
             _player.transform.SetParent(transform, false);
@@ -162,6 +167,7 @@ namespace DededenKalma
             _sky.SetTarget(DayNight.HourFor(s), season, snap);
             if (_lastSeasonDay != s.day) { _lastSeasonDay = s.day; _weather.Set(season, s.day); }
             _ui.Refresh();
+            if (!_busy) UpdateGuide();
             Changed?.Invoke();
             MarkDirty();
         }
@@ -194,6 +200,20 @@ namespace DededenKalma
             }
             Vector3 ground;
             if (_rig.GroundPoint(screen, out ground)) _player.WalkTo(ground, null);
+        }
+
+        /// <summary>Rehber okunu ve alt ipucunu sıradaki adıma göre günceller.</summary>
+        public void UpdateGuide()
+        {
+            var step = Guide.Next(Sim);
+            if (step.Key == null)
+            {
+                _arrow.Show(null);
+                _ui.SetHint(Guide.Enabled && !Guide.Finished(Sim.S) ? "ui.hint.tap" : null);
+                return;
+            }
+            _arrow.Show(step.Target.HasValue ? _world.Get(step.Target.Value) : null);
+            _ui.SetHintText(Loc.T(step.Key, step.Args ?? new string[0]));
         }
 
         public void OnPanelOpened() { }
@@ -254,7 +274,7 @@ namespace DededenKalma
                             var r = Sim.DoTask(t);
                             _ui.Toast(r);
                             Refresh();
-                        }, () => { _busy = false; _ui.SetHint("ui.hint.tap"); });
+                        }, () => { _busy = false; UpdateGuide(); });
                         return;
                     }
                     var res = Sim.DoTask(t);
@@ -262,7 +282,7 @@ namespace DededenKalma
                     if (t == FarmTask.Feed && Sim.Count(Species.Chicken) + Sim.Count(Species.Goose) > 0)
                         _herd.Gather(FarmLayout.Coop + new Vector3(0, 0, -2.5f), 10f, false, true);
                     _busy = false;
-                    _ui.SetHint("ui.hint.tap");
+                    UpdateGuide();
                     Refresh();
                 });
             };

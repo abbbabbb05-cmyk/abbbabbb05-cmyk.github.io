@@ -489,3 +489,16 @@ story.p2	Ev ayakta ama ahır harap, kümes eski. Kasada {0} var. İlk ineği alm
 story.p3	Her gün sınırlı enerjin var. Binalara dokunarak işleri yap, gece eve dönüp uyu. Süt akşam mandıraya gider, ay sonu faturalar gelir, kış uzundur. Aç kalan hayvan hastalanır, aşısız sürüye hastalık çabuk yayılır.	You have limited energy each day. Tap buildings to do the work, then go home to sleep. Milk goes to the dairy in the evening, bills come at month end, and winter is long. Hungry animals fall ill, and disease spreads fast in an unvaccinated herd.
 story.start	Köye taşın	Move to the village
 ui.exit.again	Çıkmak için geri tuşuna tekrar bas.	Press back again to exit.
+# --- Rehber
+ui.set.guide	İpuçları ve rehber oku	Hints and guide arrow
+guide.dayjob	Köy yolundaki tabelaya git, komşunun tarlasında gündeliğe çalış ({0}).	Go to the signpost on the village road and do a day's work on the neighbour's field ({0}).
+guide.save	İlk inek için {0} daha lazım. Eve dön ve uyu; bir sonraki pazar {1} gün sonra.	You need {0} more for your first cow. Go home and sleep; the next market is in {1} day(s).
+guide.market	Paran yetiyor! Köy yolundan ilçe pazarına git ve ilk ineğini al.	You can afford it! Take the village road to the town market and buy your first cow.
+guide.buycow	Hayvan pazarındasın: İnekler bölümünden Yerli Kara'yı satın al.	You're at the livestock market: buy a Native Black from the Cows section.
+guide.feed.buy	Yem azaldı. Yem deposuna git ve yem sipariş et.	Feed is running low. Go to the feed store and order more.
+guide.graze	Otlak açık: otlak kapısına git, sürüyü otlağa çıkar. Yemden tasarruf edersin.	The pasture is open: go to the pasture gate and take the herd out. It saves feed.
+guide.fed	Ahıra git ve hayvanları yemle.	Go to the barn and feed the animals.
+guide.milk	Ahıra git ve sağımı yap. Süt akşam mandıraya gider.	Go to the barn and do the milking. The milk goes to the dairy in the evening.
+guide.clean	Ahır kirlendi. Temizlemezsen hastalık riski artar.	The barn is dirty. If you don't clean it, disease risk rises.
+guide.chickens	Biraz para birikti: pazar gününde birkaç tavuk al, yumurta satarsın.	You've saved a bit: buy a few hens on market day and sell eggs.
+guide.sleep	Bugünlük bu kadar. Eve git ve uyu.	That's it for today. Go home and sleep.

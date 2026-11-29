@@ -588,6 +588,11 @@ namespace DededenKalma
                 sh.Add(B(T("ui.on"), () => { Settings.Shadows = true; RebuildPanel(); }, "seg-btn" + (Settings.Shadows ? " on" : "")));
                 sh.Add(B(T("ui.off"), () => { Settings.Shadows = false; RebuildPanel(); }, "seg-btn" + (!Settings.Shadows ? " on" : "")));
                 c.Add(sh);
+                c.Add(L(T("ui.set.guide"), "section-title"));
+                var gd = Div("seg");
+                gd.Add(B(T("ui.on"), () => { Guide.Enabled = true; _app.UpdateGuide(); RebuildPanel(); }, "seg-btn" + (Guide.Enabled ? " on" : "")));
+                gd.Add(B(T("ui.off"), () => { Guide.Enabled = false; _app.UpdateGuide(); RebuildPanel(); }, "seg-btn" + (!Guide.Enabled ? " on" : "")));
+                c.Add(gd);
                 c.Add(L(T("ui.set.game"), "section-title"));
                 c.Add(L(T("ui.set.autosave"), "muted"));
                 if (!_confirmReset) c.Add(Div("actions", B(T("ui.set.new"), () => { _confirmReset = true; RebuildPanel(); }, "btn danger")));
