@@ -114,7 +114,7 @@ namespace DededenKalma
         void Fences(Rect r)
         {
             var tex = Art.LoadOr("Props/cit", Placeholders.Fence);
-            const float seg = 3f;
+            const float seg = 2.4f; // çit görseli ~0,54 en-boy oranlı → ~1,3 m yükseklik
             foreach (float z in new[] { r.yMin, r.yMax })
                 for (float x = r.xMin + seg * 0.5f; x < r.xMax; x += seg)
                     Art.Billboard("Cit", tex, transform, new Vector3(x, 0, z), seg + 0.05f, 0f, true);
