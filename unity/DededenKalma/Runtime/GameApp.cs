@@ -20,6 +20,7 @@ namespace DededenKalma
         CameraRig _rig;
         PlayerAvatar _player;
         HerdView _herd;
+        FamilyView _family;
         DayNight _sky;
         Weather _weather;
         PointerInput _input;
@@ -71,6 +72,10 @@ namespace DededenKalma
             _herd = new GameObject("Suru").AddComponent<HerdView>();
             _herd.transform.SetParent(transform, false);
 
+            _family = new GameObject("Aile").AddComponent<FamilyView>();
+            _family.transform.SetParent(transform, false);
+            _family.Init();
+
             _player = new GameObject("Oyuncu").AddComponent<PlayerAvatar>();
             _player.transform.SetParent(transform, false);
             _player.Init(FarmLayout.PlayerSpawn);
@@ -110,6 +115,7 @@ namespace DededenKalma
             _rig.Tick(dt);
             _player.Tick(dt);
             _herd.Hour = _sky.Hour;
+            _family.Hour = _sky.Hour;
             _world.SetNight(_sky.Night);
             _ui.SetClock(_sky.Hour);
 
@@ -138,6 +144,7 @@ namespace DededenKalma
             var s = Sim.S;
             _world.Refresh(s);
             _herd.Sync(s);
+            _family.Sync(s);
             var season = Sim.Season;
             _sky.SetTarget(DayNight.HourFor(s), season, snap);
             if (_lastSeasonDay != s.day) { _lastSeasonDay = s.day; _weather.Set(season, s.day); }
