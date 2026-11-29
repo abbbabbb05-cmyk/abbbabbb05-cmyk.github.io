@@ -28,6 +28,7 @@ namespace DededenKalma
         bool _dirty;
         float _saveTimer;
         int _lastSeasonDay = -1;
+        float _backTime = -10f;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
@@ -98,6 +99,7 @@ namespace DededenKalma
             _input.Drag += d => _rig.Pan(d);
             _input.Zoom += f => _rig.Zoom(f);
 
+            MobileRuntime.FirstRunDefaults();
             Settings.Apply();
             Refresh(true);
             _world.SnapSnow();
@@ -110,6 +112,7 @@ namespace DededenKalma
         void Update()
         {
             float dt = Time.deltaTime;
+            if (MobileRuntime.BackPressed()) OnBack();
             _input.Enabled = !_ui.Blocking;
             _input.Update();
             _rig.Tick(dt);
@@ -124,6 +127,16 @@ namespace DededenKalma
                 _saveTimer -= Time.unscaledDeltaTime;
                 if (_saveTimer <= 0f) SaveNow();
             }
+        }
+
+        /// <summary>Android geri tuşu: paneli kapat; panel yoksa iki kez basınca çık.</summary>
+        void OnBack()
+        {
+            if (_ui.PanelOpen) { _ui.ClosePanel(); return; }
+            if (_ui.Blocking) return;
+            if (Time.unscaledTime - _backTime < 2f) { SaveNow(); Application.Quit(); return; }
+            _backTime = Time.unscaledTime;
+            _ui.Toast(Loc.T("ui.exit.again"));
         }
 
         void OnApplicationPause(bool paused) { if (paused) SaveNow(); }

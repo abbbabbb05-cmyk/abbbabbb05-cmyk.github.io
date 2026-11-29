@@ -488,3 +488,4 @@ story.p1	Şehirde kira, borç, bitmeyen mesai... Sonunda karar verdiniz: Zeynep,
 story.p2	Ev ayakta ama ahır harap, kümes eski. Kasada {0} var. İlk ineği almak için önce kendi çabanla para biriktirmen gerek.	The house still stands, but the barn is run-down and the coop is old. You have {0}. To buy your first cow you'll have to save up through your own hard work.
 story.p3	Her gün sınırlı enerjin var. Binalara dokunarak işleri yap, gece eve dönüp uyu. Süt akşam mandıraya gider, ay sonu faturalar gelir, kış uzundur. Aç kalan hayvan hastalanır, aşısız sürüye hastalık çabuk yayılır.	You have limited energy each day. Tap buildings to do the work, then go home to sleep. Milk goes to the dairy in the evening, bills come at month end, and winter is long. Hungry animals fall ill, and disease spreads fast in an unvaccinated herd.
 story.start	Köye taşın	Move to the village
+ui.exit.again	Çıkmak için geri tuşuna tekrar bas.	Press back again to exit.

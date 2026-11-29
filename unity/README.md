@@ -11,7 +11,7 @@ hayvanlar ve karakterler. Diller: Türkçe ve İngilizce.
 2. Bu repodaki `unity/DededenKalma` klasörünü projenin **`Assets`** klasörünün içine kopyala.
    Sonuç: `Assets/DededenKalma/Core`, `Assets/DededenKalma/Runtime`, `Assets/DededenKalma/Resources` ...
 3. Şablonun açtığı `SampleScene` sahnesinde **Play**'e bas. Oyun kendini otomatik kurar; sahneye bir şey eklemen gerekmez.
-4. Telefon için: **File → Build Profiles** (veya Build Settings) → Android/iOS seç → **Switch Platform**.
+4. Telefon için: **File → Build Profiles** (veya Build Settings) → Android/iOS seç → **Switch Platform**, sonra menüden **Dededen Kalma → Mobil ayarlarını uygula** (IL2CPP, ARM64, min Android 7, yatay ekran, .aab).
    Player Settings'te yönü **Landscape** yap (oyun da kendini yataya kilitler).
 
 > Konsolda "URP etkin değil" uyarısı görürsen proje Universal 3D şablonuyla açılmamış demektir.

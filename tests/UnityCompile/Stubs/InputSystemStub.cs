@@ -17,6 +17,7 @@ namespace UnityEngine.InputSystem
     using UnityEngine.InputSystem.Controls;
     using UnityEngine.InputSystem.Utilities;
     public class Touchscreen { public static Touchscreen current; public ReadOnlyArray<TouchControl> touches; }
+    public class Keyboard { public static Keyboard current; public ButtonControl escapeKey; }
     public class Mouse { public static Mouse current; public ButtonControl leftButton, rightButton; public Vector2Control position, scroll; }
 }
 #endif
