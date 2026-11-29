@@ -1,0 +1,90 @@
+{
+ "texture": "Art/Animals/tavuk_koy_parca",
+ "ppu": 2198,
+ "parts": [
+  {
+   "name": "leg_f",
+   "parent": "body",
+   "role": "leg_f",
+   "x": 795,
+   "y": 163,
+   "w": 191,
+   "h": 368,
+   "px": 136,
+   "py": 338,
+   "ox": -104,
+   "oy": -81,
+   "order": 0
+  },
+  {
+   "name": "tail",
+   "parent": "body",
+   "role": "tail",
+   "x": 23,
+   "y": 106,
+   "w": 328,
+   "h": 468,
+   "px": 260,
+   "py": 48,
+   "ox": -319,
+   "oy": 63,
+   "order": 1
+  },
+  {
+   "name": "body",
+   "parent": "",
+   "role": "body",
+   "x": 48,
+   "y": 622,
+   "w": 739,
+   "h": 549,
+   "px": 370,
+   "py": 274,
+   "ox": 50,
+   "oy": 419,
+   "order": 2
+  },
+  {
+   "name": "leg_n",
+   "parent": "body",
+   "role": "leg_n",
+   "x": 1044,
+   "y": 174,
+   "w": 182,
+   "h": 373,
+   "px": 110,
+   "py": 343,
+   "ox": 79,
+   "oy": -76,
+   "order": 3
+  },
+  {
+   "name": "wing",
+   "parent": "body",
+   "role": "wing",
+   "x": 339,
+   "y": 307,
+   "w": 475,
+   "h": 275,
+   "px": 430,
+   "py": 215,
+   "ox": 130,
+   "oy": 205,
+   "order": 4
+  },
+  {
+   "name": "head",
+   "parent": "body",
+   "role": "neck",
+   "x": 841,
+   "y": 667,
+   "w": 371,
+   "h": 526,
+   "px": 185,
+   "py": 26,
+   "ox": 289,
+   "oy": 70,
+   "order": 5
+  }
+ ]
+}
