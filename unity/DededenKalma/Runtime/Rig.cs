@@ -77,7 +77,7 @@ namespace DededenKalma
             RigDef r;
             if (Cache.TryGetValue(breedId, out r)) return r;
             string art = Art.BreedArtName(breedId);
-            r = LoadArtRig("Animals/" + art) ?? LoadSingleSprite("Animals/" + art, TargetHeight(Defs.Breed(breedId).Species)) ?? Placeholders.AnimalRig(breedId);
+            r = LoadArtRig("Art/Animals/" + art) ?? LoadSingleSprite("Art/Animals/" + art, TargetHeight(Defs.Breed(breedId).Species)) ?? Placeholders.AnimalRig(breedId);
             r.Id = breedId;
             r.BuildMeshes();
             Cache[breedId] = r;
@@ -88,7 +88,7 @@ namespace DededenKalma
         {
             RigDef r;
             if (Cache.TryGetValue("char." + id, out r)) return r;
-            r = LoadArtRig("Characters/" + id) ?? LoadSingleSprite("Characters/" + id, 1.75f) ?? Placeholders.HumanRig(id);
+            r = LoadArtRig("Art/Characters/" + id) ?? LoadSingleSprite("Art/Characters/" + id, 1.75f) ?? Placeholders.HumanRig(id);
             r.Id = "char." + id;
             r.BuildMeshes();
             Cache["char." + id] = r;

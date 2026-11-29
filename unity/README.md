@@ -27,7 +27,7 @@ Kurallar: hepsi **tek bir ChatGPT sohbetinde**, **şeffaf arka planlı PNG**. Bi
 
 | Klasör (`Resources/Art/...`) | Dosya adı | Ne |
 |---|---|---|
-| `UI` | `menu_kapak.png` | Hikâye ekranı resmi (16:9) |
+| `UI` | `menu_kapak.jpg` | Hikâye ekranı resmi (16:9) |
 | `Buildings` | `bina_ev.png` | Dededen kalma ev |
 | `Buildings` | `bina_ahir_harap.png`, `bina_ahir_onarilmis.png`, `bina_ahir_genis.png`, `bina_ahir_modern.png` | Ahırın 4 seviyesi |
 | `Buildings` | `bina_kumes_eski.png`, `bina_kumes_saglam.png`, `bina_kumes_buyuk.png` | Kümesin 3 seviyesi |
@@ -40,8 +40,8 @@ Kurallar: hepsi **tek bir ChatGPT sohbetinde**, **şeffaf arka planlı PNG**. Bi
 | `Animals` | `tavuk_koy.png`, `tavuk_ataks.png`, `tavuk_lohmann.png`, `horoz_denizli.png` | Tavuklar |
 | `Animals` | `kaz_yerli.png`, `kaz_kars.png`, `kaz_embden.png`, `kaz_toulouse.png` | Kazlar |
 | `Animals` | `kopek_sokak.png`, `kopek_karabas.png`, `kopek_akbas.png`, `kopek_kangal.png` | Köpekler |
-| `Characters` | `baba.png` | Oyuncu karakteri (tam boy, yandan) |
-| `UI` | `ikon_money.png`, `ikon_energy.png`, `ikon_feed.png`, `ikon_morale.png` | Üst şerit simgeleri |
+| `Characters` | `baba.png` (+ `baba_on.png`, `baba_arka.png`) | Oyuncu karakteri; oyunda sağa bakan yan görünüş kullanılır |
+| `UI` | `ikon_money.png`, `ikon_energy.png`, `ikon_feed.png`, `ikon_morale.png`, `ikon_milk.png`, `ikon_egg.png`, `ikon_vet.png`, `ikon_hay.png`, `ikon_pitchfork.png` | Simgeler |
 | `UI` | `balon_sick.png`, `balon_hungry.png` | Hayvan üstü durum balonları |
 
 ### Animasyon için parçalı hayvanlar
@@ -50,6 +50,15 @@ Tek parça görsel (`inek_yerlikara.png`) konunca hayvan nefes alır, yürürken
 Bacakları ayrı ayrı oynayan tam animasyon için parça sayfası gerekir: `inek_yerlikara_parca.png`
 (gövde, kafa, kulaklar, kuyruk, 4 bacak ayrı) ve onun tanımı `inek_yerlikara_rigdef.json`.
 Parça sayfasını bana gönder, JSON tanımını ben çıkarıp ekleyeceğim.
+
+### Görsel hazırlama araçları
+
+ChatGPT görselleri olduğu gibi de çalışır ama `tools/art_prep.py` kenar halesini ve kırıntıları temizler,
+kırpar, mobil için küçültür ve sayfaları (ikon seti, karakter görünüşleri) parçalara böler.
+Parçalı hayvanlar için `tools/make_rig.py` + `tools/rig_inek_yerlikara.py` örneği kukla tanımını üretir.
+
+**Şu an oyunda olan görseller:** ev, harap ahır, Yerli Kara inek (parçalı, tam animasyonlu), baba karakteri,
+9 simge, hikâye ekranı resmi.
 
 ## Oyunun yapısı
 
