@@ -1,0 +1,402 @@
+// Arayüz altyapısı (UI Toolkit, tamamen koddan kurulur): üst bilgi şeridi, yan menü, panel sistemi,
+// bildirimler ve gece geçiş perdesi. Panel içerikleri Panels.cs dosyasındadır.
+using System;
+using DededenKalma.Core;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace DededenKalma
+{
+    public sealed partial class GameUI : MonoBehaviour
+    {
+        GameApp _app;
+        UIDocument _doc;
+        VisualElement _root, _hud, _panelLayer, _toastWrap, _fade;
+        Label _toast, _fadeText;
+        IVisualElementScheduledItem _toastJob;
+
+        // HUD öğeleri
+        Label _dateTitle, _dateSub, _clock, _money, _energy, _feed, _morale;
+        VisualElement _energyFill, _feedFill, _moraleFill, _notices;
+        Label _hint;
+        Button _sleepBtn;
+
+        // Açık panel
+        Action<VisualElement> _panelBuild;
+        ScrollView _panelScroll;
+        Label _panelTitle, _panelSub;
+        Func<string> _panelSubFn;
+        public bool PanelOpen => _panelLayer != null && _panelLayer.childCount > 0;
+        public bool Blocking { get; private set; }   // hikâye, rapor, oyun sonu gibi zorunlu ekranlar
+
+        GameState S => _app.Sim.S;
+        Simulation Sim => _app.Sim;
+
+        public void Init(GameApp app)
+        {
+            _app = app;
+            gameObject.SetActive(false);
+            _doc = gameObject.AddComponent<UIDocument>();
+            var ps = ScriptableObject.CreateInstance<PanelSettings>();
+            ps.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+            ps.referenceResolution = new Vector2Int(1920, 1080);
+            ps.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+            ps.match = 0.5f;
+            ps.themeStyleSheet = Resources.Load<ThemeStyleSheet>("UI/DefaultTheme");
+            ps.clearColor = false;
+            _doc.panelSettings = ps;
+            gameObject.SetActive(true);
+            Build();
+        }
+
+        void Build()
+        {
+            var r = _doc.rootVisualElement;
+            r.Clear();
+            r.styleSheets.Clear();
+            var uss = Resources.Load<StyleSheet>("UI/Game");
+            if (uss != null) r.styleSheets.Add(uss);
+            r.pickingMode = PickingMode.Ignore;
+
+            _root = new VisualElement { name = "root", pickingMode = PickingMode.Ignore };
+            _root.AddToClassList("root");
+            _root.AddToClassList("layer");
+            var font = Resources.Load<Font>("Fonts/Nunito-SemiBold");
+            if (font != null) _root.style.unityFont = font;
+            r.Add(_root);
+
+            _hud = Layer("hud");
+            BuildHud();
+            _panelLayer = Layer("panels");
+            _toastWrap = new VisualElement { pickingMode = PickingMode.Ignore };
+            _toastWrap.AddToClassList("toast-wrap");
+            _toast = new Label();
+            _toast.AddToClassList("toast");
+            _toast.pickingMode = PickingMode.Ignore;
+            _toastWrap.Add(_toast);
+            _root.Add(_toastWrap);
+            _fade = Layer("fade");
+            _fade.AddToClassList("fade");
+            _fadeText = new Label();
+            _fadeText.AddToClassList("fade-text");
+            _fade.Add(_fadeText);
+            _fade.pickingMode = PickingMode.Ignore;
+            ApplySafeArea();
+        }
+
+        VisualElement Layer(string name)
+        {
+            var v = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
+            v.AddToClassList("layer");
+            _root.Add(v);
+            return v;
+        }
+
+        Rect _lastSafe;
+        void ApplySafeArea()
+        {
+            var panel = _root.panel;
+            var safe = Screen.safeArea;
+            _lastSafe = safe;
+            if (panel == null) return;
+            var tl = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(safe.xMin, Screen.height - safe.yMax));
+            var br = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(safe.xMax, Screen.height - safe.yMin));
+            var full = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(Screen.width, Screen.height));
+            _hud.style.left = tl.x; _hud.style.top = tl.y;
+            _hud.style.right = Mathf.Max(0, full.x - br.x); _hud.style.bottom = Mathf.Max(0, full.y - br.y);
+        }
+
+        void Update()
+        {
+            if (Screen.safeArea != _lastSafe) ApplySafeArea();
+        }
+
+        /// <summary>Ekran noktası arayüzün üstünde mi? (Dünya dokunuşlarını engellemek için)</summary>
+        public bool IsOverUI(Vector2 screenPos)
+        {
+            if (Blocking || PanelOpen) return true;
+            var panel = _root?.panel;
+            if (panel == null) return false;
+            var p = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screenPos.x, Screen.height - screenPos.y));
+            var picked = panel.Pick(p);
+            return picked != null;
+        }
+
+        /// <summary>Dil değişince bütün arayüzü yeniden kurar.</summary>
+        public void Rebuild()
+        {
+            var build = _panelBuild;
+            Build();
+            Refresh();
+            if (build != null) build(null);
+        }
+
+        // ------------------------------------------------------------------ Yardımcılar
+        public static Label L(string text, string cls = null)
+        {
+            var l = new Label(text);
+            if (cls != null) foreach (var c in cls.Split(' ')) l.AddToClassList(c);
+            return l;
+        }
+
+        public static Button B(string text, Action onClick, string cls = "btn", bool enabled = true)
+        {
+            var b = new Button(onClick) { text = text };
+            b.ClearClassList();
+            foreach (var c in cls.Split(' ')) b.AddToClassList(c);
+            b.SetEnabled(enabled);
+            return b;
+        }
+
+        public static VisualElement Div(string cls = null, params VisualElement[] kids)
+        {
+            var v = new VisualElement();
+            if (cls != null) foreach (var c in cls.Split(' ')) v.AddToClassList(c);
+            foreach (var k in kids) if (k != null) v.Add(k);
+            return v;
+        }
+
+        public static VisualElement Meter(float v, float max, string level)
+        {
+            var m = Div("meter");
+            var f = Div("meter-fill " + (level ?? ""));
+            f.style.width = new Length(Mathf.Clamp01(max > 0 ? v / max : 0) * 100f, LengthUnit.Percent);
+            m.Add(f);
+            return m;
+        }
+
+        public static string Level(float v) => v >= 60 ? "good" : v >= 30 ? "warn" : "bad";
+        static string T(string key, params string[] args) => Loc.T(key, args);
+        static string Money(float v) => Loc.Money(v);
+
+        // ------------------------------------------------------------------ HUD
+        void BuildHud()
+        {
+            var top = Div("hud-top");
+            top.pickingMode = PickingMode.Ignore;
+            var left = Div("hud-left");
+            left.pickingMode = PickingMode.Ignore;
+
+            var date = Div("card");
+            var dateRow = Div(null);
+            dateRow.style.flexDirection = FlexDirection.Row;
+            dateRow.style.alignItems = Align.Center;
+            _dateTitle = L("", "date-title");
+            _clock = L("", "clock");
+            dateRow.Add(_dateTitle); dateRow.Add(_clock);
+            date.Add(dateRow);
+            _dateSub = L("", "date-sub");
+            date.Add(_dateSub);
+            left.Add(date);
+
+            var stats = Div("card stats");
+            stats.Add(Stat("money", "hud.money", out _money, out _));
+            stats.Add(Stat("energy", "hud.energy", out _energy, out _energyFill));
+            stats.Add(Stat("feed", "hud.feed", out _feed, out _feedFill));
+            stats.Add(Stat("morale", "hud.morale", out _morale, out _moraleFill));
+            left.Add(stats);
+            top.Add(left);
+            _hud.Add(top);
+
+            var right = Div("hud-right");
+            right.Add(B(T("ui.menu.animals"), () => ShowAnimals(), "side-btn"));
+            right.Add(B(T("ui.menu.market"), () => ShowMarket(0), "side-btn"));
+            right.Add(B(T("ui.menu.build"), () => ShowBuild(), "side-btn"));
+            right.Add(B(T("ui.menu.family"), () => ShowFamily(0), "side-btn"));
+            right.Add(B(T("ui.menu.log"), () => ShowLog(), "side-btn"));
+            right.Add(B(T("ui.menu.settings"), () => ShowSettings(), "side-btn"));
+            _hud.Add(right);
+
+            var bottom = Div("hud-bottom");
+            bottom.pickingMode = PickingMode.Ignore;
+            var leftCol = Div("notices");
+            leftCol.pickingMode = PickingMode.Ignore;
+            _notices = Div(null);
+            _notices.pickingMode = PickingMode.Ignore;
+            _hint = L(T("ui.hint.tap"), "hint");
+            _hint.pickingMode = PickingMode.Ignore;
+            leftCol.Add(_notices);
+            leftCol.Add(_hint);
+            bottom.Add(leftCol);
+            _sleepBtn = B(T("ui.sleep"), () => _app.Sleep(), "sleep-btn");
+            bottom.Add(_sleepBtn);
+            _hud.Add(bottom);
+        }
+
+        VisualElement Stat(string icon, string labelKey, out Label value, out VisualElement fill)
+        {
+            var s = Div("stat");
+            var ic = Div("stat-icon");
+            ic.style.backgroundImage = new StyleBackground(Art.LoadOr("UI/ikon_" + icon, () => Placeholders.Icon(icon)));
+            s.Add(ic);
+            var col = Div(null);
+            col.Add(L(T(labelKey).ToUpperInvariant(), "stat-label"));
+            value = L("", "stat-value");
+            col.Add(value);
+            fill = null;
+            if (icon != "money")
+            {
+                var m = Div("meter");
+                fill = Div("meter-fill");
+                m.Add(fill);
+                col.Add(m);
+            }
+            s.Add(col);
+            return s;
+        }
+
+        static void SetFill(VisualElement fill, float v, float max, string level)
+        {
+            if (fill == null) return;
+            fill.style.width = new Length(Mathf.Clamp01(max > 0 ? v / max : 0) * 100f, LengthUnit.Percent);
+            fill.EnableInClassList("good", level == "good");
+            fill.EnableInClassList("warn", level == "warn");
+            fill.EnableInClassList("bad", level == "bad");
+        }
+
+        public void SetClock(float hour)
+        {
+            int h = Mathf.Clamp((int)hour, 0, 23), m = Mathf.Clamp((int)((hour - (int)hour) * 60f) / 10 * 10, 0, 50);
+            _clock.text = h.ToString("00") + ":" + m.ToString("00");
+        }
+
+        /// <summary>Durum değişince HUD'u ve açık paneli günceller (her karede değil).</summary>
+        public void Refresh()
+        {
+            if (_app == null || _app.Sim == null) return;
+            var d = Sim.Today;
+            _dateTitle.text = T("date.full", d.DayOfMonth.ToString(), Loc.K(Calendar.MonthKeys[d.Month]));
+            _dateSub.text = T("date.sub", Loc.K(Calendar.WeekdayKeys[d.Weekday]), d.Year.ToString(), Loc.K(Calendar.SeasonKeys[(int)Sim.Season]));
+            _money.text = Money(S.money);
+            _money.EnableInClassList("neg", S.money < 0);
+            _energy.text = S.energy + " / " + S.energyMax;
+            SetFill(_energyFill, S.energy, S.energyMax, S.energy <= 2 ? "bad" : null);
+            _feed.text = Loc.Number(S.feed, 0) + " kg";
+            float days = Sim.FeedDaysLeft();
+            SetFill(_feedFill, S.feed, Sim.FeedCapacity, S.animals.Count > 0 && days < 3 ? "bad" : "good");
+            _morale.text = Mathf.RoundToInt(S.morale).ToString();
+            SetFill(_moraleFill, S.morale, 100, Level(S.morale));
+            _sleepBtn.SetEnabled(!S.gameOver);
+            RefreshNotices();
+            if (_panelBuild != null && !Blocking) RebuildPanel();
+        }
+
+        void RefreshNotices()
+        {
+            _notices.Clear();
+            var d = Sim.Today;
+            void N(string text, string cls) { var n = L(text, "notice " + cls); n.pickingMode = PickingMode.Ignore; _notices.Add(n); }
+            if (Sim.Count(Species.Cow) == 0)
+                N(T("ui.notice.firstcow", Loc.M(Sim.BuyPrice(Defs.Breed("cow.yerli"), false))), "");
+            if (Sim.MarketDay) N(T(Calendar.IsVillageBazaar(d.Weekday) ? "ui.notice.market.sat" : "ui.notice.market"), "good");
+            if (Sim.KurbanSeason) N(T("ui.notice.kurban", Loc.N(Calendar.DaysToKurban(S.day))), "warn");
+            int sick = 0; foreach (var a in S.animals) if (a.IsSick) sick++;
+            if (sick > 0) N(T("ui.notice.sick", Loc.N(sick)), "bad");
+            if (S.animals.Count > 0 && Sim.FeedDaysLeft() < 3) N(T("ui.notice.feed", Loc.N(Mathf.Floor(Sim.FeedDaysLeft()))), "bad");
+            if (Sim.DaysToBill <= 3) N(T(Sim.DaysToBill == 0 ? "ui.notice.bills.today" : "ui.notice.bills", Loc.N(Sim.DaysToBill), Loc.M(Sim.MonthlyTotal)), "warn");
+            if (!Sim.GrazingOpen && Sim.HasRuminants()) N(T("ui.notice.nograze"), "warn");
+            if (S.energy == 0) N(T("ui.notice.tired"), "warn");
+        }
+
+        public void SetHint(string key) { _hint.text = T(key); }
+
+        // ------------------------------------------------------------------ Paneller
+        public void OpenPanel(string title, Func<string> sub, Action<VisualElement> build, bool narrow = false)
+        {
+            ClosePanel();
+            _panelBuild = c => { if (c == null) OpenPanel(title, sub, build, narrow); else build(c); };
+            _panelSubFn = sub;
+            var back = Div("layer backdrop");
+            back.RegisterCallback<PointerDownEvent>(e => { if (e.target == back) ClosePanel(); });
+            var sheet = Div("sheet" + (narrow ? " narrow" : ""));
+            var head = Div("sheet-head");
+            var titles = Div(null);
+            _panelTitle = L(title, "sheet-title");
+            _panelSub = L(sub != null ? sub() : "", "sheet-sub");
+            titles.Add(_panelTitle);
+            titles.Add(_panelSub);
+            head.Add(titles);
+            head.Add(B("×", ClosePanel, "close-btn"));
+            sheet.Add(head);
+            _panelScroll = new ScrollView(ScrollViewMode.Vertical);
+            _panelScroll.AddToClassList("scroll");
+            sheet.Add(_panelScroll);
+            back.Add(sheet);
+            _panelLayer.Add(back);
+            build(_panelScroll.contentContainer);
+            _app.OnPanelOpened();
+        }
+
+        void RebuildPanel()
+        {
+            if (_panelScroll == null || _panelBuild == null) return;
+            var offset = _panelScroll.scrollOffset;
+            _panelScroll.contentContainer.Clear();
+            if (_panelSubFn != null) _panelSub.text = _panelSubFn();
+            _panelBuild(_panelScroll.contentContainer);
+            _panelScroll.schedule.Execute(() => _panelScroll.scrollOffset = offset);
+        }
+
+        public void ClosePanel()
+        {
+            if (_panelLayer == null) return;
+            bool had = _panelLayer.childCount > 0;
+            _panelLayer.Clear();
+            _panelBuild = null;
+            _panelScroll = null;
+            if (had) _app.OnPanelClosed();
+        }
+
+        /// <summary>Zorunlu tam ekran kart (hikâye, rapor, oyun sonu). Kapatılınca onClose çağrılır.</summary>
+        public void OpenBlocking(VisualElement card, bool dim = true)
+        {
+            ClosePanel();
+            Blocking = true;
+            var back = Div("layer" + (dim ? " backdrop" : ""));
+            back.Add(card);
+            _panelLayer.Add(back);
+        }
+
+        public void CloseBlocking()
+        {
+            Blocking = false;
+            _panelLayer.Clear();
+            _panelBuild = null;
+        }
+
+        // ------------------------------------------------------------------ Bildirim ve perde
+        public void Toast(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            _toast.text = text;
+            _toast.AddToClassList("show");
+            _toastJob?.Pause();
+            _toastJob = _toast.schedule.Execute(() => _toast.RemoveFromClassList("show")).StartingIn(2600);
+        }
+
+        public void Toast(ActionResult r)
+        {
+            if (string.IsNullOrEmpty(r.Key)) return;
+            Toast(Loc.T(r.Key, r.Args ?? new string[0]));
+        }
+
+        /// <summary>Ekranı karartır, ortadayken mid çağrılır, sonra açılır.</summary>
+        public void FadeThrough(string text, Action mid, Action after = null)
+        {
+            _fade.pickingMode = PickingMode.Position;
+            _fadeText.text = text ?? "";
+            _fade.AddToClassList("on");
+            _fade.schedule.Execute(() =>
+            {
+                try { mid?.Invoke(); }
+                catch (Exception e) { Debug.LogException(e); }
+                _fade.schedule.Execute(() =>
+                {
+                    _fade.RemoveFromClassList("on");
+                    _fade.pickingMode = PickingMode.Ignore;
+                    after?.Invoke();
+                }).StartingIn(700);
+            }).StartingIn(650);
+        }
+    }
+}

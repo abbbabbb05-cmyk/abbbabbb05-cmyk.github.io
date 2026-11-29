@@ -1,0 +1,215 @@
+// Köy dünyasını kurar: zemin, binalar, çitler, ağaçlar, araçlar. Duruma göre (ahır seviyesi, araçlar, mevsim) günceller.
+using System.Collections.Generic;
+using DededenKalma.Core;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace DededenKalma
+{
+    public enum Spot { House, Barn, Coop, Shed, Road, Pasture, DogHouse, Field }
+
+    /// <summary>Dokunulabilir yer. Oyuncu Approach noktasına yürür, sonra ilgili menü açılır.</summary>
+    public sealed class Interactable : MonoBehaviour
+    {
+        public Spot Spot;
+        public Vector3 Approach;
+        public MeshRenderer Renderer;
+    }
+
+    public sealed class WorldView : MonoBehaviour
+    {
+        MeshRenderer _ground, _barn, _coop, _tractor, _pickup, _moto, _silo, _fieldCrop;
+        readonly List<Material> _snowMats = new List<Material>();
+        readonly List<MeshRenderer> _windy = new List<MeshRenderer>();
+        readonly Dictionary<Spot, Interactable> _spots = new Dictionary<Spot, Interactable>();
+        int _barnLevel = -1, _coopLevel = -1;
+        float _snow, _snowTarget;
+        Material _groundMat;
+        MeshRenderer _lampHouse, _lampBarn;
+
+        public Interactable Get(Spot s) { Interactable i; return _spots.TryGetValue(s, out i) ? i : null; }
+
+        public void Build()
+        {
+            BuildGround();
+            var t = transform;
+
+            // Binalar
+            var house = Art.Billboard("Ev", Art.LoadOr("Buildings/bina_ev", Placeholders.House), t, FarmLayout.House, 11f);
+            Register(house, Spot.House, FarmLayout.House + new Vector3(0.5f, 0, -2.6f));
+            _barn = Art.Billboard("Ahir", Barn(0), t, FarmLayout.Barn, 10f);
+            Register(_barn, Spot.Barn, FarmLayout.Barn + new Vector3(0, 0, -2.4f));
+            _coop = Art.Billboard("Kumes", Coop(0), t, FarmLayout.Coop, 5.2f);
+            Register(_coop, Spot.Coop, FarmLayout.Coop + new Vector3(0, 0, -2f));
+            var shed = Art.Billboard("Depo", Art.LoadOr("Buildings/bina_depo", Placeholders.Shed), t, FarmLayout.Shed, 5f);
+            Register(shed, Spot.Shed, FarmLayout.Shed + new Vector3(0, 0, -2f));
+            var dog = Art.Billboard("Kulube", Art.LoadOr("Buildings/bina_kulube", Placeholders.DogHouse), t, FarmLayout.DogHouse, 1.8f);
+            Register(dog, Spot.DogHouse, FarmLayout.DogHouse + new Vector3(0, 0, -1.4f));
+            Art.Billboard("Kuyu", Art.LoadOr("Props/kuyu", Placeholders.Well), t, FarmLayout.Well, 2.2f);
+            var sign = Art.Billboard("KoyYolu", Art.LoadOr("Props/tabela", Placeholders.Sign), t, FarmLayout.RoadSign, 1.6f);
+            Register(sign, Spot.Road, FarmLayout.RoadSign + new Vector3(-1.6f, 0, 0.4f), new Vector3(3f, 2.4f, 1f));
+            var gate = Art.Billboard("OtlakKapisi", Art.LoadOr("Props/cit", Placeholders.Fence), t, FarmLayout.PastureGate, 3f);
+            Register(gate, Spot.Pasture, FarmLayout.PastureGate + new Vector3(0.5f, 0, -1.6f), new Vector3(1f, 2.5f, 1f));
+
+            // Avlu objeleri
+            Art.Billboard("Yalak", Art.LoadOr("Props/yalak", Placeholders.Trough), t, FarmLayout.Trough, 2.6f);
+            Art.Billboard("Saman", Art.LoadOr("Props/saman", Placeholders.Haystack), t, FarmLayout.Haystack, 3.4f);
+            Art.Billboard("Bidonlar", Art.LoadOr("Props/bidon", Placeholders.MilkCans), t, FarmLayout.MilkCans, 1.5f);
+
+            // Çitler (ön ve arka sıralar; billboard olduğu için yan kenarlarda yalnızca direkler)
+            Fences(FarmLayout.BarnYard);
+            Fences(FarmLayout.CoopYard);
+            Fences(FarmLayout.Pasture);
+
+            // Ağaçlar
+            var poplar = Art.LoadOr("Props/kavak", Placeholders.Poplar);
+            for (float x = -38f; x <= 38f; x += 5.5f)
+            {
+                if (Mathf.Abs(x - 2f) < 3f) continue;
+                Tree(poplar, new Vector3(x + Random.Range(-0.8f, 0.8f), 0, FarmLayout.RoadZ - 3.5f + Random.Range(-0.6f, 0.6f)), Random.Range(2.4f, 3f));
+            }
+            for (float z = 0f; z <= 32f; z += 6f) Tree(poplar, new Vector3(-36f + Random.Range(-1f, 1f), 0, z), Random.Range(2.4f, 3f));
+            var walnut = Art.LoadOr("Props/ceviz", Placeholders.Walnut);
+            Tree(walnut, new Vector3(6.5f, 0, 16.5f), 8f);
+            Tree(walnut, new Vector3(-26f, 0, -6f), 7f);
+            Tree(walnut, new Vector3(30f, 0, -4f), 7.5f);
+            var bush = Art.LoadOr("Props/cali", Placeholders.Bush);
+            foreach (var b in new[] { new Vector3(-6f, 0, 6f), new Vector3(17.5f, 0, 9f), new Vector3(-25f, 0, 14f), new Vector3(24f, 0, 2f), new Vector3(-2f, 0, -9f), new Vector3(14f, 0, -9f) })
+                Tree(bush, b, Random.Range(1.6f, 2.4f), 0.4f);
+
+            // Araçlar ve ekinler (sahip olunca görünür)
+            _tractor = Art.Billboard("Traktor", Art.LoadOr("Props/traktor", Placeholders.Tractor), t, FarmLayout.TractorSpot, 3.4f);
+            _pickup = Art.Billboard("Pikap", Art.LoadOr("Props/pikap", Placeholders.Pickup), t, FarmLayout.PickupSpot, 4.4f);
+            _moto = Art.Billboard("Motosiklet", Art.LoadOr("Props/motor", Placeholders.Moto), t, FarmLayout.MotoSpot, 2f);
+            _silo = Art.Billboard("Silo", Art.LoadOr("Buildings/bina_silo", () => Placeholders.Well()), t, FarmLayout.Shed + new Vector3(-4.2f, 0, 0.6f), 2.4f);
+            _fieldCrop = Art.Billboard("Ekin", Art.LoadOr("Props/ekin", Placeholders.Haystack), t, FarmLayout.FieldCenter(), 4f);
+            Register(_fieldCrop, Spot.Field, FarmLayout.FieldCenter() + new Vector3(0, 0, -2f));
+
+            // Gece lambaları
+            _lampHouse = Lamp(FarmLayout.House + new Vector3(1.7f, 2.2f, -0.6f));
+            _lampBarn = Lamp(FarmLayout.Barn + new Vector3(0f, 3.4f, -0.6f));
+        }
+
+        Texture2D Barn(int level) => Art.LoadOr("Buildings/" + Art.BarnArt[level], () => Placeholders.Barn(level));
+        Texture2D Coop(int level) => Art.LoadOr("Buildings/" + Art.CoopArt[level], () => Placeholders.Coop(level));
+
+        void Register(MeshRenderer r, Spot spot, Vector3 approach, Vector3? colliderScale = null)
+        {
+            var it = r.gameObject.AddComponent<Interactable>();
+            it.Spot = spot; it.Approach = approach; it.Renderer = r;
+            var col = r.gameObject.AddComponent<BoxCollider>();
+            var cs = colliderScale ?? Vector3.one;
+            col.center = new Vector3(0f, 0.5f * cs.y, 0f);
+            col.size = new Vector3(0.9f * cs.x, 0.95f * cs.y, 0.3f);
+            _spots[spot] = it;
+        }
+
+        void Tree(Texture2D tex, Vector3 pos, float width, float wind = 1f)
+        {
+            var r = Art.Billboard("Agac", tex, transform, pos, width, wind);
+            _windy.Add(r);
+            if (!_snowMats.Contains(r.sharedMaterial)) _snowMats.Add(r.sharedMaterial);
+        }
+
+        void Fences(Rect r)
+        {
+            var tex = Art.LoadOr("Props/cit", Placeholders.Fence);
+            const float seg = 3f;
+            foreach (float z in new[] { r.yMin, r.yMax })
+                for (float x = r.xMin + seg * 0.5f; x < r.xMax; x += seg)
+                    Art.Billboard("Cit", tex, transform, new Vector3(x, 0, z), seg + 0.05f, 0f, true);
+        }
+
+        MeshRenderer Lamp(Vector3 pos)
+        {
+            var p = new Paint(64, 64);
+            p.Circle(32, 32, 14, new Color(1f, 0.85f, 0.5f), 0f, 0f);
+            for (int i = 0; i < 3; i++) p.Circle(32, 32, 18 + i * 6, new Color(1f, 0.8f, 0.4f, 0.18f), 0f, 0f);
+            var tex = p.ToTexture("PH_lamp");
+            var r = Art.Billboard("Lamba", tex, transform, pos, 0.9f, 0f, false);
+            var m = Art.CreateMaterial(tex, 0f);
+            m.SetFloat(Art.Cutoff, 0.1f);
+            r.sharedMaterial = m;
+            r.enabled = false;
+            return r;
+        }
+
+        void BuildGround()
+        {
+            var tex = Placeholders.Ground(640, FarmLayout.GroundSize, FarmLayout.GroundOrigin,
+                p => Mathf.Max(FarmLayout.DirtMask(p), FarmLayout.FieldMask(p) * 0.9f), FarmLayout.PastureMask,
+                Art.Load("Ground/cimen"), Art.Load("Ground/toprak"));
+            var go = new GameObject("Zemin");
+            go.transform.SetParent(transform, false);
+            var mf = go.AddComponent<MeshFilter>();
+            var m = new Mesh { name = "DK_Ground" };
+            float x0 = FarmLayout.GroundOrigin.x, z0 = FarmLayout.GroundOrigin.y, s = FarmLayout.GroundSize;
+            m.vertices = new[] { new Vector3(x0, 0, z0), new Vector3(x0, 0, z0 + s), new Vector3(x0 + s, 0, z0 + s), new Vector3(x0 + s, 0, z0) };
+            m.uv = new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) };
+            m.normals = new[] { Vector3.up, Vector3.up, Vector3.up, Vector3.up };
+            m.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+            m.RecalculateBounds();
+            mf.sharedMesh = m;
+            _ground = go.AddComponent<MeshRenderer>();
+            _groundMat = Art.CreateMaterial(tex, 0f);
+            _ground.sharedMaterial = _groundMat;
+            _ground.shadowCastingMode = ShadowCastingMode.Off;
+            _ground.receiveShadows = true;
+            _snowMats.Add(_groundMat);
+
+            // Zemin dokunuşları için düzlem çarpıştırıcısı yerine matematiksel düzlem kullanılır (Plane.Raycast).
+        }
+
+        /// <summary>Oyun durumuna göre görselleri günceller (seviye değişince doku değişir).</summary>
+        public void Refresh(GameState s)
+        {
+            if (_barnLevel != s.barnLevel)
+            {
+                _barnLevel = s.barnLevel;
+                var tex = Barn(s.barnLevel);
+                _barn.sharedMaterial = Art.MaterialFor(tex);
+                float w = 10f + s.barnLevel * 1.6f;
+                var r = Art.OpaqueRect(tex);
+                _barn.transform.localScale = new Vector3(w, w * r.height / Mathf.Max(1f, r.width), 1f);
+            }
+            if (_coopLevel != s.coopLevel)
+            {
+                _coopLevel = s.coopLevel;
+                var tex = Coop(s.coopLevel);
+                _coop.sharedMaterial = Art.MaterialFor(tex);
+                float w = 5.2f + s.coopLevel * 1.2f;
+                var r = Art.OpaqueRect(tex);
+                _coop.transform.localScale = new Vector3(w, w * r.height / Mathf.Max(1f, r.width), 1f);
+            }
+            _tractor.gameObject.SetActive(s.HasVehicle("tractor"));
+            _pickup.gameObject.SetActive(s.HasVehicle("pickup"));
+            _moto.gameObject.SetActive(s.HasVehicle("moto"));
+            _silo.gameObject.SetActive(s.HasEquipment("silo"));
+            _fieldCrop.gameObject.SetActive(s.HasVehicle("tractor"));
+            var season = Calendar.SeasonOf(Calendar.Of(s.day).Month);
+            _snowTarget = season == Season.Winter ? 0.85f : 0f;
+        }
+
+        public void SetNight(float night)
+        {
+            bool on = night > 0.5f;
+            if (_lampHouse.enabled != on) { _lampHouse.enabled = on; _lampBarn.enabled = on; }
+            if (on)
+            {
+                _lampHouse.sharedMaterial.SetFloat(Art.Emission, 2.2f * night);
+                _lampBarn.sharedMaterial.SetFloat(Art.Emission, 2.2f * night);
+            }
+        }
+
+        void Update()
+        {
+            if (Mathf.Abs(_snow - _snowTarget) > 0.001f)
+            {
+                _snow = Mathf.MoveTowards(_snow, _snowTarget, Time.deltaTime * 0.25f);
+                foreach (var m in _snowMats) if (m != null) m.SetFloat(Art.Snow, _snow);
+            }
+        }
+
+        public void SnapSnow() { _snow = _snowTarget; foreach (var m in _snowMats) if (m != null) m.SetFloat(Art.Snow, _snow); }
+    }
+}

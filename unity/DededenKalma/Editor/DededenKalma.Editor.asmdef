@@ -1,0 +1,19 @@
+{
+    "name": "DededenKalma.Editor",
+    "rootNamespace": "DededenKalma.EditorTools",
+    "references": [
+        "DededenKalma.Core",
+        "DededenKalma.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
