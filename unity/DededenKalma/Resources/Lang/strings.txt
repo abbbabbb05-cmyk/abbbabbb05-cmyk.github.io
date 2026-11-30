@@ -490,7 +490,7 @@ story.p3	Her gün sınırlı enerjin var. Binalara dokunarak işleri yap, gece e
 story.start	Köye taşın	Move to the village
 ui.exit.again	Çıkmak için geri tuşuna tekrar bas.	Press back again to exit.
 # --- Rehber
-ui.set.guide	İpuçları ve rehber oku	Hints and guide arrow
+ui.set.guide	İpuçları, iş işaretleri ve rehber oku	Hints, job markers and guide arrow
 guide.dayjob	Köy yolundaki tabelaya git, komşunun tarlasında gündeliğe çalış ({0}).	Go to the signpost on the village road and do a day's work on the neighbour's field ({0}).
 guide.save	İlk inek için {0} daha lazım. Eve dön ve uyu; bir sonraki pazar {1} gün sonra.	You need {0} more for your first cow. Go home and sleep; the next market is in {1} day(s).
 guide.market	Paran yetiyor! Köy yolundan ilçe pazarına git ve ilk ineğini al.	You can afford it! Take the village road to the town market and buy your first cow.

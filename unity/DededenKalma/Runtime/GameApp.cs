@@ -22,6 +22,7 @@ namespace DededenKalma
         HerdView _herd;
         FamilyView _family;
         GuideArrow _arrow;
+        TaskMarkers _markers;
         DayNight _sky;
         Weather _weather;
         PointerInput _input;
@@ -77,6 +78,10 @@ namespace DededenKalma
             _family = new GameObject("Aile").AddComponent<FamilyView>();
             _family.transform.SetParent(transform, false);
             _family.Init();
+
+            _markers = new GameObject("IsIsaretleri").AddComponent<TaskMarkers>();
+            _markers.transform.SetParent(transform, false);
+            _markers.Init(_world);
 
             _arrow = new GameObject("Rehber").AddComponent<GuideArrow>();
             _arrow.transform.SetParent(transform, false);
@@ -178,6 +183,7 @@ namespace DededenKalma
             if (_lastSeasonDay != s.day) { _lastSeasonDay = s.day; _weather.Set(season, s.day); }
             _ui.Refresh();
             if (!_busy) UpdateGuide();
+            _markers.Refresh(Sim, Guide.Enabled);
             Changed?.Invoke();
             TryShowTip();
             MarkDirty();
@@ -237,6 +243,8 @@ namespace DededenKalma
             MarkDirty();
             _ui.ShowTip("tip." + tip.Id, Art.Load(tip.Icon), () => TryShowTip());
         }
+
+        public void RefreshMarkers() => _markers.Refresh(Sim, Guide.Enabled);
 
         public void OnPanelOpened() { }
         public void OnPanelClosed() { _herd.Highlight(-1); TryShowTip(); }

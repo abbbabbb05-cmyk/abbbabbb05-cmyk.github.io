@@ -22,8 +22,11 @@ namespace DededenKalma
             set { PlayerPrefs.SetInt(PrefKey, value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
-        /// <summary>Oklu rehber oyunun ilk 4 gününde çalışır; sonra yerini öğretici kartlara bırakır.</summary>
-        public static bool Finished(GameState s) => s.day > 4;
+        /// <summary>
+        /// Oklu rehber ilk 4 gün çalışır; ilk inek alınmadıysa ilk inek alınana kadar (en çok 40. güne dek) devam eder.
+        /// Sonrasında iş işaretleri ve öğretici kartlar yol gösterir.
+        /// </summary>
+        public static bool Finished(GameState s) => s.day > 40 || (s.day > 4 && s.animals.Exists(a => a.Sp == Species.Cow));
         public static bool Active(GameState s) => Enabled && !Finished(s) && !s.gameOver;
 
         /// <summary>Şu anki önerilen adım (yoksa Key null).</summary>
@@ -94,7 +97,7 @@ namespace DededenKalma
         {
             if (target == null) { _r.gameObject.SetActive(false); Target = null; return; }
             float h = target.Renderer != null ? target.Renderer.bounds.max.y : 3f;
-            _base = target.transform.position + new Vector3(0f, h + 0.6f, 0f);
+            _base = target.transform.position + new Vector3(0f, h + 2.1f, 0f); // iş işaretinin üstünde
             Target = _base;
             _r.gameObject.SetActive(true);
         }

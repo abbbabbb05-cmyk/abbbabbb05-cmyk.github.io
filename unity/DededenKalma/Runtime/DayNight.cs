@@ -35,8 +35,8 @@ namespace DededenKalma
             _sun.shadowStrength = 0.85f;
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogStartDistance = 45f;
-            RenderSettings.fogEndDistance = 140f;
+            RenderSettings.fogStartDistance = 80f;
+            RenderSettings.fogEndDistance = 260f;
             Shader.SetGlobalColor(SnowColorId, new Color(0.93f, 0.95f, 1f, 1f));
         }
 
@@ -79,7 +79,7 @@ namespace DededenKalma
             Color sun = Color.Lerp(noon, golden, dusk * 0.85f);
             sun = Color.Lerp(sun, nightC, Night);
             _sun.color = sun;
-            _sun.intensity = Mathf.Lerp(1.25f, 0.35f, Mathf.Max(dusk * 0.5f, Night));
+            _sun.intensity = Mathf.Lerp(1.05f, 0.3f, Mathf.Max(dusk * 0.5f, Night));
             _sun.shadowStrength = Mathf.Lerp(0.85f, 0.4f, Night);
 
             Color amb = _season == Season.Winter ? new Color(0.56f, 0.6f, 0.68f) : _season == Season.Autumn ? new Color(0.55f, 0.52f, 0.48f) : new Color(0.52f, 0.55f, 0.58f);

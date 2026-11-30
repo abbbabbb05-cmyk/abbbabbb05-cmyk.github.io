@@ -144,7 +144,7 @@ Shader "DededenKalma/SpriteLit"
                 Light mainLight = GetMainLight(shadowCoord);
                 half shadow = mainLight.shadowAttenuation;
                 half3 ambient = _DK_Ambient.a > 0 ? _DK_Ambient.rgb : half3(0.45, 0.47, 0.52);
-                half3 sun = mainLight.color * _SunMul * lerp(0.0, 0.85, shadow);
+                half3 sun = mainLight.color * _SunMul * lerp(0.0, 0.62, shadow);
                 half3 col = c.rgb * (ambient + sun);
                 col += c.rgb * _Emission;
                 col += _Flash * 0.22;

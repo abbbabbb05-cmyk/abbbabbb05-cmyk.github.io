@@ -12,6 +12,8 @@ Shader "DededenKalma/Ground"
         _Tile ("Tile Size (world units)", Float) = 6
         _Snow ("Snow", Range(0,1)) = 0
         _Tint ("Tint", Color) = (1,1,1,1)
+        _GrassTint ("Grass Tint (season)", Color) = (0.62,1.0,0.7,1)
+        _MaskRect ("Mask Rect (x0, z0, size, 0)", Vector) = (-42,-26,84,0)
     }
 
     SubShader
@@ -29,6 +31,8 @@ Shader "DededenKalma/Ground"
             float _Tile;
             half _Snow;
             half4 _Tint;
+            half4 _GrassTint;
+            float4 _MaskRect;
         CBUFFER_END
 
         TEXTURE2D(_Grass); SAMPLER(sampler_Grass);
@@ -93,7 +97,10 @@ Shader "DededenKalma/Ground"
             {
                 float2 w = IN.positionWS.xz;
                 float2 t = w / max(0.5, _Tile);
-                half4 m = SAMPLE_TEXTURE2D(_Mask, sampler_Mask, IN.uv);
+                // Maske yalnızca çiftlik alanını kapsar; dışarısı çimen (zemin ufka kadar uzanır)
+                float2 muv = (w - _MaskRect.xy) / max(1.0, _MaskRect.z);
+                half inside = step(0.0, muv.x) * step(muv.x, 1.0) * step(0.0, muv.y) * step(muv.y, 1.0);
+                half4 m = SAMPLE_TEXTURE2D(_Mask, sampler_Mask, saturate(muv)) * inside;
                 float n = ValueNoise(w * 0.12) * 0.6 + ValueNoise(w * 0.45) * 0.4;
 
                 // Çimen: iki ölçek + hafif kaydırma ile tekrar desenini kır
@@ -101,6 +108,7 @@ Shader "DededenKalma/Ground"
                 half3 g2 = SAMPLE_TEXTURE2D(_Grass, sampler_Grass, t * 0.37 + 0.31).rgb;
                 half3 grass = lerp(g1, g2, saturate(n * 1.2 - 0.1));
                 grass *= lerp(0.92, 1.06, n);
+                grass *= _GrassTint.rgb;   // ChatGPT çimeni kuru; mevsime göre yeşillendirilir
                 half3 pasture = grass * half3(1.02, 1.08, 0.96);
                 grass = lerp(grass, pasture, m.b);
 
@@ -125,7 +133,7 @@ Shader "DededenKalma/Ground"
                 float4 shadowCoord = TransformWorldToShadowCoord(IN.positionWS);
                 Light mainLight = GetMainLight(shadowCoord);
                 half3 ambient = _DK_Ambient.a > 0 ? _DK_Ambient.rgb : half3(0.45, 0.47, 0.52);
-                half3 lit = col * (ambient + mainLight.color * lerp(0.0, 0.85, mainLight.shadowAttenuation));
+                half3 lit = col * (ambient + mainLight.color * lerp(0.0, 0.62, mainLight.shadowAttenuation));
                 lit = MixFog(lit, IN.fogFactor);
                 return half4(lit, 1);
             }

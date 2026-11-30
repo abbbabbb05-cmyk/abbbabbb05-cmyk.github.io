@@ -149,6 +149,8 @@ namespace DededenKalma
         }
 
         bool _lampIsArt;
+        bool _groundTextured;
+        int _tintSeason = -1;
 
         void BuildGround()
         {
@@ -156,7 +158,14 @@ namespace DededenKalma
             go.transform.SetParent(transform, false);
             var mf = go.AddComponent<MeshFilter>();
             var m = new Mesh { name = "DK_Ground" };
+            var grass = Art.Load("Ground/cimen");
+            var dirt = Art.Load("Ground/toprak");
+            var stone = Art.Load("Ground/tas_yol");
+            var shader = Art.IsUrp ? Resources.Load<Shader>("Shaders/DK_Ground") : null;
+            bool textured = grass != null && dirt != null && shader != null && shader.isSupported;
+            // Dokulu zemin ufka kadar uzanır (kamera kenara gidince boşluk görünmez); maske yalnızca çiftliği kapsar.
             float x0 = FarmLayout.GroundOrigin.x, z0 = FarmLayout.GroundOrigin.y, s = FarmLayout.GroundSize;
+            if (textured) { x0 = -130f; z0 = -120f; s = 260f; }
             m.vertices = new[] { new Vector3(x0, 0, z0), new Vector3(x0, 0, z0 + s), new Vector3(x0 + s, 0, z0 + s), new Vector3(x0 + s, 0, z0) };
             m.uv = new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) };
             m.normals = new[] { Vector3.up, Vector3.up, Vector3.up, Vector3.up };
@@ -168,11 +177,7 @@ namespace DededenKalma
             _ground.receiveShadows = true;
 
             // Gerçek zemin dokuları varsa: dokuları tekrar eden, maskeyle karıştıran zemin shader'ı
-            var grass = Art.Load("Ground/cimen");
-            var dirt = Art.Load("Ground/toprak");
-            var stone = Art.Load("Ground/tas_yol");
-            var shader = Art.IsUrp ? Resources.Load<Shader>("Shaders/DK_Ground") : null;
-            if (grass != null && dirt != null && shader != null && shader.isSupported)
+            if (textured)
             {
                 _groundMat = new Material(shader) { name = "DK_Ground" };
                 _groundMat.SetTexture("_Grass", grass);
@@ -180,6 +185,8 @@ namespace DededenKalma
                 _groundMat.SetTexture("_Stone", stone != null ? stone : dirt);
                 _groundMat.SetTexture("_Mask", GroundMask(256));
                 _groundMat.SetFloat("_Tile", 7f);
+                _groundMat.SetVector("_MaskRect", new Vector4(FarmLayout.GroundOrigin.x, FarmLayout.GroundOrigin.y, FarmLayout.GroundSize, 0f));
+                _groundTextured = true;
             }
             else
             {
@@ -241,6 +248,14 @@ namespace DededenKalma
             _fieldCrop.gameObject.SetActive(s.HasVehicle("tractor"));
             var season = Calendar.SeasonOf(Calendar.Of(s.day).Month);
             _snowTarget = season == Season.Winter ? 0.85f : 0f;
+            if (_groundTextured && _tintSeason != (int)season)
+            {
+                // Mevsime göre ot rengi: ilkbahar taze yeşil, yaz sarımsı yeşil, sonbahar kuru, kış soluk
+                _tintSeason = (int)season;
+                Color tint = season == Season.Spring ? new Color(0.6f, 1.02f, 0.62f) : season == Season.Summer ? new Color(0.78f, 1.0f, 0.68f)
+                           : season == Season.Autumn ? new Color(1f, 0.95f, 0.88f) : new Color(0.85f, 0.88f, 0.86f);
+                _groundMat.SetColor("_GrassTint", tint);
+            }
         }
 
         public void SetNight(float night)
