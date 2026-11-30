@@ -84,7 +84,7 @@ DededenKalma/
     Art.cs, Placeholders.cs, Paint.cs  görsel yükleme ve yer tutucu çizimler
     UI/            arayüz (UI Toolkit): üst şerit, menüler, paneller, mandıra fişi
   Resources/
-    Lang/strings.tsv   bütün metinler (anahtar, Türkçe, İngilizce)
+    Lang/strings.txt   bütün metinler (anahtar, Türkçe, İngilizce)
     Shaders/DK_SpriteLit.shader  ışık alan, gölge düşüren 2D görsel shader'ı (rüzgâr, kar)
     UI/Game.uss        arayüz stilleri
     Fonts/             Nunito (Türkçe karakterli, OFL lisanslı)

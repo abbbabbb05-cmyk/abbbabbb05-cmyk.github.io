@@ -1,4 +1,4 @@
-// Yerelleştirme (TR / EN). Metinler Resources/Lang/strings.tsv dosyasında: anahtar \t tr \t en.
+// Yerelleştirme (TR / EN). Metinler Resources/Lang/strings.txt dosyasında (Unity .tsv uzantısını metin olarak tanımadığı için .txt): anahtar \t tr \t en.
 // Mesaj argümanları şu öneklerle biçimlenir:
 //   "@anahtar"   → başka bir yerelleştirme anahtarı (ör. ırk adı)
 //   "$123.4"     → para (₺, dile göre basamak ayırıcı)

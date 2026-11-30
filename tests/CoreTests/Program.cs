@@ -35,7 +35,7 @@ static class Program
 
     static int Main()
     {
-        Loc.Load(File.ReadAllText(Path.Combine(Root, "Resources", "Lang", "strings.tsv")));
+        Loc.Load(File.ReadAllText(Path.Combine(Root, "Resources", "Lang", "strings.txt")));
         Section("Takvim", TestCalendar);
         Section("Rastgele sayı üreteci", TestRng);
         Section("Yerelleştirme anahtarları", TestLocalization);

@@ -4,7 +4,7 @@ import glob, re, sys
 from fontTools.ttLib import TTFont
 root = 'unity/DededenKalma'
 chars = set()
-for line in open(f'{root}/Resources/Lang/strings.tsv', encoding='utf-8'):
+for line in open(f'{root}/Resources/Lang/strings.txt', encoding='utf-8'):
     if line.startswith('#') or '\t' not in line: continue
     for col in line.rstrip('\n').split('\t')[1:]: chars |= set(col)
 for f in glob.glob(f'{root}/Runtime/**/*.cs', recursive=True) + glob.glob(f'{root}/Core/*.cs'):

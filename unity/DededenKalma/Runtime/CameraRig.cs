@@ -8,8 +8,8 @@ namespace DededenKalma
         public const float Pitch = 50f;
         public Camera Cam { get; private set; }
         Vector3 _focus, _focusTarget;
-        float _dist = 22f, _distTarget = 22f;
-        public float MinDist = 11f, MaxDist = 42f;
+        float _dist = 28f, _distTarget = 28f;
+        public float MinDist = 12f, MaxDist = 48f;
         Transform _follow;
         float _followHold;   // elle kaydırıldıktan sonra takibi bir süre bırak
         Vector3 _vel;

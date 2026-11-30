@@ -1,6 +1,6 @@
 // Dededen Kalma — oyun verileri (türler, ırklar, yapılar, araçlar, krediler).
 // Bu dosya saf C#'tır; UnityEngine'e bağımlı değildir, bu sayede Unity dışında test edilebilir.
-// Bütün görünen metinler yerelleştirme anahtarıdır (Resources/Lang/strings.tsv).
+// Bütün görünen metinler yerelleştirme anahtarıdır (Resources/Lang/strings.txt).
 using System.Collections.Generic;
 
 namespace DededenKalma.Core

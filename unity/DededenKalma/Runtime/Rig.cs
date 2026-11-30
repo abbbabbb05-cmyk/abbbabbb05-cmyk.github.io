@@ -88,7 +88,7 @@ namespace DededenKalma
         {
             RigDef r;
             if (Cache.TryGetValue("char." + id, out r)) return r;
-            r = LoadArtRig("Art/Characters/" + id) ?? LoadSingleSprite("Art/Characters/" + id, CharacterHeight(id)) ?? Placeholders.HumanRig(id);
+            r = LoadArtRig("Art/Characters/" + id) ?? LoadCharacterSprite("Art/Characters/" + id, CharacterHeight(id)) ?? Placeholders.HumanRig(id);
             r.Id = "char." + id;
             r.BuildMeshes();
             Cache["char." + id] = r;
@@ -124,6 +124,39 @@ namespace DededenKalma
                 Debug.LogWarning("[DededenKalma] Rig okunamadı: " + path + " — " + e.Message);
                 return null;
             }
+        }
+
+        /// <summary>
+        /// Yandan görünen tek parça karakter görselini kalçanın biraz altından keser: üst gövde + iki bacak.
+        /// Bacaklar kalçadan sırayla salınır (yürüme), üst gövde nefes alır ve iş yaparken öne eğilir.
+        /// Ellerin bacak parçasına girmemesi için kesim boyun %44'ünde yapılır.
+        /// </summary>
+        static RigDef LoadCharacterSprite(string path, float targetHeight)
+        {
+            var tex = Resources.Load<Texture2D>(path);
+            if (tex == null) return null;
+            if (!tex.isReadable) return LoadSingleSprite(path, targetHeight);
+            var r = Art.OpaqueRect(tex);
+            float legsH = Mathf.Round(r.height * 0.44f);
+            float bodyY = r.y + Mathf.Round(r.height * 0.40f);
+            float bodyH = r.y + r.height - bodyY;
+            // Kesim satırında opak piksellerin ortası = kalça ekseni
+            int row = Mathf.Clamp((int)(r.y + legsH - 2), 0, tex.height - 1);
+            var line = tex.GetPixels32();
+            int minX = int.MaxValue, maxX = -1;
+            for (int x = (int)r.x; x < (int)(r.x + r.width); x++)
+                if (line[row * tex.width + x].a > 64) { if (x < minX) minX = x; if (x > maxX) maxX = x; }
+            float hipX = maxX >= 0 ? (minX + maxX) * 0.5f : r.x + r.width * 0.5f;
+            float hipY = r.y + legsH * 0.95f;                 // tekstür içindeki kalça yüksekliği
+            float rootX = r.x + r.width * 0.5f;               // kuklanın orta ekseni
+            var def = new RigDef { texture = path, Tex = tex, ppu = r.height / targetHeight };
+            var legF = new RigPart { name = "leg_f", role = "leg_f", x = r.x, y = r.y, w = r.width, h = legsH, px = hipX - r.x, py = hipY - r.y, ox = hipX - rootX - 6f, oy = hipY - r.y + 2f, order = 0 };
+            var legN = new RigPart { name = "leg_n", role = "leg_n", x = r.x, y = r.y, w = r.width, h = legsH, px = hipX - r.x, py = hipY - r.y, ox = hipX - rootX, oy = hipY - r.y, order = 1 };
+            var body = new RigPart { name = "body", role = "body", x = r.x, y = bodyY, w = r.width, h = bodyH, px = hipX - r.x, py = 0, ox = hipX - rootX, oy = bodyY - r.y, order = 2 };
+            def.parts.Add(legF);
+            def.parts.Add(legN);
+            def.parts.Add(body);
+            return def;
         }
 
         /// <summary>Tek parça görselden gövde rolünde tek parçalı rig. Görsel okunabilirse şeffaf kenarlar kırpılır.</summary>
