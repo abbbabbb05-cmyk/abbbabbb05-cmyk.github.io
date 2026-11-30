@@ -559,3 +559,137 @@ tip.tractor.title	Traktör ve tarla	Tractor and field
 tip.tractor.body	Kendi saman ve arpanı ekiyorsun: yem %35 daha ucuza geliyor.\nBüyük sürü artık çok daha kârlı.	You grow your own hay and barley: feed costs 35% less.\nA big herd is now far more profitable.
 tip.kurban.title	Kurban yaklaşıyor	Eid al-Adha is coming
 tip.kurban.body	Bayramdan önceki 20 gün erkek kuzu ve danaların fiyatı %60 artar.\nSatmak için en iyi zaman: pazar gününü kaçırma.	In the 20 days before the holiday, male lambs and calves sell for 60% more.\nIt's the best time to sell, so don't miss market day.
+# --- Görevler
+ui.quest.kicker	Görev	Quest
+ui.quest.go	Git	Go
+ui.quest.open	Aç	Open
+ui.quest.done	Görev tamamlandı: {0}	Quest complete: {0}
+ui.quest.reward	Ödül: {0}	Reward: {0}
+ui.quest.reward.morale	Ödül: aile morali +{0}	Reward: family morale +{0}
+ui.quest.alldone	Bütün görevler tamam!	All quests complete!
+ui.quest.alldone.desc	Çiftliği büyütmeye devam et: daha çok hayvan, daha büyük ahır.	Keep growing the farm: more animals, a bigger barn.
+ui.today	Bugün	Today
+ui.chore.done	Yapıldı	Done
+ui.chores.none	Bugün için iş kalmadı. Eve git ve uyu.	Nothing left to do today. Go home and sleep.
+log.quest	Görev tamamlandı: {0}.	Quest complete: {0}.
+log.quest.money	Görev tamamlandı: {0}. Ödül: {1}.	Quest complete: {0}. Reward: {1}.
+quest.dayjob	Gündeliğe çalış	Do a day's work
+quest.dayjob.desc	Köy yolundaki tabelaya git, komşunun tarlasında çalış. Para kazanmanın ilk yolu bu.	Go to the signpost on the village road and work on the neighbour's field. It's your first way to earn money.
+quest.sleep	Eve git ve uyu	Go home and sleep
+quest.sleep.desc	Enerjin azalınca eve dokun, "Uyu" de. Gün biter, yeni gün başlar.	When your energy runs low, tap the house and choose Sleep. The day ends and a new one begins.
+quest.save	İlk inek için para biriktir	Save up for your first cow
+quest.save.desc	Her gün gündeliğe çalış. Zeynep de gündeliğe giderse daha çabuk biriktirirsin.	Take a day job every day. If Zeynep takes day jobs too, you'll save faster.
+quest.market	İlçe pazarına git	Go to the town market
+quest.market.desc	Pazar Çarşamba ve Cumartesi kurulur. Köy yolundaki tabelaya git ve "Pazara git" de.	The market is on Wednesday and Saturday. Go to the signpost and choose Go to market.
+quest.buycow	İlk ineğini al	Buy your first cow
+quest.buycow.desc	Hayvan pazarında İnekler bölümünden Yerli Kara'yı satın al.	At the livestock market, buy a Native Black from the Cows section.
+quest.buyfeed	Yem al	Buy feed
+quest.buyfeed.desc	İneğin aç kalmasın: yem deposuna git ve yem sipariş et.	Don't let your cow go hungry: go to the feed store and order feed.
+quest.feed	İneği yemle	Feed the cow
+quest.feed.desc	Ahıra git ve "Yemle"ye dokun. Her gün yemlemen gerekir.	Go to the barn and tap Feed. You need to do this every day.
+quest.milk	İneği sağ	Milk the cow
+quest.milk.desc	Ahırda "Sağ"a dokun. Süt akşam mandıra aracına gider.	Tap Milk at the barn. The milk goes to the dairy truck in the evening.
+quest.sellmilk	İlk sütünü sat	Sell your first milk
+quest.sellmilk.desc	Sağdıktan sonra eve git ve uyu: gün sonunda süt parası kasana girer.	After milking, go home and sleep: the milk money arrives at day's end.
+quest.clean	Ahırı temizle	Muck out the barn
+quest.clean.desc	Kirli ahırda hayvanlar hastalanır. Ahıra git, "Temizle"ye dokun.	Animals get sick in a dirty barn. Go to the barn and tap Clean.
+quest.dog	Bir köpek edin	Get a dog
+quest.dog.desc	Köpek kulübesine git, köyden bir sokak köpeği sahiplen. Tilkiye ve kurda karşı korur.	Go to the kennel and adopt a stray from the village. It guards against foxes and wolves.
+quest.vaccinate	Hayvanlarını aşılat	Vaccinate your animals
+quest.vaccinate.desc	Hayvanlar menüsünden aşılat. Aşılı hayvan çok daha az hastalanır.	Vaccinate from the Animals menu. Vaccinated animals get sick far less often.
+quest.graze	Sürüyü otlağa çıkar	Take the herd to pasture
+quest.graze.desc	Nisan–Ekim arası otlak kapısına git ve otlat: yem ihtiyacı %60 azalır.	From April to October go to the pasture gate and graze: feed needs drop by 60%.
+quest.chickens	3 tavuk al	Buy 3 hens
+quest.chickens.desc	Pazar günü hayvan pazarından tavuk al. Her gün yumurta verirler.	Buy hens at the livestock market on market day. They lay eggs every day.
+quest.eggs	Yumurta sat	Sell eggs
+quest.eggs.desc	Köy yolundan bakkala sat ya da Cumartesi köy pazarında daha iyi fiyata sat.	Sell to the grocer from the village road, or for more at the Saturday bazaar.
+quest.barn	Ahırı onar	Repair the barn
+quest.barn.desc	Yapılar menüsünden ahırı onar: daha çok hayvan sığar, daha geç kirlenir.	Repair the barn from the Buildings menu: it holds more animals and stays cleaner.
+quest.cows2	İkinci ineği al	Buy a second cow
+quest.cows2.desc	Daha çok inek, daha çok süt. Pazar gününde hayvan pazarından al.	More cows, more milk. Buy one at the livestock market on market day.
+quest.breed	Bir ineği gebe bırak	Get a cow pregnant
+quest.breed.desc	Hayvanlar menüsünden ineğe suni tohumlama yaptır. Doğumdan sonra yeniden bol süt verir.	Have a cow inseminated from the Animals menu. After calving she gives plenty of milk again.
+quest.store	Yem deposu al	Buy a feed store
+quest.store.desc	Yapılar menüsünden yem deposu al: 3.000 kg yem stoklarsın, kışa hazır olursun.	Buy a feed store from the Buildings menu: you can stock 3,000 kg and be ready for winter.
+quest.sheep	2 koyun al	Buy 2 sheep
+quest.sheep.desc	Koyun sütü pahalı satılır, kuzuları da iyi para eder.	Sheep's milk sells well and lambs fetch good money.
+quest.birth	İlk doğumu gör	See your first birth
+quest.birth.desc	Gebe hayvanını iyi besle ve bekle. Doğum yaklaşınca hayvan kartında gün sayısı yazar.	Feed your pregnant animal well and wait. Her card shows the days until birth.
+quest.milker	Sağım makinesi al	Buy a milking machine
+quest.milker.desc	Yapılar menüsünden al: sağım çok daha az enerji alır.	Buy it from the Buildings menu: milking costs far less energy.
+quest.cows3	3 sağmal ineğe ulaş	Reach 3 dairy cows
+quest.cows3.desc	Ahırın yetiyorsa yeni inek al ya da buzağın büyüsün.	Buy another cow if the barn has room, or let your calf grow up.
+quest.moto	Motosiklet al	Buy a motorbike
+quest.moto.desc	Pazara gidiş daha az enerji alır, daha çok yumurta taşırsın.	Market trips cost less energy and you can carry more eggs.
+quest.winter	İlk kışı çıkar	Survive the first winter
+quest.winter.desc	Kışın otlak kapalı, yem pahalı. Depoyu doldur, hayvanlarını aşılat.	In winter the pasture is closed and feed is expensive. Fill your store and vaccinate your animals.
+quest.pickup	Pikap al	Buy a pickup truck
+quest.pickup.desc	Nakliye ve yem teslimatı bedava olur, pazarda daha iyi fiyat alırsın.	Transport and feed delivery become free, and you get better prices at market.
+quest.tractor	Traktör al	Buy a tractor
+quest.tractor.desc	Kendi yemini ekersin: yem %35 daha ucuza gelir.	Grow your own feed: it costs 35% less.
+# --- Alt kart düğmeleri
+ui.act.sleep	Uyu	Sleep
+ui.act.sleep.sub	Günü bitir	End the day
+ui.act.family	Aile	Family
+ui.act.log	Defter	Diary
+ui.act.feed	Yemle	Feed
+ui.act.milk	Sağ	Milk
+ui.act.clean	Temizle	Clean
+ui.act.cleanBarn	Ahırı temizle	Clean the barn
+ui.act.cleanCoop	Kümesi temizle	Clean the coop
+ui.act.graze	Otlat	Graze
+ui.act.animals	Hayvanlar	Animals
+ui.act.sellEggs	Yumurta sat	Sell eggs
+ui.act.fillStore	Depoyu doldur	Fill the store
+ui.act.market	Pazara git	Go to market
+ui.act.dayjob	Gündelik	Day job
+ui.act.buyFeed	Yem al	Buy feed
+# --- Bilgi kartları
+info.house.desc	Dededen kalma ev. Burada uyuyup günü bitirirsin; aileni buradan yönetirsin.	Grandpa's old house. Sleep here to end the day and look after your family.
+info.barn.empty	Ahır şimdilik boş. İlk ineği pazardan alınca burada yemleyip sağacaksın.	The barn is empty for now. Once you buy a cow at the market, you'll feed and milk it here.
+info.barn.desc	Büyükbaş ve koyunlar burada. Doluluk {0}/{1} birim, hijyen %{2}. Yemle, sağ, temizle.	Cattle and sheep live here. {0}/{1} units used, hygiene {2}%. Feed, milk, clean.
+info.coop.desc	Kanatlılar burada: {0} kanatlı, stokta {1} yumurta, hijyen %{2}.	Your poultry lives here: {0} birds, {1} eggs in stock, hygiene {2}%.
+info.shed.desc	Depoda {0} / {1} kg yem var ({2} günlük). Yem {3} ₺/kg, telefonla sipariş edilir.	{0} / {1} kg of feed in store ({2} days' worth). Feed costs {3} ₺/kg, ordered by phone.
+info.road.desc	Köyden çıkış. Buradan ilçe pazarına gidersin, komşunun tarlasında gündeliğe çalışırsın, bakkala yumurta satarsın.	The way out of the village. From here you go to the town market, take day jobs and sell eggs to the grocer.
+info.pasture.open	Otlak açık. Sürüyü otlatırsan yem ihtiyacı %60 azalır.	The pasture is open. Grazing cuts feed needs by 60%.
+info.pasture.closed	Otlak Kasım–Mart arası kapalı. Hayvanlar tamamen yemle beslenir.	The pasture is closed November–March. Animals live on feed alone.
+info.trough.title	Yalak	Trough
+info.trough.desc	Hayvanlar yemi ve suyu buradan yer. Yemlediğinde hepsi buraya toplanır.	The animals eat and drink here. When you feed them, they all gather here.
+info.hay.title	Saman yığını	Haystack
+info.hay.desc	Kış için saman. Yemleme ve yem siparişi buradan da yapılabilir.	Hay for the winter. You can feed the animals or order feed from here too.
+info.cans.title	Süt güğümleri	Milk churns
+info.cans.desc	Sağılan süt burada bekler; akşam mandıra aracı gelip alır.	Milk waits here after milking; the dairy truck collects it in the evening.
+info.manure.title	Gübre yığını	Manure heap
+info.manure.desc	Ahırdan çıkan gübre. Ahırı temizledikçe burası büyür.	Manure from the barn. It grows each time you muck out.
+info.well.title	Kuyu	Well
+info.well.desc	Köyün eski kuyusu. Hayvanların suyu buradan taşınır.	The village's old well. Water for the animals comes from here.
+info.wood.title	Odun yığını	Woodpile
+info.wood.desc	Kış için odun. Kışın soba için odun ve kömür parası çıkar.	Firewood for winter. In winter you'll pay for wood and coal for the stove.
+info.fence.title	Çit	Fence
+info.fence.desc	Hayvanlar çitin içinde gezinir: büyükbaş ve koyunlar ahır önünde, kanatlılar kümes önünde.	Animals roam inside the fences: cattle and sheep by the barn, poultry by the coop.
+info.poplar.title	Kavak	Poplar
+info.poplar.desc	Köy yolunu süsleyen kavaklar. Rüzgârda sallanırlar.	Poplars line the village road and sway in the wind.
+info.walnut.title	Ceviz ağacı	Walnut tree
+info.walnut.desc	Dedenin diktiği yaşlı ceviz. Yazın gölgesinde dinlenilir.	An old walnut your grandfather planted. A shady place to rest in summer.
+info.bush.title	Çalı	Bush
+info.bush.desc	Bozkırın yabani çalısı.	A wild steppe shrub.
+info.tractor.title	Traktör	Tractor
+info.tractor.desc	Kendi tarlanda saman ve arpa ekmeni sağlar: yem %35 ucuzlar. Yapılar menüsünden alınır.	Lets you grow your own hay and barley: feed costs 35% less. Bought from the Buildings menu.
+info.pickup.title	Pikap	Pickup truck
+info.pickup.desc	Pazara gidiş 1 enerji, nakliye ve yem teslimatı bedava. Yapılar menüsünden alınır.	Market trips cost 1 energy; transport and feed delivery are free. Bought from the Buildings menu.
+info.moto.title	Motosiklet	Motorbike
+info.moto.desc	Pazara gidiş 2 enerji, pazara 300 yumurtaya kadar taşırsın. Yapılar menüsünden alınır.	Market trips cost 2 energy and you can carry up to 300 eggs. Bought from the Buildings menu.
+info.silo.title	Yem silosu	Feed silo
+info.silo.desc	Depoya 7.000 kg ek yem kapasitesi. Yapılar menüsünden alınır.	Adds 7,000 kg of feed storage. Bought from the Buildings menu.
+info.family.zeynep.title	Zeynep (eşin)	Zeynep (your wife)
+info.family.zeynep.desc	Şu anki görevi: {0}. Aşağıdan değiştirebilirsin; değişiklik yarın sabah geçerli olur.	Her current task: {0}. Change it below; it takes effect tomorrow morning.
+info.family.elif.title	Elif (11)	Elif (11)
+info.family.elif.desc	Kızın Elif.	Your daughter Elif.
+info.family.ali.title	Ali (8)	Ali (8)
+info.family.ali.desc	Oğlun Ali.	Your son Ali.
+info.family.kids.school	Hafta içi okulda; hafta sonu ister yardım eder, ister oynar.	At school on weekdays; at weekends they can help or play.
+info.wife.home.sub	Moral +1/gün	Morale +1/day
+info.wife.help.sub	Her gün +3 enerji	+3 energy every day
+info.wife.work.sub	+750 ₺, moral −1	+750 ₺, morale −1
+info.kids.help.sub	+3 enerji, moral −1	+3 energy, morale −1
+info.kids.play.sub	Moral +1	Morale +1

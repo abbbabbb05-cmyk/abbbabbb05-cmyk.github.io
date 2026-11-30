@@ -36,6 +36,13 @@ namespace DededenKalma
             go.transform.position = FarmLayout.House + new Vector3(Random.Range(-2f, 2f), 0, -3f);
             var n = new Npc { Id = id, Root = go.transform, Speed = speed, Target = go.transform.position, Wait = Random.Range(0f, 3f) };
             n.Puppet = Puppet.Create(Rigs.ForCharacter(id), go.transform, id);
+            // Dokununca bilgi kartı (kim, ne yapıyor, görevi değiştir)
+            var col = n.Puppet.gameObject.AddComponent<BoxCollider>();
+            float h = Rigs.CharacterHeight(id);
+            col.center = new Vector3(0f, h * 0.5f, 0f);
+            col.size = new Vector3(0.9f, h, 0.4f);
+            var it = go.AddComponent<Interactable>();
+            it.Spot = Spot.Info; it.InfoKey = "family." + id; it.AlphaTest = false;
             n.Puppet.StrideLength = id == "zeynep" ? 0.85f : 0.6f;
             return n;
         }

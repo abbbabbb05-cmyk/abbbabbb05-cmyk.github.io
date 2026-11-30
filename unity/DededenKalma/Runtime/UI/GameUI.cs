@@ -72,6 +72,9 @@ namespace DededenKalma
 
             _hud = Layer("hud");
             BuildHud();
+            BuildQuestCard();
+            _sheetLayer = Layer("sheetLayer");
+            _sheetLayer.AddToClassList("sheet-layer");
             _panelLayer = Layer("panels");
             _toastWrap = new VisualElement { pickingMode = PickingMode.Ignore };
             _toastWrap.AddToClassList("toast-wrap");
@@ -314,6 +317,7 @@ namespace DededenKalma
             SetFill(_moraleFill, S.morale, 100, Level(S.morale));
             _sleepBtn.SetEnabled(!S.gameOver);
             RefreshNotices();
+            RefreshQuest();
             if (_panelBuild != null && !Blocking) RebuildPanel();
         }
 
@@ -402,6 +406,7 @@ namespace DededenKalma
         public void OpenPanel(string title, Func<string> sub, Action<VisualElement> build, bool narrow = false)
         {
             ClosePanel();
+            CloseSheet();
             _panelBuild = c => { if (c == null) OpenPanel(title, sub, build, narrow); else build(c); };
             _panelSubFn = sub;
             var back = Div("layer backdrop");

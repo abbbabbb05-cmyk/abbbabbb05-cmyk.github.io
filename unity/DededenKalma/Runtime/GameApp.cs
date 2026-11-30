@@ -182,6 +182,12 @@ namespace DededenKalma
             _sky.SetTarget(DayNight.HourFor(s), season, snap);
             if (_lastSeasonDay != s.day) { _lastSeasonDay = s.day; _weather.Set(season, s.day); }
             _ui.Refresh();
+            var done = Quests.Advance(Sim);
+            if (done != null)
+            {
+                _ui.Toast(Loc.T("ui.quest.done", Loc.K("quest." + done)));
+                _ui.Refresh();
+            }
             if (!_busy) UpdateGuide();
             _markers.Refresh(Sim, Guide.Enabled);
             Changed?.Invoke();
@@ -193,9 +199,11 @@ namespace DededenKalma
         void OnTap(Vector2 screen)
         {
             if (_busy || _ui.Blocking) return;
+            _ui.CloseSheet();
             var ray = _rig.Cam.ScreenPointToRay(screen);
-            RaycastHit hit;
-            if (Physics.Raycast(ray, out hit, 300f))
+            var hits = Physics.RaycastAll(ray, 300f);
+            System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+            foreach (var hit in hits)
             {
                 var tag = hit.collider.GetComponentInParent<AnimalTag>();
                 if (tag != null)
@@ -208,29 +216,54 @@ namespace DededenKalma
                     return;
                 }
                 var it = hit.collider.GetComponentInParent<Interactable>();
-                if (it != null)
-                {
-                    var spot = it.Spot;
-                    _player.WalkTo(it.Approach, () => { _player.Face(it.transform.position); _ui.ShowSpot(spot); });
-                    return;
-                }
+                if (it == null) continue;
+                // Görselin boş kısmına dokunulduysa arkadaki nesneye ya da zemine geç
+                if (it.AlphaTest && !Art.HitsOpaque(it.Renderer, ray)) continue;
+                GoTo(it);
+                return;
             }
             Vector3 ground;
             if (_rig.GroundPoint(screen, out ground)) _player.WalkTo(ground, null);
         }
 
-        /// <summary>Rehber okunu ve alt ipucunu sıradaki adıma göre günceller.</summary>
+        /// <summary>Nesnenin yanına yürür, varınca onun kartını açar.</summary>
+        public void GoTo(Interactable it)
+        {
+            if (it == null || _busy) return;
+            var approach = it.Spot == Spot.Info && it.InfoKey != null && it.InfoKey.StartsWith("family.")
+                ? it.transform.position + new Vector3(it.transform.position.x > _player.transform.position.x ? -1.2f : 1.2f, 0, -0.5f)
+                : it.Approach;
+            _player.WalkTo(approach, () =>
+            {
+                _player.Face(it.transform.position);
+                if (it.Spot == Spot.Info) _ui.ShowInfo(it.InfoKey);
+                else _ui.ShowSpot(it.Spot);
+            });
+        }
+
+        public void GoTo(Spot spot) => GoTo(_world.Get(spot));
+
+        /// <summary>Görev: sarı ok görevin yerini gösterir; görev kartı HUD'da.</summary>
         public void UpdateGuide()
         {
-            var step = Guide.Next(Sim);
-            if (step.Key == null)
+            var q = Quests.Current(Sim.S);
+            _arrow.Show(Guide.Enabled && q != null && q.Target.HasValue ? _world.Get(q.Target.Value) : null);
+            _ui.SetHint(null);
+        }
+
+        /// <summary>Görev kartındaki "Git" düğmesi: yere yürü ya da ilgili menüyü aç.</summary>
+        public void DoQuest()
+        {
+            var q = Quests.Current(Sim.S);
+            if (q == null) return;
+            if (q.Target.HasValue) { GoTo(q.Target.Value); return; }
+            switch (q.Menu)
             {
-                _arrow.Show(null);
-                _ui.SetHint(Guide.Enabled && !Guide.Finished(Sim.S) ? "ui.hint.tap" : null);
-                return;
+                case "market": _ui.ShowMarket(2); break;
+                case "animals": _ui.ShowAnimals(); break;
+                case "build": _ui.ShowBuild(); break;
+                default: _ui.ShowFamily(0); break;
             }
-            _arrow.Show(step.Target.HasValue ? _world.Get(step.Target.Value) : null);
-            _ui.SetHintText(Loc.T(step.Key, step.Args ?? new string[0]));
         }
 
         /// <summary>Koşulu sağlanan ilk öğretici kartı (bir kez) gösterir; kapanınca sıradakine bakar.</summary>

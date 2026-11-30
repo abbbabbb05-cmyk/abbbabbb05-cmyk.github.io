@@ -94,7 +94,7 @@ static class Program
         Check((s.s0 | s.s1 | s.s2 | s.s3) != 0, "sıfır tohum geçerli durum");
     }
 
-    static readonly string[] LocPrefixes = { "month", "wd", "season", "sp", "young", "breed", "disease", "barn", "coop", "item", "loan", "goal", "milk", "log", "ev", "rev", "over", "toast", "err", "task", "ui", "hud", "date", "game", "act", "story", "set", "tip" };
+    static readonly string[] LocPrefixes = { "month", "wd", "season", "sp", "young", "breed", "disease", "barn", "coop", "item", "loan", "goal", "milk", "log", "ev", "rev", "over", "toast", "err", "task", "ui", "hud", "date", "game", "act", "story", "set", "tip", "info", "quest" };
 
     static void TestLocalization()
     {
@@ -126,6 +126,9 @@ static class Program
         foreach (var k in Calendar.MonthKeys.Concat(Calendar.WeekdayKeys).Concat(Calendar.SeasonKeys)) used.Add(k);
         used.Add("over.bankrupt.desc"); used.Add("over.family.desc");
         foreach (var k in Tips.Keys()) used.Add(k);
+        foreach (var k in Quests.Keys()) used.Add(k);
+        foreach (var k in new[] { "well", "wood", "fence", "poplar", "walnut", "bush", "trough", "hay", "cans", "manure", "tractor", "pickup", "moto", "silo" }) { used.Add("info." + k + ".title"); used.Add("info." + k + ".desc"); }
+        foreach (var k in new[] { "zeynep", "elif", "ali" }) used.Add("info.family." + k + ".title");
 
         var missing = used.Where(k => !Loc.Has(k)).OrderBy(k => k).ToList();
         Check(missing.Count == 0, "eksik anahtarlar: " + string.Join(", ", missing));
@@ -298,6 +301,7 @@ static class Program
                 {
                     RandomActions(sim, rnd);
                     sim.EndDay();
+                    Quests.Advance(sim);
                     if (!Invariants(sim, out var why)) { invariantFails++; if (invariantFails < 5) Console.WriteLine($"  seed {seed} gün {s.day}: {why}"); break; }
                 }
                 catch (Exception e) { exceptions++; if (exceptions < 3) Console.WriteLine($"  seed {seed}: {e}"); break; }
@@ -365,6 +369,7 @@ static class Program
     // Akıllı bot ile zorluk ölçümü (bilgi amaçlı, test başarısızlığı üretmez)
     static void BalanceReport()
     {
+        var quests = new List<int>();
         var firstCowDays = new List<int>(); int bankrupt = 0, familyLeft = 0, survivedYear = 0; var moneyY1 = new List<float>(); var herdY1 = new List<int>();
         const int N = 200;
         for (int seed = 1000; seed < 1000 + N; seed++)
@@ -376,17 +381,19 @@ static class Program
                 SmartBot(sim);
                 if (firstCow == 0 && sim.Count(Species.Cow) > 0) firstCow = s.day;
                 sim.EndDay();
+                Quests.Advance(sim);
             }
             if (firstCow > 0) firstCowDays.Add(firstCow);
             if (s.gameOver) { if (s.gameOverKey == "over.bankrupt") bankrupt++; else familyLeft++;
                 if (Environment.GetEnvironmentVariable("DK_DEBUG") == "1" && bankrupt + familyLeft <= 8)
                     Console.WriteLine($"   bitiş gün {s.day} {s.gameOverKey} para {s.money:0} inek {sim.Count(Species.Cow)} hayvan {s.animals.Count} eş {(WifeTask)s.wifeTask} son: {string.Join(" | ", s.log.Take(6).Select(l => l.key))}"); }
-            else { survivedYear++; moneyY1.Add(s.money + sim.HerdValue()); herdY1.Add(s.animals.Count); }
+            else { survivedYear++; moneyY1.Add(s.money + sim.HerdValue()); herdY1.Add(s.animals.Count); quests.Add(s.questIndex); }
         }
         firstCowDays.Sort(); moneyY1.Sort();
         Console.WriteLine($"  Akıllı bot, {N} oyun, 1. yıl:");
         Console.WriteLine($"   ilk inek günü (medyan): {(firstCowDays.Count > 0 ? firstCowDays[firstCowDays.Count / 2] : -1)}");
         Console.WriteLine($"   yılı tamamlayan: {survivedYear}  iflas: {bankrupt}  aile dağıldı: {familyLeft}");
+        if (quests.Count > 0) Console.WriteLine($"   yıl sonu görev ilerlemesi (medyan): {quests.OrderBy(x => x).ElementAt(quests.Count / 2)} / {Quests.All.Length}");
         if (moneyY1.Count > 0) Console.WriteLine($"   yıl sonu servet (para+hayvan) medyan: {moneyY1[moneyY1.Count / 2]:0}  sürü medyan: {herdY1.OrderBy(x => x).ElementAt(herdY1.Count / 2)}");
     }
 

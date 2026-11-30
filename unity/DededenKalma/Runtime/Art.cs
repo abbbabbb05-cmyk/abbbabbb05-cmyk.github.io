@@ -152,6 +152,32 @@ namespace DededenKalma
             return new Rect(minX, minY, maxX - minX + 1, maxY - minY + 1);
         }
 
+        /// <summary>
+        /// Işın, bir billboard görselinin dolu (şeffaf olmayan) kısmına mı denk geliyor? Dokunma hassasiyeti için:
+        /// büyük bina görsellerinin boş köşelerine dokununca bina seçilmesin, karakter oraya yürüsün.
+        /// Doku okunamıyorsa true döner.
+        /// </summary>
+        public static bool HitsOpaque(MeshRenderer r, Ray ray, float threshold = 0.35f)
+        {
+            if (r == null) return true;
+            var mf = r.GetComponent<MeshFilter>();
+            var tex = r.sharedMaterial != null ? r.sharedMaterial.GetTexture(IsUrp ? BaseMap : MainTex) as Texture2D : null;
+            if (mf == null || mf.sharedMesh == null || tex == null || !tex.isReadable) return true;
+            var tr = r.transform;
+            var plane = new Plane(tr.rotation * Vector3.back, tr.position);
+            float d;
+            if (!plane.Raycast(ray, out d)) return false;
+            var local = tr.InverseTransformPoint(ray.GetPoint(d));
+            var uvs = mf.sharedMesh.uv;
+            var v = mf.sharedMesh.vertices;
+            if (uvs.Length < 4 || v.Length < 4) return true;
+            // Dörtgen: v0 sol-alt, v1 sol-üst, v2 sağ-üst, v3 sağ-alt
+            float tx = Mathf.InverseLerp(v[0].x, v[3].x, local.x), ty = Mathf.InverseLerp(v[0].y, v[1].y, local.y);
+            if (local.x < Mathf.Min(v[0].x, v[3].x) || local.x > Mathf.Max(v[0].x, v[3].x) || local.y < v[0].y || local.y > v[1].y) return false;
+            float u = Mathf.Lerp(uvs[0].x, uvs[3].x, tx), w = Mathf.Lerp(uvs[0].y, uvs[1].y, ty);
+            return tex.GetPixelBilinear(u, w).a > threshold;
+        }
+
         /// <summary>Alt-orta pivotlu birim kare (genişlik 1, yükseklik 1).</summary>
         public static Mesh QuadBottom
         {

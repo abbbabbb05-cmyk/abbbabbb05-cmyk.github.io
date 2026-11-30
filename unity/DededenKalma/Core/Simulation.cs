@@ -79,6 +79,7 @@ namespace DededenKalma.Core
             S.coopLevel = Math.Max(0, Math.Min(S.coopLevel, Defs.Coop.Length - 1));
             S.morale = Clamp(S.morale, 0, 100);
             S.feed = Math.Max(0, Math.Min(S.feed, FeedCapacity));
+            if (S.questIndex < 0 || S.questIndex > Quests.All.Length) S.questIndex = 0;
             S.version = GameState.CurrentVersion;
         }
 
@@ -294,13 +295,14 @@ namespace DededenKalma.Core
             Spend(cost);
             switch (t)
             {
-                case FarmTask.Feed: S.today.fed = true; return ActionResult.Success("toast.fed");
-                case FarmTask.Graze: S.today.grazed = true; return ActionResult.Success("toast.grazed");
-                case FarmTask.Milk: S.today.milked = true; return ActionResult.Success("toast.milked");
-                case FarmTask.CleanBarn: S.today.cleanBarn = true; S.hygBarn = 100; return ActionResult.Success("toast.cleanbarn");
+                case FarmTask.Feed: S.today.fed = true; S.statFed++; return ActionResult.Success("toast.fed");
+                case FarmTask.Graze: S.today.grazed = true; S.statGrazed++; return ActionResult.Success("toast.grazed");
+                case FarmTask.Milk: S.today.milked = true; S.statMilked++; return ActionResult.Success("toast.milked");
+                case FarmTask.CleanBarn: S.today.cleanBarn = true; S.hygBarn = 100; S.statCleanBarn++; return ActionResult.Success("toast.cleanbarn");
                 case FarmTask.CleanCoop: S.today.cleanCoop = true; S.hygCoop = 100; return ActionResult.Success("toast.cleancoop");
                 case FarmTask.DayJob:
                     S.today.worked = true;
+                    S.statDayJobs++;
                     S.money += Defs.DayJobPay;
                     Log(1, "log.dayjob", Loc.M(Defs.DayJobPay));
                     return ActionResult.Success("toast.dayjob", Loc.M(Defs.DayJobPay));
@@ -446,6 +448,7 @@ namespace DededenKalma.Core
             if (S.money < cost) return ActionResult.Fail("err.money");
             S.money -= cost;
             foreach (var a in list) a.vacc = 180;
+            S.statVaccinated++;
             Log(1, "log.vaccinated", Loc.N(list.Count), Loc.M(cost));
             CheckGoals(null);
             return ActionResult.Success("toast.vaccinated");
@@ -485,6 +488,7 @@ namespace DededenKalma.Core
             if (R.Chance(sp.BreedChance + (male ? 0.1f : 0f)))
             {
                 a.preg = sp.Gestation;
+                S.statPregnancies++;
                 Log(1, "log.pregnant", a.name, Loc.N(sp.Gestation));
                 return ActionResult.Success("toast.pregnant");
             }
@@ -502,6 +506,7 @@ namespace DededenKalma.Core
             if (S.money < cost) return ActionResult.Fail("err.money");
             S.money -= cost;
             S.feed += kg;
+            S.statFeedOrders++;
             Log(0, FeedDeliveryFee > 0 ? "log.feed.delivered" : "log.feed", Loc.N(kg), Loc.M(cost));
             return ActionResult.Success("toast.feed", Loc.N(kg));
         }
@@ -519,6 +524,7 @@ namespace DededenKalma.Core
             if (n + g <= 0) return ActionResult.Fail("err.noeggs");
             float money = EggsShopValue;
             S.money += money; S.eggs -= n; S.gooseEggs -= g;
+            S.statEggsSold++;
             Log(0, g > 0 ? "log.eggs.shop.goose" : "log.eggs.shop", Loc.N(n), Loc.M(money), Loc.N(g));
             return ActionResult.Success("toast.earned", Loc.M(money));
         }
@@ -530,6 +536,7 @@ namespace DededenKalma.Core
             int n = (int)Math.Min(Math.Floor(S.eggs), EggMarketCapacity);
             float money = n * S.prices.eggMarket;
             S.money += money; S.eggs -= n;
+            S.statEggsSold++;
             Log(1, "log.eggs.bazaar", Loc.N(n), Loc.M(money));
             return ActionResult.Success("toast.earned", Loc.M(money));
         }
@@ -542,6 +549,7 @@ namespace DededenKalma.Core
             if (g <= 0) return ActionResult.Fail("err.noeggs");
             float money = g * S.prices.gooseEgg;
             S.money += money; S.gooseEggs -= g;
+            S.statEggsSold++;
             Log(1, "log.gooseeggs.market", Loc.N(g), Loc.M(money));
             return ActionResult.Success("toast.earned", Loc.M(money));
         }

@@ -88,6 +88,9 @@ namespace DededenKalma.Core
         public List<LogEntry> log = new List<LogEntry>();
         public List<GoalDone> goals = new List<GoalDone>();
         public List<string> tipsSeen = new List<string>();
+        public int questIndex;
+        // Görevler için sayaçlar
+        public int statDayJobs, statFed, statMilked, statCleanBarn, statGrazed, statFeedOrders, statVaccinated, statEggsSold, statPregnancies;
         public bool firstLamb, firstCalf;
         public bool introSeen;
         public bool gameOver;
