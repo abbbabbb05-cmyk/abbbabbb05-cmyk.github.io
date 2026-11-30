@@ -1,0 +1,90 @@
+{
+ "texture": "Art/Animals/tavuk_lohmann_parca",
+ "ppu": 2608.2,
+ "parts": [
+  {
+   "name": "body",
+   "parent": "",
+   "role": "body",
+   "x": 70,
+   "y": 444,
+   "w": 690,
+   "h": 519,
+   "px": 362.3,
+   "py": 248.3,
+   "ox": 42.3,
+   "oy": 503.7,
+   "order": 2
+  },
+  {
+   "name": "neck",
+   "parent": "body",
+   "role": "neck",
+   "x": 794,
+   "y": 710,
+   "w": 422,
+   "h": 513,
+   "px": 39.9,
+   "py": 97.3,
+   "ox": 172.0,
+   "oy": 198.6,
+   "order": 5
+  },
+  {
+   "name": "wing",
+   "parent": "body",
+   "role": "wing",
+   "x": 707,
+   "y": 435,
+   "w": 513,
+   "h": 269,
+   "px": 461.7,
+   "py": 209.8,
+   "ox": 106.9,
+   "oy": 203.2,
+   "order": 4
+  },
+  {
+   "name": "tail",
+   "parent": "body",
+   "role": "tail",
+   "x": 25,
+   "y": 789,
+   "w": 300,
+   "h": 446,
+   "px": 237.0,
+   "py": 44.6,
+   "ox": -314.0,
+   "oy": 68.3,
+   "order": 1
+  },
+  {
+   "name": "leg_n",
+   "parent": "body",
+   "role": "leg_n",
+   "x": 663,
+   "y": 45,
+   "w": 261,
+   "h": 365,
+   "px": 90.5,
+   "py": 339.4,
+   "ox": 25.9,
+   "oy": -164.3,
+   "order": 3
+  },
+  {
+   "name": "leg_f",
+   "parent": "body",
+   "role": "leg_f",
+   "x": 296,
+   "y": 43,
+   "w": 216,
+   "h": 370,
+   "px": 108.0,
+   "py": 344.1,
+   "ox": -191.9,
+   "oy": -159.6,
+   "order": 0
+  }
+ ]
+}

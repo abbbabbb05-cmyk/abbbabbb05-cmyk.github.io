@@ -1,0 +1,731 @@
+# Dededen Kalma — yerelleştirme tablosu. Sütunlar: anahtar<TAB>Türkçe<TAB>English
+# {0} {1} ... yer tutuculardır. Satır sonu için \n yazın. Bu dosya UTF-8 olmalıdır.
+game.title	Dededen Kalma	Grandpa's Farm
+# --- Takvim
+month.mar	Mart	March
+month.apr	Nisan	April
+month.may	Mayıs	May
+month.jun	Haziran	June
+month.jul	Temmuz	July
+month.aug	Ağustos	August
+month.sep	Eylül	September
+month.oct	Ekim	October
+month.nov	Kasım	November
+month.dec	Aralık	December
+month.jan	Ocak	January
+month.feb	Şubat	February
+wd.mon	Pazartesi	Monday
+wd.tue	Salı	Tuesday
+wd.wed	Çarşamba	Wednesday
+wd.thu	Perşembe	Thursday
+wd.fri	Cuma	Friday
+wd.sat	Cumartesi	Saturday
+wd.sun	Pazar	Sunday
+season.spring	İlkbahar	Spring
+season.summer	Yaz	Summer
+season.autumn	Sonbahar	Autumn
+season.winter	Kış	Winter
+date.full	{0} {1}	{1} {0}
+date.sub	{0} · {1}. yıl · {2}	{0} · Year {1} · {2}
+date.day	Gün {0}	Day {0}
+# --- Türler
+sp.cow	İnek	Cow
+sp.sheep	Koyun	Sheep
+sp.chicken	Tavuk	Chicken
+sp.goose	Kaz	Goose
+sp.dog	Köpek	Dog
+sp.cow.plural	İnekler	Cows
+sp.sheep.plural	Koyunlar	Sheep
+sp.chicken.plural	Tavuklar	Chickens
+sp.goose.plural	Kazlar	Geese
+sp.dog.plural	Köpekler	Dogs
+# --- Irklar
+breed.cow.yerli	Yerli Kara	Native Black
+breed.cow.yerli.note	Az süt verir ama zor hastalanır ve az yem yer.	Gives little milk but rarely gets sick and eats little.
+breed.cow.dak	Doğu Anadolu Kırmızısı	East Anatolian Red
+breed.cow.dak.note	Yerli ırkların en sütlüsü, soğuğa dayanıklı.	The best milker of the native breeds, hardy in the cold.
+breed.cow.jersey	Jersey	Jersey
+breed.cow.jersey.note	Yağlı süt: mandıra litresine %25 fazla öder.	Rich milk: the dairy pays 25% more per litre.
+breed.cow.simental	Simental	Simmental
+breed.cow.simental.note	Hem süt hem et. Buzağısı çok para eder.	Milk and beef. Its calves sell for a lot.
+breed.cow.holstein	Holstein	Holstein
+breed.cow.holstein.note	Süt makinesi ama hassas: temiz ahır ve bol yem ister.	A milk machine but delicate: needs a clean barn and plenty of feed.
+breed.sheep.akkaraman	Akkaraman	Akkaraman
+breed.sheep.akkaraman.note	Bozkırın koyunu. Dayanıklı, az süt.	The steppe sheep. Hardy, little milk.
+breed.sheep.kivircik	Kıvırcık	Kıvırcık
+breed.sheep.kivircik.note	Eti makbul, kuzusu iyi para eder.	Prized meat; its lambs fetch good prices.
+breed.sheep.merinos	Merinos	Merino
+breed.sheep.merinos.note	Döl verimi yüksek, sık ikiz doğurur.	Very fertile, often has twins.
+breed.sheep.sakiz	Sakız	Chios
+breed.sheep.sakiz.note	Çok süt, çok ikiz. Hastalığa hassas.	Lots of milk, lots of twins. Prone to disease.
+breed.chicken.koy	Köy tavuğu	Village hen
+breed.chicken.koy.note	Gezen tavuk. Az yumurtlar, sağlamdır.	Free-range hen. Lays little but is tough.
+breed.chicken.atak	Atak-S	Atak-S
+breed.chicken.atak.note	Yerli hibrit, kahverengi yumurta.	Turkish hybrid, brown eggs.
+breed.chicken.lohmann	Lohmann Brown	Lohmann Brown
+breed.chicken.lohmann.note	En çok yumurtlayan; hastalığa hassas.	The best layer; prone to disease.
+breed.chicken.denizli	Denizli horozu	Denizli rooster
+breed.chicken.denizli.note	Uzun öten ünlü horoz. Yumurta yok ama aileyi neşelendirir.	Famous long-crowing rooster. No eggs, but it cheers up the family.
+breed.goose.yerli	Yerli kaz	Native goose
+breed.goose.yerli.note	İlkbaharda yumurtlar, kışın iyi satılır.	Lays in spring, sells well in winter.
+breed.goose.kars	Kars kazı	Kars goose
+breed.goose.kars.note	Soğuğa çok dayanıklı, kışın çok aranır.	Very cold-hardy, in high demand in winter.
+breed.goose.embden	Embden	Embden
+breed.goose.embden.note	İri beyaz kaz, et verimi yüksek.	Large white goose, lots of meat.
+breed.goose.toulouse	Toulouse	Toulouse
+breed.goose.toulouse.note	Ağır gri kaz.	Heavy grey goose.
+breed.dog.sokak	Sokak köpeği	Stray dog
+breed.dog.sokak.note	Köyden sahiplen. Tilkiyi biraz caydırır.	Adopt one from the village. Keeps foxes away a little.
+breed.dog.karabas	Karabaş	Karabash
+breed.dog.karabas.note	Çoban köpeği. Kümesi ve ağılı korur.	Shepherd dog. Guards the coop and the fold.
+breed.dog.akbas	Akbaş	Akbash
+breed.dog.akbas.note	Beyaz sürü koruyucusu.	White livestock guardian.
+breed.dog.kangal	Kangal	Kangal
+breed.dog.kangal.note	Kurdun korkulu rüyası.	A wolf's worst nightmare.
+# --- Hastalıklar
+disease.fmd	şap	foot-and-mouth disease
+disease.diarrhea	ishal	diarrhoea
+disease.lameness	topallık	lameness
+disease.pneumonia	zatürre	pneumonia
+disease.mastitis	meme iltihabı	mastitis
+disease.sheeppox	koyun çiçeği	sheep pox
+disease.tickfever	kene ateşi	tick fever
+disease.newcastle	Newcastle	Newcastle disease
+disease.coccidiosis	koksidiyoz	coccidiosis
+disease.cold	soğuk algınlığı	a cold
+disease.parasite	parazit	parasites
+# --- Yapılar, ekipman, araçlar
+barn.0	Harap ahır	Run-down barn
+barn.1	Onarılmış ahır	Repaired barn
+barn.2	Genişletilmiş ahır	Extended barn
+barn.3	Modern ahır	Modern barn
+coop.0	Eski kümes	Old coop
+coop.1	Sağlam kümes	Sturdy coop
+coop.2	Büyük kümes	Large coop
+item.milker	Sağım makinesi	Milking machine
+item.milker.note	Sağım el yerine makineyle: sürü büyüse de 1–2 enerji.	Machine milking: just 1–2 energy even with a big herd.
+item.store	Yem deposu	Feed store
+item.store.note	Yem stoğu 500 kg yerine 3.000 kg. Kışa hazırlık için şart.	Feed capacity goes from 500 kg to 3,000 kg. Essential for winter.
+item.tank	Süt soğutma tankı	Milk cooling tank
+item.tank.note	Sütü özel alıcıya soğuk teslim edersin: litre fiyatı +%20.	Sell chilled milk to a private buyer: +20% per litre.
+item.silo	Yem silosu	Feed silo
+item.silo.note	Depoya ek 7.000 kg kapasite. Önce yem deposu gerekir.	Adds 7,000 kg of storage. Needs the feed store first.
+item.cart	El arabası	Wheelbarrow
+item.cart.note	Dededen kalma. Pazara gidiş 3 enerji, en fazla 90 yumurta.	Grandpa's old one. Market trip costs 3 energy, carries up to 90 eggs.
+item.moto	Motosiklet	Motorbike
+item.moto.note	Pazara gidiş 2 enerji. Pazara 300 yumurtaya kadar taşırsın.	Market trip costs 2 energy. Carries up to 300 eggs.
+item.pickup	Eski pikap	Old pickup truck
+item.pickup.note	Pazar 1 enerji. Nakliye ve yem teslimatı bedava, pazarda +%8 fiyat.	Market trip costs 1 energy. Free transport and feed delivery, +8% at market.
+item.tractor	Traktör ve tarla	Tractor and field
+item.tractor.note	Kendi samanını ve arpanı ekersin: yem %35 ucuza gelir.	Grow your own hay and barley: feed costs 35% less.
+# --- Kredi
+loan.cond.cow	En az 1 inek (çiftçi kaydı)	At least 1 cow (farmer registration)
+loan.cond.herd120	Hayvan varlığı en az 120.000 ₺	Livestock worth at least 120,000 ₺
+loan.cond.herd350	Hayvan varlığı en az 350.000 ₺	Livestock worth at least 350,000 ₺
+# --- Hedefler
+goal.firstCow	Kendi çabanla ilk ineğini al	Buy your first cow with your own hard work
+goal.chickens5	Kümeste 5 tavuk	5 hens in the coop
+goal.barnRepaired	Ahırı onar	Repair the barn
+goal.dog	Bir köpek edin	Get a dog
+goal.vaccinated	Bütün hayvanları aşılat (en az 5 hayvan)	Vaccinate every animal (at least 5)
+goal.firstLamb	İlk kuzunu doğurt	Your first lamb is born
+goal.firstCalf	İlk buzağını doğurt	Your first calf is born
+goal.cows3	3 sağmal inek	3 dairy cows
+goal.milker	Sağım makinesi al	Buy a milking machine
+goal.winter	İlk kışı çıkar (2. yıl Mart)	Survive the first winter (March, year 2)
+goal.moto	Motosiklet al	Buy a motorbike
+goal.pickup	Pikap al	Buy a pickup truck
+goal.savings	Borçsuz 250.000 ₺ birikim	250,000 ₺ saved with no debt
+goal.tractor	Traktör al	Buy a tractor
+# --- Süt fişi
+milk.cow	İnek sütü	Cow's milk
+milk.sheep	Koyun sütü	Sheep's milk
+# --- Defter (log)
+log.arrived	Dedenin köydeki evine taşındınız. Ahır harap, kümes eski. Kasada {0} var.	You moved into your grandfather's village house. The barn is run-down, the coop is old. You have {0}.
+log.dayjob	Komşunun tarlasında gündelik çalıştın: +{0}.	You worked a day on the neighbour's field: +{0}.
+log.market	İlçe pazarına gittin ({0}).	You went to the town market ({0}).
+log.bought	{0} aldın, adı {1}: {2}.	You bought a {0} named {1}: {2}.
+log.bought.ram	{0} koç aldın, adı {1}: {2}.	You bought a {0} ram named {1}: {2}.
+log.bought.poultry	{0} aldın: {1}.	You bought a {0}: {1}.
+log.sold.market	{0} pazarda satıldı: {1}.	{0} was sold at the market: {1}.
+log.sold.dealer	{0} celebe satıldı: {1}.	{0} was sold to the travelling dealer: {1}.
+log.sold.poultry	{0} adet {1} satıldı: {2}.	Sold {0} × {1}: {2}.
+log.vet.ok	Veteriner {0} hayvana baktı ({1}). Hepsi iyileşti.	The vet treated {0} animal(s) ({1}). All recovered.
+log.vet.partial	Veteriner {0} hayvana baktı ({1}). {2} tanesi iyileşti, diğerleri için yarın tekrar dene.	The vet treated {0} animal(s) ({1}). {2} recovered; try again tomorrow for the rest.
+log.vaccinated	{0} hayvan aşılandı: {1}. 6 ay korumalı.	{0} animal(s) vaccinated: {1}. Protected for 6 months.
+log.pregnant	{0} gebe kaldı! Doğuma {1} gün var.	{0} is pregnant! {1} days until birth.
+log.breedfail	{0} için çiftleşme tutmadı. 21 gün sonra tekrar dene.	Mating didn't take for {0}. Try again in 21 days.
+log.breedfail.paid	{0} için tohumlama tutmadı ({1} gitti). 21 gün sonra tekrar dene.	Breeding didn't take for {0} ({1} spent). Try again in 21 days.
+log.feed	{0} kg yem aldın: {1}.	You bought {0} kg of feed: {1}.
+log.feed.delivered	{0} kg yem aldın: {1} (teslimat dahil).	You bought {0} kg of feed: {1} (delivery included).
+log.eggs.shop	Bakkala {0} yumurta verdin: {1}.	You sold {0} eggs to the grocer: {1}.
+log.eggs.shop.goose	Bakkala {0} yumurta ve {2} kaz yumurtası verdin: {1}.	You sold {0} eggs and {2} goose eggs to the grocer: {1}.
+log.eggs.bazaar	Köy pazarında {0} yumurta sattın: {1}.	You sold {0} eggs at the village bazaar: {1}.
+log.gooseeggs.market	{0} kaz yumurtası pazarda satıldı: {1}.	Sold {0} goose eggs at the market: {1}.
+log.upgrade	{0} hazır: {1}.	{0} is ready: {1}.
+log.wife.home	Zeynep yarından itibaren evde.	From tomorrow Zeynep will stay home.
+log.wife.help	Zeynep yarından itibaren hayvanlara yardım edecek.	From tomorrow Zeynep will help with the animals.
+log.wife.work	Zeynep yarından itibaren gündeliğe gidecek.	From tomorrow Zeynep will take day jobs.
+log.loan	Ziraat kredisi çekildi: {0}. 12 ay boyunca aylık {1} taksit.	Farm loan taken: {0}. Monthly instalment of {1} for 12 months.
+log.loanpaid	Kredi erken kapatıldı: {0}.	Loan paid off early: {0}.
+log.goal	Hedef tamamlandı: {0}.	Goal complete: {0}.
+# --- Gün sonu olayları
+ev.feedshort	Yem yetmedi! Hayvanların bir kısmı aç kaldı.	Not enough feed! Some animals went hungry.
+ev.nofeed	Hayvanlara yem verilmedi!	The animals weren't fed!
+ev.nofeed.grazed	Yem verilmedi; otlayan hayvanlar idare etti, kanatlılar aç kaldı.	No feed given; grazing animals got by, the poultry went hungry.
+ev.nomilk	Sağım yapılmadı: süt boşa gitti, memeler şişti.	No milking today: the milk was wasted and udders swelled.
+ev.sick	{0} hastalandı: {1}. Veteriner çağır!	{0} fell ill: {1}. Call the vet!
+ev.died.sick	{0} {1} yüzünden öldü.	{0} died of {1}.
+ev.died.hunger	{0} açlıktan öldü.	{0} starved to death.
+ev.fox	Gece tilki kümese girdi: {0} kanatlı kayıp.	A fox got into the coop at night: {0} bird(s) lost.
+ev.fox.nodog	Gece tilki kümese girdi: {0} kanatlı kayıp. Bir köpek olsaydı...	A fox got into the coop at night: {0} bird(s) lost. If only you had a dog...
+ev.wolf	Kurt ağıla saldırdı, {0} kayıp.	A wolf attacked the fold; {0} is gone.
+ev.dry	{0} kurudu, sütü kesildi. Tekrar sağmal olması için gebe kalıp doğurması gerek.	{0} has dried off. She needs to get pregnant and calve to give milk again.
+ev.adult	{0} büyüdü, artık ergin.	{0} is now fully grown.
+ev.stillborn	{0} ölü doğum yaptı. Çok zayıf düşmüştü.	{0} had a stillbirth. She was too weak.
+ev.birth.calf	{0} doğurdu! Yeni buzağı: {1} ({2}). Yeniden sağmal.	{0} gave birth! New calf: {1} ({2}). She's milking again.
+ev.birth.lamb	{0} doğurdu! Yeni kuzu: {1} ({2}). Yeniden sağmal.	{0} gave birth! New lamb: {1} ({2}). She's milking again.
+ev.birth.twins	{0} ikiz doğurdu: {1} ({2}) ve {3} ({4}). Yeniden sağmal.	{0} had twins: {1} ({2}) and {3} ({4}). She's milking again.
+ev.barnover	Ahır kapasitesi aşıldı: hayvanlar sıkışık, hastalık riski arttı.	The barn is over capacity: animals are crowded, disease risk is up.
+ev.coopover	Kümes kapasitesi aşıldı: kanatlılar sıkışık.	The coop is over capacity: the birds are crowded.
+ev.wifepaid	Zeynep gündelikten {0} getirdi.	Zeynep brought home {0} from a day job.
+ev.wifenojob	Zeynep bugün iş bulamadı.	Zeynep couldn't find work today.
+ev.negative	Kasa ekside, bakkala veresiye yazdırıyorsunuz. Evde huzursuzluk var.	You're in the red and buying on credit at the grocer. Tension at home.
+ev.grant	Bakanlık hayvancılık desteği yattı: {0}.	The ministry's livestock subsidy arrived: {0}.
+ev.bills	Ay sonu: elektrik, su, mutfak ve okul servisi {0}.	Month end: electricity, water, groceries and school bus {0}.
+ev.bills.loan	Ay sonu: faturalar {0} + kredi taksiti {1}.	Month end: bills {0} + loan instalment {1}.
+ev.bills.loanend	Ay sonu: faturalar {0} + son kredi taksiti {1}. Kredi bitti!	Month end: bills {0} + final loan instalment {1}. Loan cleared!
+ev.prices	Yeni hafta fiyatları: süt {0} ₺/lt, yem {1} ₺/kg.	This week's prices: milk {0} ₺/L, feed {1} ₺/kg.
+rev.hay	Komşu Hasan Amca bir araba saman getirdi (+{0} kg yem).	Neighbour Uncle Hasan brought a cart of hay (+{0} kg feed).
+rev.storm	Fırtına ahırın çatısından kiremit uçurdu. Usta parası: {0}.	A storm blew tiles off the barn roof. Repairs: {0}.
+rev.feedup	Yem fabrikası zam yaptı (+%12).	The feed mill raised prices (+12%).
+rev.milkdown	Mandıra süt alım fiyatını düşürdü.	The dairy cut its milk price.
+rev.milkup	Mandıra süt fiyatına zam yaptı.	The dairy raised its milk price.
+rev.schooltrip	Okul gezi parası istedi: {0}. Çocuklar çok sevindi.	The school asked for trip money: {0}. The kids were thrilled.
+rev.lame	{0} topallamaya başladı.	{0} started limping.
+rev.wedding	Köyde düğün vardı, bütün aile eğlendi.	There was a village wedding and the whole family had fun.
+rev.firewood	Soba için odun ve kömür aldın: {0}.	You bought wood and coal for the stove: {0}.
+rev.oldpay	Şehirden eski bir alacağın yattı: {0}.	An old debt from the city was finally paid to you: {0}.
+rev.heat	Sıcak dalgası: ahırda sinek arttı, hijyen düştü.	Heatwave: flies in the barn, hygiene dropped.
+# --- Oyun sonu
+over.bankrupt	İflas	Bankrupt
+over.bankrupt.desc	Borçlar ödenemez hale geldi. Banka ve bakkal kapıya dayandı; aile şehre geri döndü.	The debts became unpayable. The bank and the grocer came knocking; the family moved back to the city.
+over.family	Aile dağıldı	The family gave up
+over.family.desc	Zeynep ve çocuklar bu hayata daha fazla dayanamadı. Şehre geri döndünüz.	Zeynep and the kids couldn't take this life any more. You moved back to the city.
+over.stats	Gün {0} · Tamamlanan hedef {1}/{2} · Sürü {3} hayvan	Day {0} · Goals {1}/{2} · Herd {3} animals
+over.restart	Yeniden başla	Start again
+# --- Bildirimler (toast)
+toast.fed	Hayvanlar yemlendi.	The animals have been fed.
+toast.grazed	Sürü otlakta. Akşam daha az yem yiyecekler.	The herd is out grazing. They'll eat less feed tonight.
+toast.milked	Sağım bitti. Süt akşam mandıra aracına teslim edilecek.	Milking done. The dairy truck will collect it this evening.
+toast.cleanbarn	Ahır temizlendi, gübre yığına taşındı.	Barn mucked out.
+toast.cleancoop	Kümes temizlendi.	Coop cleaned.
+toast.dayjob	Gündelik: +{0}.	Day job: +{0}.
+toast.market	İlçe pazarındasın.	You're at the town market.
+toast.bought	{0} çiftliğe geldi.	The {0} has arrived at the farm.
+toast.sold	Satıldı: {0}.	Sold: {0}.
+toast.vet.ok	Tedavi başarılı.	Treatment worked.
+toast.vet.partial	Tedavi kısmen tuttu.	Treatment partly worked.
+toast.vaccinated	Aşı yapıldı.	Vaccinated.
+toast.pregnant	Tuttu! Gebe.	It took! She's pregnant.
+toast.breedfail	Tutmadı. 21 gün sonra tekrar dene.	Didn't take. Try again in 21 days.
+toast.feed	{0} kg yem depoda.	{0} kg of feed in store.
+toast.earned	+{0}	+{0}
+toast.upgrade	Hayırlı olsun!	Congratulations!
+toast.loan	Kredi hesaba yattı.	The loan is in your account.
+toast.loanpaid	Borç kapandı.	Debt cleared.
+# --- Hatalar
+err.gameover	Oyun bitti.	The game is over.
+err.unknown	Bu şu an yapılamıyor.	That can't be done right now.
+err.energy	Enerjin yetmiyor. Eve gidip uyu.	Not enough energy. Go home and sleep.
+err.money	Kasada yeterli para yok.	Not enough money.
+err.noanimals	Hiç hayvanın yok.	You have no animals.
+err.nofeed	Yem stoğu yok. Pazardan yem sipariş et.	No feed in store. Order feed from the market.
+err.noruminants	Otlatacak hayvan yok.	No animals to graze.
+err.grazeclosed	Otlak Kasım–Mart arası kapalı.	Pasture is closed November–March.
+err.nomilking	Sağmal hayvan yok.	No animals in milk.
+err.nojob	Bugün gündelik iş yok.	No day work today.
+err.notmarketday	İlçe pazarı bugün kapalı.	The town market is closed today.
+err.needmarket	Bunun için önce pazara gitmelisin.	You need to go to the market first.
+err.toomanydogs	Üç köpek yeter, fazlası köyü ayağa kaldırır.	Three dogs is plenty; more would wake the whole village.
+err.barnfull	Ahırda yer yok. Ahırı büyüt.	No room in the barn. Expand it.
+err.coopfull	Kümeste yer yok. Kümesi büyüt.	No room in the coop. Expand it.
+err.nosick	Hasta hayvan yok.	No sick animals.
+err.allvaccinated	Hepsi zaten aşılı.	They're all vaccinated already.
+err.postpartum	Doğumdan sonra en az 40 gün beklemelisin.	Wait at least 40 days after giving birth.
+err.heatwait	Bir sonraki kızgınlığa {0} gün var.	Next heat in {0} days.
+err.storefull	Depo dolu.	The store is full.
+err.noeggs	Satacak yumurta yok.	No eggs to sell.
+err.nobazaar	Köy pazarı yalnızca Cumartesi, pazara gidince.	The village bazaar is only on Saturday, once you're at the market.
+err.maxlevel	En üst seviyede.	Already at the top level.
+err.owned	Zaten sende var.	You already own it.
+err.requires	Önce gerekli olanı al.	Buy the prerequisite first.
+err.loanactive	Önce mevcut krediyi bitir.	Pay off your current loan first.
+err.loancond	Kredi şartları sağlanmıyor.	You don't meet the loan conditions.
+task.done	Yapıldı	Done
+# --- Arayüz: üst şerit ve menü
+hud.money	Kasa	Cash
+hud.energy	Enerji	Energy
+hud.feed	Yem	Feed
+hud.morale	Aile morali	Family morale
+ui.menu.animals	Hayvanlar	Animals
+ui.menu.market	Pazar	Market
+ui.menu.build	Yapılar	Buildings
+ui.menu.family	Aile ve Banka	Family & Bank
+ui.menu.log	Köy defteri	Village diary
+ui.menu.settings	Ayarlar	Settings
+ui.sleep	Uyu · Günü bitir	Sleep · End day
+ui.sleep.title	Günü bitir	End the day
+ui.sleep.desc	Eve gir ve uyu. Süt mandıraya gider, hayvanlar beslenir, olaylar yaşanır, yeni gün başlar.	Go inside and sleep. The milk goes to the dairy, the animals eat, things happen, a new day begins.
+ui.hint.tap	Bir yere dokun: karakterin oraya yürür. Binalara ve hayvanlara dokununca menü açılır.	Tap anywhere to walk there. Tap buildings and animals to open their menus.
+ui.hint.working	Çalışıyor...	Working...
+ui.fade.sleep	İyi geceler...	Good night...
+ui.fade.market	İlçe pazarına gidiliyor...	Heading to the town market...
+ui.fade.dayjob	Komşunun tarlasında gündelik...	A day's work on the neighbour's field...
+# --- Bildirimler
+ui.notice.firstcow	İlk hedef: dedenin boş ahırına bir inek. En ucuz inek (Yerli Kara) {0} + nakliye. Köy yolundaki tabeladan pazara git.	First goal: a cow for grandpa's empty barn. The cheapest cow (Native Black) is {0} + transport. Go to market from the signpost on the village road.
+ui.notice.market	Bugün ilçe hayvan pazarı kurulu.	The town livestock market is open today.
+ui.notice.market.sat	Bugün ilçe pazarı kurulu. Cumartesi: köy pazarında yumurta da satılır.	The town market is open today. Saturday: you can also sell eggs at the village bazaar.
+ui.notice.kurban	Kurban Bayramı'na {0} gün var: erkek kuzu ve danaların fiyatı %60 yüksek.	{0} days to Eid al-Adha: male lambs and calves sell for 60% more.
+ui.notice.sick	{0} hasta hayvan var. Veteriner çağır.	{0} sick animal(s). Call the vet.
+ui.notice.feed	Yem stoğu {0} günlük kaldı!	Only {0} day(s) of feed left!
+ui.notice.bills	Ay sonu faturalarına {0} gün kaldı: {1}.	{0} day(s) until the month's bills: {1}.
+ui.notice.bills.today	Bu akşam ay sonu faturaları ödenecek: {1}. ({0})	The month's bills are due tonight: {1}. ({0})
+ui.notice.nograze	Otlak kapalı. Büyükbaş ve koyunlar tamamen yemle beslenmeli.	The pasture is closed. Cattle and sheep must be fed entirely on feed.
+ui.notice.tired	Enerjin bitti. Eve git ve uyu.	You're out of energy. Go home and sleep.
+# --- Genel
+ui.do	Yap	Do it
+ui.go	Git	Go
+ui.buy	Satın al	Buy
+ui.buy.ram	Koç al · {0}	Buy a ram · {0}
+ui.adopt	Sahiplen	Adopt
+ui.sell	Sat	Sell
+ui.sell.n	{0} tane sat	Sell {0}
+ui.cancel	Vazgeç	Cancel
+ui.show	Haritada göster	Show on map
+ui.free	Bedava	Free
+ui.owned	Sende var	Owned
+ui.current	Şu an	Current
+ui.total	Toplam	Total
+ui.on	Açık	On
+ui.off	Kapalı	Off
+ui.count	{0} adet	{0} total
+ui.energy.cost	{0} enerji	{0} energy
+ui.transport	+ nakliye {0}	+ transport {0}
+ui.female	dişi	female
+ui.male	erkek	male
+ui.age.days	{0} günlük	{0} days old
+ui.age.months	{0} aylık	{0} months old
+ui.age.years	{0} yaşında	{0} years old
+ui.capacity	Doluluk {0} / {1} birim · Hijyen %{2}	Occupancy {0} / {1} units · Hygiene {2}%
+ui.capacity.short	Kapasite (birim)	Capacity (units)
+# --- Görevler
+task.feed	Hayvanları yemle	Feed the animals
+task.graze	Sürüyü otlağa çıkar	Take the herd to pasture
+task.milk	Sağım	Milking
+task.cleanbarn	Ahırı temizle	Muck out the barn
+task.cleancoop	Kümesi temizle	Clean the coop
+task.dayjob	Komşunun tarlasında gündelik	Day job on the neighbour's field
+ui.task.feed.desc	Bugün yaklaşık {0} kg yem gider. Depoda {1} kg var.	About {0} kg of feed today. {1} kg in store.
+ui.task.graze.desc	Büyükbaş ve koyunların yem ihtiyacı %60 azalır.	Cuts cattle and sheep feed needs by 60%.
+ui.task.milk.desc	{0} sağmal hayvan, tahmini {1} lt. Süt akşam mandıra aracına teslim edilir.	{0} animal(s) in milk, about {1} L. The dairy truck collects it in the evening.
+ui.task.cleanbarn.desc	Hijyen %{0}. Kirli ahırda hastalık 2,5 kat artar.	Hygiene {0}%. A dirty barn makes disease 2.5× more likely.
+ui.task.cleancoop.desc	Hijyen %{0}. Kirli kümeste yumurta azalır.	Hygiene {0}%. A dirty coop means fewer eggs.
+ui.task.dayjob.desc	Bugün iş var: +{0}. Günün yarısını alır.	Work is available today: +{0}. Takes half your day.
+# --- Mekânlar
+ui.spot.house	Dededen kalma ev	Grandpa's house
+ui.spot.house.sub	Zeynep, Elif ve Ali burada.	Zeynep, Elif and Ali live here.
+ui.spot.shed	Yem deposu	Feed store
+ui.spot.road	Köy yolu	Village road
+ui.spot.pasture	Otlak	Pasture
+ui.spot.doghouse	Köpek kulübesi	Dog kennel
+ui.pasture.open	Otlak açık (Nisan–Ekim).	The pasture is open (April–October).
+ui.pasture.closed	Otlak kapalı (Kasım–Mart).	The pasture is closed (November–March).
+ui.road.marketday	Bugün ilçe pazarı kurulu.	The town market is open today.
+ui.road.nomarket	Bir sonraki pazara {0} gün var.	Next market in {0} day(s).
+ui.market.go	İlçe pazarına git	Go to the town market
+ui.market.go.desc	Hayvan alıp satmak için. Gidiş {0} enerji.	To buy and sell animals. The trip costs {0} energy.
+ui.market.here	Pazardasın: alım ve satım tam fiyatla.	You're at the market: buy and sell at full price.
+ui.shop.title	Köy bakkalı	Village grocer
+ui.shop.desc	Yumurtayı her gün alır ama ucuz: {1} ₺. Stok: {0} yumurta.	Buys eggs every day, but cheaply: {1} ₺. Stock: {0} eggs.
+ui.dogs.count	{0} köpek	{0} dog(s)
+ui.dogs.desc	Köpekler geceleri tilkiyi ve kurdu uzak tutar. Kangal ve Akbaş kurda karşı en iyisidir.	Dogs keep foxes and wolves away at night. Kangals and Akbash dogs are best against wolves.
+ui.dogs.adopt	Köyden sokak köpeği sahiplen	Adopt a stray from the village
+ui.field.desc	Kendi tarlanda saman ve arpa ekiyorsun: yem %35 daha ucuza geliyor.	You grow your own hay and barley: feed costs 35% less.
+# --- Hayvanlar
+ui.herd.sub	{0} hayvan · toplam değer {1}	{0} animals · total value {1}
+ui.herd.empty	Ahır boş, kümes sessiz. Köy yolundaki tabeladan ilçe pazarına git, ilk ineğini al. Köyden bir sokak köpeğini de hemen sahiplenebilirsin.	The barn is empty, the coop is quiet. Go to the town market from the signpost and buy your first cow. You can also adopt a stray dog right away.
+ui.poultry	Kanatlılar	Poultry
+ui.vet	Veteriner · {0}	Vet · {0}
+ui.vet.all	Bütün hastalara veteriner · {0}	Vet for all sick animals · {0}
+ui.vacc	Aşıla · {0}	Vaccinate · {0}
+ui.vacc.all	Aşısızları aşılat · {0}	Vaccinate the rest · {0}
+ui.sell.market	Bugün pazardasın: hayvanlar tam fiyata satılır.	You're at the market today: animals sell at full price.
+ui.sell.dealer	Pazar dışında hayvanı köye gelen celep alır, %20 daha ucuza.	Off market days the travelling dealer buys, 20% cheaper.
+ui.sell.atmarket	Pazarda sat · {0}	Sell at market · {0}
+ui.sell.todealer	Celebe sat · {0}	Sell to dealer · {0}
+ui.sell.confirm.title	Satış	Sale
+ui.sell.confirm	{0} için {1} teklif var. Satılsın mı?	The offer for {0} is {1}. Sell?
+ui.health	Sağlık	Health
+ui.health.avg	Ortalama sağlık	Average health
+ui.milk	Süt	Milk
+ui.milk.perday	≈ {0} lt/gün	≈ {0} L/day
+ui.value	Değeri	Value
+ui.value.each	Tanesi	Each
+ui.eggs.perday	Yumurta / gün	Eggs / day
+ui.pill.sick	Hasta: {0}	Sick: {0}
+ui.pill.hungry	Aç ({0} gün)	Hungry ({0} days)
+ui.pill.young	Yavru · {0} gün sonra ergin	Young · grown in {0} days
+ui.pill.milking	Sağmal · {0}. gün	In milk · day {0}
+ui.pill.dry	Kuru	Dry
+ui.pill.ram	Koç	Ram
+ui.pill.bull	Erkek	Male
+ui.pill.preg	Gebe · doğuma {0} gün	Pregnant · due in {0} days
+ui.pill.vacc	Aşılı · {0} gün	Vaccinated · {0} days
+ui.pill.novacc	Aşısız	Not vaccinated
+ui.pill.nsick	{0} hasta	{0} sick
+ui.pill.nunvacc	{0} aşısız	{0} unvaccinated
+ui.pill.allvacc	Hepsi aşılı	All vaccinated
+ui.breed.ai	Suni tohumlama · {0}	Artificial insemination · {0}
+ui.breed.ramhire	Komşunun koçuna ver · {0}	Use the neighbour's ram · {0}
+ui.breed.bull	Boğaya ver (bedava)	Use your bull (free)
+ui.breed.ram	Koça ver (bedava)	Use your ram (free)
+ui.breed.milk	{0} lt süt/gün · {1} kg yem	{0} L milk/day · {1} kg feed
+ui.breed.eggs	{0} yumurta/gün · {1} g yem	{0} eggs/day · {1} g feed
+ui.breed.feedg	{0} g yem/gün	{0} g feed/day
+ui.breed.goose	İlkbaharda yumurta · {0} g yem	Eggs in spring · {0} g feed
+ui.breed.guard	Koruma: tilki %{0}, kurt %{1}	Guarding: fox {0}%, wolf {1}%
+# --- Pazar
+ui.market.feed	Yem	Feed
+ui.market.eggs	Yumurta	Eggs
+ui.market.animals	Hayvan pazarı	Livestock
+ui.feed.desc	Karma yem ve saman karışımı: {0} ₺/kg. {1}	Mixed feed and hay: {0} ₺/kg. {1}
+ui.feed.delivery	Telefonla sipariş, teslimat {0}.	Order by phone, delivery {0}.
+ui.feed.pickup	Pikapla kendin alırsın, teslimat yok.	You collect it with the pickup, no delivery fee.
+ui.feed.stock	Depo	In store
+ui.feed.store	Depo: {0} / {1} kg	Store: {0} / {1} kg
+ui.feed.daily	Günlük ihtiyaç	Daily need
+ui.feed.days	{0} günlük	{0} days' worth
+ui.feed.fill	Depoyu doldur ({0} kg)	Fill the store ({0} kg)
+ui.feed.storehint	Kış uzun: Yapılar'dan yem deposu alırsan 3.000 kg stoklayabilirsin.	Winter is long: buy a feed store under Buildings to stock 3,000 kg.
+ui.eggs.stock	Yumurta stoğu: {0} tavuk · {1} kaz	Egg stock: {0} hen · {1} goose
+ui.eggs.hint	Yumurta kendiliğinden toplanır. Bekleyen yumurta her gün %4 bozulur.	Eggs are collected automatically. Stored eggs spoil at 4% a day.
+ui.eggs.desc	Bakkal her gün alır ama ucuz ({0} ₺). Cumartesi köy pazarında {1} ₺. Pazara en fazla {2} yumurta taşıyabilirsin.	The grocer buys every day but cheaply ({0} ₺). Saturday's village bazaar pays {1} ₺. You can carry up to {2} eggs.
+ui.eggs.shop	Bakkala ver	Sell to the grocer
+ui.eggs.bazaar	Köy pazarında sat	Sell at the bazaar
+ui.eggs.goose	Kaz yumurtası pazarda	Goose eggs at market
+# --- Yapılar
+ui.build.buildings	Ahır ve kümes	Barn and coop
+ui.build.equipment	Ekipman	Equipment
+ui.build.vehicles	Araçlar	Vehicles
+ui.build.barn.next	Sonraki: {0} — {1} birim, daha az kirlenir.	Next: {0} — {1} units, stays cleaner.
+ui.build.coop.next	Sonraki: {0} — {1} birim, tilkiye karşı daha sağlam.	Next: {0} — {1} units, tougher against foxes.
+ui.build.do	Yap · {0}	Build · {0}
+# --- Aile, giderler, banka, hedefler
+ui.family.tab	Aile	Family
+ui.bills.tab	Giderler	Bills
+ui.bank.tab	Banka	Bank
+ui.goals.tab	Hedefler	Goals
+ui.morale	Aile morali {0}	Family morale {0}
+ui.morale.desc	Moral 40'ın altına düşerse her gün 2 enerji eksik başlarsın. Sıfıra inerse aile şehre döner.	If morale drops below 40 you start each day with 2 less energy. If it hits zero the family moves back to the city.
+ui.wife	eşin	your wife
+ui.wife.home	Evde	At home
+ui.wife.help	Hayvanlara yardım	Helps with animals
+ui.wife.work	Gündeliğe gitsin	Takes day jobs
+ui.wife.home.desc	Ev işleri ve yemek. Aile morali her gün +1.	Housework and cooking. Family morale +1 a day.
+ui.wife.help.desc	Sağımda ve yemde sana yardım eder: her gün +3 enerji.	Helps with milking and feeding: +3 energy every day.
+ui.wife.work.desc	İş olan günler 750 ₺ getirir ama yorulur: moral −1/gün.	Brings 750 ₺ on days with work, but gets tired: morale −1/day.
+ui.wife.tomorrow	Değişiklik yarın sabah geçerli olur.	The change takes effect tomorrow morning.
+ui.kids	çocuklar	the kids
+ui.kids.names	Elif (11) ve Ali (8)	Elif (11) and Ali (8)
+ui.kids.desc	Hafta içi okuldalar. Hafta sonu ister yardım ederler (+3 enerji, moral −1), ister oynarlar (moral +1).	School on weekdays. At weekends they can help (+3 energy, morale −1) or play (morale +1).
+ui.kids.help	Hafta sonu yardım etsinler	Help at weekends
+ui.kids.play	Oynasınlar	Let them play
+ui.kids.today.help	Bugün hafta sonu: çocuklar yardım ediyor.	It's the weekend: the kids are helping.
+ui.kids.today.play	Bugün hafta sonu: çocuklar oynuyor.	It's the weekend: the kids are playing.
+ui.bills.in	Ay sonu faturalarına {0} gün var.	{0} day(s) until the month's bills.
+ui.bills.tonight	Faturalar bu akşam ödenecek.	The bills are due tonight.
+ui.bills.electric	Elektrik ve su	Electricity and water
+ui.bills.kitchen	Mutfak ve market	Groceries
+ui.bills.school	Okul servisi	School bus
+ui.bills.loan	Kredi taksiti	Loan instalment
+ui.bills.warn	Kasa {0} altına düşerse iflas edersin.	If your cash falls below {0} you go bankrupt.
+ui.loan.desc	Ziraat hayvancılık kredisi. 12 ayda geri ödenir, toplam %30 faiz. Aynı anda tek kredi.	Farm livestock loan. Repaid over 12 months, 30% total interest. One loan at a time.
+ui.loan.ok	Uygun	Eligible
+ui.loan.no	Şart sağlanmıyor	Not eligible
+ui.loan.cond	Şart: {0}	Condition: {0}
+ui.loan.monthly	Aylık taksit {0}	Monthly instalment {0}
+ui.loan.take	Kredi çek	Take the loan
+ui.loan.principal	Çekilen	Borrowed
+ui.loan.remaining	Kalan borç	Remaining
+ui.loan.installment	Aylık taksit	Monthly instalment
+ui.loan.months	{0} ay kaldı	{0} months left
+ui.loan.pay	Borcu kapat · {0}	Pay off · {0}
+ui.log.sub	Çiftlikte olan biten, en yenisi üstte.	Everything that happened on the farm, newest first.
+# --- Ayarlar
+ui.set.language	Dil	Language
+ui.set.fps	Kare hızı	Frame rate
+ui.set.fps30	30 FPS (pil dostu)	30 FPS (battery saver)
+ui.set.fps60	60 FPS (akıcı)	60 FPS (smooth)
+ui.set.shadows	Gölgeler	Shadows
+ui.set.game	Oyun	Game
+ui.set.autosave	Oyun otomatik kaydedilir.	The game saves automatically.
+ui.set.new	Yeni oyuna başla	Start a new game
+ui.set.new.confirm	Bütün ilerlemen silinecek. Emin misin?	All your progress will be deleted. Are you sure?
+ui.set.new.yes	Evet, sıfırla	Yes, start over
+# --- Gün sonu raporu
+ui.report.ended	Gün {0} bitti	Day {0} is over
+ui.receipt.head	KÖY MANDIRASI · TESLİM FİŞİ	VILLAGE DAIRY · DELIVERY SLIP
+ui.receipt.total	Mandıra ödemesi	Dairy payment
+ui.receipt.eggs	Toplanan yumurta	Eggs collected
+ui.receipt.feed	Harcanan yem	Feed used
+ui.report.calm	Sakin bir gündü.	A quiet day.
+ui.report.net	Günün kasa farkı	Today's change in cash
+ui.report.next	Yeni güne başla	Start a new day
+# --- Hikâye
+story.kicker	Bir aile hikâyesi	A family story
+story.p1	Şehirde kira, borç, bitmeyen mesai... Sonunda karar verdiniz: Zeynep, Elif, Ali ve sen, deden Hasan'dan kalan köy evine taşınıyorsunuz.	Rent, debt, endless overtime in the city... Finally you decided: Zeynep, Elif, Ali and you are moving into the village house your grandfather Hasan left you.
+story.p2	Ev ayakta ama ahır harap, kümes eski. Kasada {0} var. İlk ineği almak için önce kendi çabanla para biriktirmen gerek.	The house still stands, but the barn is run-down and the coop is old. You have {0}. To buy your first cow you'll have to save up through your own hard work.
+story.p3	Her gün sınırlı enerjin var. Binalara dokunarak işleri yap, gece eve dönüp uyu. Süt akşam mandıraya gider, ay sonu faturalar gelir, kış uzundur. Aç kalan hayvan hastalanır, aşısız sürüye hastalık çabuk yayılır.	You have limited energy each day. Tap buildings to do the work, then go home to sleep. Milk goes to the dairy in the evening, bills come at month end, and winter is long. Hungry animals fall ill, and disease spreads fast in an unvaccinated herd.
+story.start	Köye taşın	Move to the village
+ui.exit.again	Çıkmak için geri tuşuna tekrar bas.	Press back again to exit.
+# --- Rehber
+ui.set.guide	İpuçları, iş işaretleri ve rehber oku	Hints, job markers and guide arrow
+guide.dayjob	Köy yolundaki tabelaya git, komşunun tarlasında gündeliğe çalış ({0}).	Go to the signpost on the village road and do a day's work on the neighbour's field ({0}).
+guide.save	İlk inek için {0} daha lazım. Eve dön ve uyu; bir sonraki pazar {1} gün sonra.	You need {0} more for your first cow. Go home and sleep; the next market is in {1} day(s).
+guide.market	Paran yetiyor! Köy yolundan ilçe pazarına git ve ilk ineğini al.	You can afford it! Take the village road to the town market and buy your first cow.
+guide.buycow	Hayvan pazarındasın: İnekler bölümünden Yerli Kara'yı satın al.	You're at the livestock market: buy a Native Black from the Cows section.
+guide.feed.buy	Yem azaldı. Yem deposuna git ve yem sipariş et.	Feed is running low. Go to the feed store and order more.
+guide.graze	Otlak açık: otlak kapısına git, sürüyü otlağa çıkar. Yemden tasarruf edersin.	The pasture is open: go to the pasture gate and take the herd out. It saves feed.
+guide.fed	Ahıra git ve hayvanları yemle.	Go to the barn and feed the animals.
+guide.milk	Ahıra git ve sağımı yap. Süt akşam mandıraya gider.	Go to the barn and do the milking. The milk goes to the dairy in the evening.
+guide.clean	Ahır kirlendi. Temizlemezsen hastalık riski artar.	The barn is dirty. If you don't clean it, disease risk rises.
+guide.chickens	Biraz para birikti: pazar gününde birkaç tavuk al, yumurta satarsın.	You've saved a bit: buy a few hens on market day and sell eggs.
+guide.sleep	Bugünlük bu kadar. Eve git ve uyu.	That's it for today. Go home and sleep.
+# --- Öğretici kartlar
+tip.kicker	Bilgi	Tip
+tip.ok	Anladım	Got it
+tip.welcome.title	Köyde ilk gün	Your first day in the village
+tip.welcome.body	Ekranda bir yere dokun: karakterin oraya yürür. Binalara dokununca o binanın işleri açılır.\nHer işin bir enerji bedeli var. Enerjin bitince eve dokun ve uyu.\nİlk günlerde sarı ok ne yapacağını gösterecek.	Tap anywhere to walk there. Tap a building to see its jobs.\nEvery job costs energy. When you run out, tap the house and sleep.\nFor the first few days a yellow arrow will show you what to do.
+tip.market.title	İlçe pazarı	The town market
+tip.market.body	İlçe pazarı her gün açık. Hayvanları burada tam fiyatla alıp satarsın.\nPazara gitmeden satarsan köye gelen celep alır ama %20 ucuza.\nCumartesi köy pazarında yumurta daha iyi fiyata gider.	The town market is open every day. Buy and sell animals here at full price.\nIf you sell without going, the village dealer pays 20% less.\nOn Saturday eggs fetch more at the village bazaar.
+tip.firstcow.title	İlk ineğin hayırlı olsun!	Congratulations on your first cow!
+tip.firstcow.body	Her sabah ahıra dokun: önce Yemle, sonra Sağım.\nSüt akşam mandıra aracına gider, parası gün sonunda kasana girer.\nSağmadığın gün süt boşa gider ve meme iltihabı riski artar.\nYem stoğuna dikkat: yem deposundan sipariş edebilirsin.	Every morning tap the barn: Feed first, then Milk.\nThe dairy truck collects the milk in the evening; the money arrives at day's end.\nIf you skip milking, the milk is wasted and the risk of mastitis rises.\nWatch your feed: order more from the feed store.
+tip.feed.title	Yem bitti!	Out of feed!
+tip.feed.body	Aç kalan hayvanın sağlığı her gün düşer, süt ve yumurta azalır.\nYem deposuna dokun ve yem sipariş et. Teslimat aynı gün gelir.\nNisan–Ekim arası sürüyü otlağa çıkarırsan yem ihtiyacı %60 azalır.	Hungry animals lose health every day and give less milk and fewer eggs.\nTap the feed store and order feed. It's delivered the same day.\nFrom April to October, grazing the herd cuts feed needs by 60%.
+tip.chicken.title	Tavuklar geldi	Your hens have arrived
+tip.chicken.body	Tavuklar her gün kendiliğinden yumurtlar; yumurtalar kümeste birikir.\nBekleyen yumurta her gün biraz bozulur, çok bekletme.\nGece tilki gelebilir: bir köpek ve sağlam kümes korur.	Hens lay every day on their own; eggs collect in the coop.\nStored eggs spoil a little each day, so don't wait too long.\nFoxes may come at night: a dog and a sturdy coop protect them.
+tip.sheep.title	Koyunlar	Your sheep
+tip.sheep.body	Koyun sütü inek sütünden daha pahalıya satılır.\nKoça verirsen 5 ay sonra kuzu doğar; bazı ırklar ikiz doğurur.\nKurban Bayramı'ndan önce erkek kuzular çok daha pahalı satılır.	Sheep's milk sells for more than cow's milk.\nAfter mating, a lamb is born about 5 months later; some breeds often have twins.\nMale lambs sell for much more just before Eid al-Adha.
+tip.goose.title	Kazlar	Your geese
+tip.goose.body	Kazlar yalnızca ilkbaharda yumurtlar; kaz yumurtası pahalıdır.\nKışın kaz eti çok aranır: kazlar kışın en iyi fiyatı bulur.	Geese only lay in spring, and goose eggs are valuable.\nGoose meat is in demand in winter, so geese sell best then.
+tip.dog.title	Çiftliğin bekçisi	Your farm's guardian
+tip.dog.body	Köpek geceleri tilkiyi kümesten, kurdu ağıldan uzak tutar.\nKangal ve Akbaş kurda karşı en iyisidir; iki köpek daha da iyi korur.\nKöpeğin de yem yer ve aşı ister.	Dogs keep foxes away from the coop and wolves away from the fold at night.\nKangals and Akbash dogs are best against wolves; two dogs protect even better.\nDogs also eat feed and need vaccinations.
+tip.sick.title	Hasta hayvan!	A sick animal!
+tip.sick.body	Hasta hayvan süt ve yumurta vermez, sağlığı her gün düşer; tedavi edilmezse ölebilir.\nHayvanlar menüsünden veteriner çağır.\nAşılı hayvan çok daha az hastalanır; ahırı temiz tutmak da riski azaltır.	A sick animal gives no milk or eggs and loses health every day; untreated, it can die.\nCall the vet from the Animals menu.\nVaccinated animals get sick much less often, and a clean barn lowers the risk too.
+tip.pregnant.title	Gebe!	Pregnant!
+tip.pregnant.body	Doğuma kalan gün hayvanın kartında yazar.\nDoğumdan sonra hayvan yeniden bol süt verir.\nGebe hayvanı iyi besle: zayıf düşerse ölü doğum olabilir.	The days left until birth are shown on the animal's card.\nAfter giving birth she gives plenty of milk again.\nFeed her well: if she gets too weak, the birth may fail.
+tip.dry.title	Süt kesildi	Her milk has dried up
+tip.dry.body	Sağmal hayvanlar doğumdan bir süre sonra kurur ve süt vermez.\nYeniden süt için gebe kalıp doğurması gerekir: hayvan kartından tohumlat ya da koça ver.\nKuru hayvan daha az yem yer ama yine de beslenmeli.	Dairy animals dry off some time after giving birth and stop giving milk.\nTo milk again she must get pregnant and give birth: breed her from her card.\nA dry animal eats less but still needs feeding.
+tip.newborn.title	Yeni doğan	A newborn
+tip.newborn.body	Yavru büyüdükçe değeri artar; ergin olunca dişiler sağmal olabilir.\nYavrular hastalığa daha yatkındır: aşılat ve iyi besle.\nErkek yavruyu Kurban öncesi satmak iyi kazandırır.	Young animals gain value as they grow; grown females can be milked.\nYoung animals catch diseases more easily: vaccinate and feed them well.\nSelling young males just before Eid al-Adha pays well.
+tip.bills.title	Ay sonu yaklaşıyor	Month end is coming
+tip.bills.body	Her 30 günde elektrik, su, mutfak ve okul servisi ödenir.\nKasa eksiye düşerse aile morali bozulur; −20.000 ₺'nin altı iflas demek.\nAile ve Banka menüsünden giderleri görebilirsin.	Every 30 days you pay electricity, water, groceries and the school bus.\nIf your cash goes negative, family morale drops; below −20,000 ₺ you go bankrupt.\nSee your bills in the Family & Bank menu.
+tip.morale.title	Aile morali düşüyor	Family morale is falling
+tip.morale.body	Moral 40'ın altına inerse her gün daha az enerjiyle başlarsın.\nZeynep'i bir süre evde bırak, çocuklar hafta sonu oynasın.\nBorçlar, ölen hayvanlar ve uzun kış morali düşürür.	Below 40 morale you start each day with less energy.\nLet Zeynep stay home for a while and let the kids play at weekends.\nDebt, dead animals and a long winter all hurt morale.
+tip.wifework.title	Zeynep gündelikte	Zeynep is taking day jobs
+tip.wifework.body	İş olan günler 750 ₺ getirir ama yorulur; aile morali her gün biraz düşer.\nKışın iş bulmak zordur.\nGörevini Aile ve Banka menüsünden değiştirebilirsin.	On days with work she brings home 750 ₺, but she gets tired and morale drops a little each day.\nWork is hard to find in winter.\nChange her task in the Family & Bank menu.
+tip.loan.title	Kredi çektin	You took a loan
+tip.loan.body	Taksit her ay faturalarla birlikte kasadan düşer.\nParan yeterse Banka sekmesinden borcu erken kapatabilirsin.\nAynı anda yalnızca bir kredi çekilebilir.	The instalment is taken from your cash each month with the bills.\nIf you have enough money, pay it off early from the Bank tab.\nYou can only have one loan at a time.
+tip.winter.title	Kış geldi	Winter is here
+tip.winter.body	Otlak kapalı: büyükbaş ve koyunlar tamamen yemle beslenir, yem de pahalanır.\nGündelik iş azalır, soba için odun parası çıkar.\nHayvanlar kışın daha kolay hastalanır; aşıları ve yem stoğunu kontrol et.	The pasture is closed: cattle and sheep eat only feed, and feed costs more.\nThere's little day work, and you'll need money for firewood.\nAnimals fall ill more easily in winter; check vaccinations and feed stock.
+tip.grazing.title	Otlak açık	The pasture is open
+tip.grazing.body	Otlak kapısına dokun ve sürüyü otlağa çıkar.\nOtlayan inek ve koyunlar %60 daha az yem yer.\nOtlatma 3 enerji alır ama yem parasından çok tasarruf ettirir.	Tap the pasture gate and take the herd out to graze.\nGrazing cows and sheep eat 60% less feed.\nGrazing costs 3 energy but saves a lot of money on feed.
+tip.barn.title	Ahır büyüdü	The barn is bigger
+tip.barn.body	Ahıra artık daha çok hayvan sığar ve daha geç kirlenir.\nİnek 2, koyun 1 birim yer kaplar; yavrular yarım.\nKapasiteyi aşarsan hastalık riski artar.	The barn now holds more animals and gets dirty more slowly.\nA cow takes 2 units, a sheep 1, young animals half.\nGoing over capacity raises the risk of disease.
+tip.coop.title	Kümes yenilendi	The coop is upgraded
+tip.coop.body	Kümese daha çok kanatlı sığar.\nSağlam kümes tilkiye karşı çok daha güvenlidir.	The coop now holds more birds.\nA sturdy coop is much safer against foxes.
+tip.store.title	Yem deposu	The feed store
+tip.store.body	Artık 3.000 kg yem stoklayabilirsin.\nYazın yem ucuzken stok yap, kışı rahat geçir.	You can now store 3,000 kg of feed.\nStock up in summer when feed is cheap and get through winter easily.
+tip.milker.title	Sağım makinesi	Milking machine
+tip.milker.body	Sağım artık sürü büyüse de yalnızca 1–2 enerji alır.\nArtan enerjiyle başka işlere yetişirsin.	Milking now costs only 1–2 energy, however big the herd.\nUse the energy you save for other jobs.
+tip.tank.title	Süt soğutma tankı	Milk cooling tank
+tip.tank.body	Soğuk süt özel alıcıya gider: litre fiyatı %20 daha yüksek.	Chilled milk goes to a private buyer: 20% more per litre.
+tip.moto.title	Motosiklet	Motorbike
+tip.moto.body	Pazara gitmek artık 2 enerji alır.\nKöy pazarına 300 yumurtaya kadar taşıyabilirsin.	A market trip now costs 2 energy.\nYou can carry up to 300 eggs to the village bazaar.
+tip.pickup.title	Pikap	Pickup truck
+tip.pickup.body	Pazar 1 enerji; hayvan nakliyesi ve yem teslimatı bedava.\nPazarda hayvanlara %8 daha iyi fiyat alırsın.	A market trip costs 1 energy; animal transport and feed delivery are free.\nYou get 8% better prices for animals at the market.
+tip.tractor.title	Traktör ve tarla	Tractor and field
+tip.tractor.body	Kendi saman ve arpanı ekiyorsun: yem %35 daha ucuza geliyor.\nBüyük sürü artık çok daha kârlı.	You grow your own hay and barley: feed costs 35% less.\nA big herd is now far more profitable.
+tip.kurban.title	Kurban yaklaşıyor	Eid al-Adha is coming
+tip.kurban.body	Bayramdan önceki 20 gün erkek kuzu ve danaların fiyatı %60 artar.\nSatmak için en iyi zaman: pazar gününü kaçırma.	In the 20 days before the holiday, male lambs and calves sell for 60% more.\nIt's the best time to sell, so don't miss market day.
+# --- Görevler
+ui.quest.kicker	Görev	Quest
+ui.quest.go	Git	Go
+ui.quest.open	Aç	Open
+ui.quest.done	Görev tamamlandı: {0}	Quest complete: {0}
+ui.quest.reward	Ödül: {0}	Reward: {0}
+ui.quest.reward.morale	Ödül: aile morali +{0}	Reward: family morale +{0}
+ui.quest.alldone	Bütün görevler tamam!	All quests complete!
+ui.quest.alldone.desc	Çiftliği büyütmeye devam et: daha çok hayvan, daha büyük ahır.	Keep growing the farm: more animals, a bigger barn.
+ui.today	Bugün	Today
+ui.chore.done	Yapıldı	Done
+ui.chores.none	Bugün için iş kalmadı. Eve git ve uyu.	Nothing left to do today. Go home and sleep.
+log.quest	Görev tamamlandı: {0}.	Quest complete: {0}.
+log.quest.money	Görev tamamlandı: {0}. Ödül: {1}.	Quest complete: {0}. Reward: {1}.
+quest.dayjob	Gündeliğe çalış	Do a day's work
+quest.dayjob.desc	Köy yolundaki tabelaya git, "Gündeliğe git"e bas. Komşunun tarlasında çalış, ek para kazan.	Go to the signpost and press Day job. Work the neighbour's field for extra money.
+quest.sleep	Eve git ve uyu	Go home and sleep
+quest.sleep.desc	Akşam oldu. Eve dokun, "Uyu"ya bas. Gece süt mandıraya gider, parası kasana girer.	Evening. Tap the house and press Sleep. At night the milk goes to the dairy and the money comes in.
+quest.market	İlçe pazarına git	Go to the town market
+quest.market.desc	Dedenin ahırı boş duruyor. Köy yolundaki tabelaya git, "Pazara git"e bas.	Grandpa's barn is empty. Go to the signpost on the village road and press Go to market.
+quest.buycow	İlk ineğini al	Buy your first cow
+quest.buycow.desc	Pazarda İnekler bölümünde Yerli Kara'nın "Satın al" düğmesine bas.	At the market, press Buy on the Native Black in the Cows section.
+quest.buyfeed	Yem al	Buy feed
+quest.buyfeed.desc	İneğin aç kalmasın: yem deposuna git, parlayan düğmeye basıp yem al.	Don't let your cow go hungry: go to the feed store and press the glowing button.
+quest.feed	İneği yemle	Feed the cow
+quest.feed.desc	Ahıra git ve "Yemle"ye dokun. Her gün yemlemen gerekir.	Go to the barn and tap Feed. You need to do this every day.
+quest.milk	İneği sağ	Milk the cow
+quest.milk.desc	Ahırda "Sağ"a dokun. Süt akşam mandıra aracına gider.	Tap Milk at the barn. The milk goes to the dairy truck in the evening.
+quest.sellmilk	İlk sütünü sat	Sell your first milk
+quest.sellmilk.desc	Sağdıktan sonra eve git ve uyu: gün sonunda süt parası kasana girer.	After milking, go home and sleep: the milk money arrives at day's end.
+quest.clean	Ahırı temizle	Muck out the barn
+quest.clean.desc	Kirli ahırda hayvanlar hastalanır. Ahıra git, "Temizle"ye dokun.	Animals get sick in a dirty barn. Go to the barn and tap Clean.
+quest.dog	Bir köpek edin	Get a dog
+quest.dog.desc	Köpek kulübesine git, köyden bir sokak köpeği sahiplen. Tilkiye ve kurda karşı korur.	Go to the kennel and adopt a stray from the village. It guards against foxes and wolves.
+quest.vaccinate	Hayvanlarını aşılat	Vaccinate your animals
+quest.vaccinate.desc	Hayvanlar menüsünden aşılat. Aşılı hayvan çok daha az hastalanır.	Vaccinate from the Animals menu. Vaccinated animals get sick far less often.
+quest.graze	Sürüyü otlağa çıkar	Take the herd to pasture
+quest.graze.desc	Nisan–Ekim arası otlak kapısına git ve otlat: yem ihtiyacı %60 azalır.	From April to October go to the pasture gate and graze: feed needs drop by 60%.
+quest.chickens	3 tavuk al	Buy 3 hens
+quest.chickens.desc	Pazara git, Tavuklar bölümünden 3 Köy Tavuğu al. Her gün yumurta verirler.	Go to market and buy 3 Village Hens from the Chickens section. They lay eggs every day.
+quest.eggs	Yumurta sat	Sell eggs
+quest.eggs.desc	Kümese git, "Yumurta sat"a bas. Cumartesi köy pazarında daha iyi fiyata gider.	Go to the coop and press Sell eggs. They fetch more at the Saturday bazaar.
+quest.barn	Ahırı onar	Repair the barn
+quest.barn.desc	Yapılar menüsünden ahırı onar: daha çok hayvan sığar, daha geç kirlenir.	Repair the barn from the Buildings menu: it holds more animals and stays cleaner.
+quest.cows2	İkinci ineği al	Buy a second cow
+quest.cows2.desc	Daha çok inek, daha çok süt. Pazardan ikinci ineğini al.	More cows, more milk. Buy a second cow at the market.
+quest.breed	Bir ineği gebe bırak	Get a cow pregnant
+quest.breed.desc	Hayvanlar menüsünden ineğe suni tohumlama yaptır. Doğumdan sonra yeniden bol süt verir.	Have a cow inseminated from the Animals menu. After calving she gives plenty of milk again.
+quest.store	Yem deposu al	Buy a feed store
+quest.store.desc	Yapılar menüsünden yem deposu al: 3.000 kg yem stoklarsın, kışa hazır olursun.	Buy a feed store from the Buildings menu: you can stock 3,000 kg and be ready for winter.
+quest.sheep	2 koyun al	Buy 2 sheep
+quest.sheep.desc	Koyun sütü pahalı satılır, kuzuları da iyi para eder.	Sheep's milk sells well and lambs fetch good money.
+quest.birth	İlk doğumu gör	See your first birth
+quest.birth.desc	Gebe hayvanını iyi besle ve bekle. Doğum yaklaşınca hayvan kartında gün sayısı yazar.	Feed your pregnant animal well and wait. Her card shows the days until birth.
+quest.milker	Sağım makinesi al	Buy a milking machine
+quest.milker.desc	Yapılar menüsünden al: sağım çok daha az enerji alır.	Buy it from the Buildings menu: milking costs far less energy.
+quest.cows3	3 sağmal ineğe ulaş	Reach 3 dairy cows
+quest.cows3.desc	Ahırın yetiyorsa yeni inek al ya da buzağın büyüsün.	Buy another cow if the barn has room, or let your calf grow up.
+quest.moto	Motosiklet al	Buy a motorbike
+quest.moto.desc	Pazara gidiş daha az enerji alır, daha çok yumurta taşırsın.	Market trips cost less energy and you can carry more eggs.
+quest.winter	İlk kışı çıkar	Survive the first winter
+quest.winter.desc	Kışın otlak kapalı, yem pahalı. Depoyu doldur, hayvanlarını aşılat.	In winter the pasture is closed and feed is expensive. Fill your store and vaccinate your animals.
+quest.pickup	Pikap al	Buy a pickup truck
+quest.pickup.desc	Nakliye ve yem teslimatı bedava olur, pazarda daha iyi fiyat alırsın.	Transport and feed delivery become free, and you get better prices at market.
+quest.tractor	Traktör al	Buy a tractor
+quest.tractor.desc	Kendi yemini ekersin: yem %35 daha ucuza gelir.	Grow your own feed: it costs 35% less.
+# --- Alt kart düğmeleri
+ui.act.sleep	Uyu	Sleep
+ui.act.sleep.sub	Günü bitir	End the day
+ui.act.family	Aile	Family
+ui.act.log	Defter	Diary
+ui.act.feed	Yemle	Feed
+ui.act.milk	Sağ	Milk
+ui.act.clean	Temizle	Clean
+ui.act.cleanBarn	Ahırı temizle	Clean the barn
+ui.act.cleanCoop	Kümesi temizle	Clean the coop
+ui.act.graze	Otlat	Graze
+ui.act.animals	Hayvanlar	Animals
+ui.act.sellEggs	Yumurta sat	Sell eggs
+ui.act.fillStore	Depoyu doldur	Fill the store
+ui.act.market	Pazara git	Go to market
+ui.act.dayjob	Gündelik	Day job
+ui.act.buyFeed	Yem al	Buy feed
+# --- Bilgi kartları
+info.house.desc	Dededen kalma ev. Burada uyuyup günü bitirirsin; aileni buradan yönetirsin.	Grandpa's old house. Sleep here to end the day and look after your family.
+info.barn.empty	Ahır şimdilik boş. İlk ineği pazardan alınca burada yemleyip sağacaksın.	The barn is empty for now. Once you buy a cow at the market, you'll feed and milk it here.
+info.barn.desc	Büyükbaş ve koyunlar burada. Doluluk {0}/{1} birim, hijyen %{2}. Yemle, sağ, temizle.	Cattle and sheep live here. {0}/{1} units used, hygiene {2}%. Feed, milk, clean.
+info.coop.desc	Kanatlılar burada: {0} kanatlı, stokta {1} yumurta, hijyen %{2}.	Your poultry lives here: {0} birds, {1} eggs in stock, hygiene {2}%.
+info.shed.desc	Depoda {0} / {1} kg yem var ({2} günlük). Yem {3} ₺/kg, telefonla sipariş edilir.	{0} / {1} kg of feed in store ({2} days' worth). Feed costs {3} ₺/kg, ordered by phone.
+info.road.desc	Köyden çıkış. Buradan ilçe pazarına gidersin, komşunun tarlasında gündeliğe çalışırsın, bakkala yumurta satarsın.	The way out of the village. From here you go to the town market, take day jobs and sell eggs to the grocer.
+info.pasture.open	Otlak açık. Sürüyü otlatırsan yem ihtiyacı %60 azalır.	The pasture is open. Grazing cuts feed needs by 60%.
+info.pasture.closed	Otlak Kasım–Mart arası kapalı. Hayvanlar tamamen yemle beslenir.	The pasture is closed November–March. Animals live on feed alone.
+info.trough.title	Yalak	Trough
+info.trough.desc	Hayvanlar yemi ve suyu buradan yer. Yemlediğinde hepsi buraya toplanır.	The animals eat and drink here. When you feed them, they all gather here.
+info.hay.title	Saman yığını	Haystack
+info.hay.desc	Kış için saman. Yemleme ve yem siparişi buradan da yapılabilir.	Hay for the winter. You can feed the animals or order feed from here too.
+info.cans.title	Süt güğümleri	Milk churns
+info.cans.desc	Sağılan süt burada bekler; akşam mandıra aracı gelip alır.	Milk waits here after milking; the dairy truck collects it in the evening.
+info.manure.title	Gübre yığını	Manure heap
+info.manure.desc	Ahırdan çıkan gübre. Ahırı temizledikçe burası büyür.	Manure from the barn. It grows each time you muck out.
+info.well.title	Kuyu	Well
+info.well.desc	Köyün eski kuyusu. Hayvanların suyu buradan taşınır.	The village's old well. Water for the animals comes from here.
+info.wood.title	Odun yığını	Woodpile
+info.wood.desc	Kış için odun. Kışın soba için odun ve kömür parası çıkar.	Firewood for winter. In winter you'll pay for wood and coal for the stove.
+info.fence.title	Çit	Fence
+info.fence.desc	Hayvanlar çitin içinde gezinir: büyükbaş ve koyunlar ahır önünde, kanatlılar kümes önünde.	Animals roam inside the fences: cattle and sheep by the barn, poultry by the coop.
+info.poplar.title	Kavak	Poplar
+info.poplar.desc	Köy yolunu süsleyen kavaklar. Rüzgârda sallanırlar.	Poplars line the village road and sway in the wind.
+info.walnut.title	Ceviz ağacı	Walnut tree
+info.walnut.desc	Dedenin diktiği yaşlı ceviz. Yazın gölgesinde dinlenilir.	An old walnut your grandfather planted. A shady place to rest in summer.
+info.bush.title	Çalı	Bush
+info.bush.desc	Bozkırın yabani çalısı.	A wild steppe shrub.
+info.tractor.title	Traktör	Tractor
+info.tractor.desc	Kendi tarlanda saman ve arpa ekmeni sağlar: yem %35 ucuzlar. Yapılar menüsünden alınır.	Lets you grow your own hay and barley: feed costs 35% less. Bought from the Buildings menu.
+info.pickup.title	Pikap	Pickup truck
+info.pickup.desc	Pazara gidiş 1 enerji, nakliye ve yem teslimatı bedava. Yapılar menüsünden alınır.	Market trips cost 1 energy; transport and feed delivery are free. Bought from the Buildings menu.
+info.moto.title	Motosiklet	Motorbike
+info.moto.desc	Pazara gidiş 2 enerji, pazara 300 yumurtaya kadar taşırsın. Yapılar menüsünden alınır.	Market trips cost 2 energy and you can carry up to 300 eggs. Bought from the Buildings menu.
+info.silo.title	Yem silosu	Feed silo
+info.silo.desc	Depoya 7.000 kg ek yem kapasitesi. Yapılar menüsünden alınır.	Adds 7,000 kg of feed storage. Bought from the Buildings menu.
+info.family.zeynep.title	Zeynep (eşin)	Zeynep (your wife)
+info.family.zeynep.desc	Şu anki görevi: {0}. Aşağıdan değiştirebilirsin; değişiklik yarın sabah geçerli olur.	Her current task: {0}. Change it below; it takes effect tomorrow morning.
+info.family.elif.title	Elif (11)	Elif (11)
+info.family.elif.desc	Kızın Elif.	Your daughter Elif.
+info.family.ali.title	Ali (8)	Ali (8)
+info.family.ali.desc	Oğlun Ali.	Your son Ali.
+info.family.kids.school	Hafta içi okulda; hafta sonu ister yardım eder, ister oynar.	At school on weekdays; at weekends they can help or play.
+info.wife.home.sub	Moral +1/gün	Morale +1/day
+info.wife.help.sub	Her gün +3 enerji	+3 energy every day
+info.wife.work.sub	+750 ₺, moral −1	+750 ₺, morale −1
+info.kids.help.sub	+3 enerji, moral −1	+3 energy, morale −1
+info.kids.play.sub	Moral +1	Morale +1
+
+quest.order1	Komşunun siparişini yap	Do a neighbour's order
+quest.order1.desc	Görev kartının altında "Siparişler" var. Birini yap: para hemen kasana girer.	Under the quest card you'll find Orders. Do one: you get paid right away.
+quest.orders3	4 sipariş tamamla	Complete 4 orders
+quest.orders3.desc	Her gün komşulardan 3 yeni sipariş gelir. Siparişler düzenli para demek.	Every day neighbours send 3 new orders. Orders mean steady money.
+ui.orders	Siparişler	Orders
+ui.coach.tap	ŞİMDİ: {0} dokun	NOW: tap {0}
+ui.coach.press	Parlayan düğmeye bas	Press the glowing button
+ui.coach.menu	ŞİMDİ: "{0}" düğmesine bas	NOW: press "{0}"
+ui.coach.go	Görev kartındaki "Git"e bas	Press Go on the quest card
+ui.coach.where.House	eve	the house
+ui.coach.where.Barn	ahıra	the barn
+ui.coach.where.Coop	kümese	the coop
+ui.coach.where.Shed	yem deposuna	the feed store
+ui.coach.where.Road	köy yolundaki tabelaya	the signpost
+ui.coach.where.Pasture	otlak kapısına	the pasture gate
+ui.coach.where.DogHouse	köpek kulübesine	the kennel
+ui.coach.where.Field	tarlaya	the field
+ui.coach.where.Info	işarete	the marker
+ui.quest.badge	GÖREV	QUEST
+ui.order.paid	Sipariş parası geldi: +{0}	Order paid: +{0}
+log.order	{0} siparişin parasını verdi ({1}): {2}.	{0} paid for the order ({1}): {2}.
+order.feed	Hayvanları yemle	Feed the animals
+order.milk	Sağımı yap	Do the milking
+order.barn	Ahırı temizle	Clean the barn
+order.coop	Kümesi temizle	Clean the coop
+order.graze	Sürüyü otlat	Graze the herd
+order.job	Tarlada yardım et	Help in the field
+order.eggs	Yumurta sat	Sell eggs
+order.feedbuy	Yem siparişi ver	Order feed
+order.market	Pazara uğra	Visit the market
+npc.muhtar	Muhtar	The headman
+npc.hasan	Hasan Amca	Uncle Hasan
+npc.fatma	Fatma Teyze	Aunt Fatma
+npc.omer	Bakkal Ömer	Ömer the grocer
+npc.imam	İmam Efendi	The imam
+npc.ayse	Ayşe Abla	Sister Ayşe
+ui.quest.complete	GÖREV TAMAM	QUEST COMPLETE

@@ -1,0 +1,90 @@
+{
+ "texture": "Art/Animals/horoz_denizli_parca",
+ "ppu": 2730.8,
+ "parts": [
+  {
+   "name": "body",
+   "parent": "",
+   "role": "body",
+   "x": 75,
+   "y": 434,
+   "w": 551,
+   "h": 374,
+   "px": 274.3,
+   "py": 186.4,
+   "ox": 129.8,
+   "oy": 547.5,
+   "order": 2
+  },
+  {
+   "name": "tail",
+   "parent": "body",
+   "role": "tail",
+   "x": 110,
+   "y": 767,
+   "w": 478,
+   "h": 467,
+   "px": 377.6,
+   "py": 46.7,
+   "ox": -226.6,
+   "oy": 40.1,
+   "order": 1
+  },
+  {
+   "name": "neck",
+   "parent": "body",
+   "role": "neck",
+   "x": 793,
+   "y": 709,
+   "w": 347,
+   "h": 530,
+   "px": 42.1,
+   "py": 63.0,
+   "ox": 97.8,
+   "oy": 145.4,
+   "order": 5
+  },
+  {
+   "name": "wing",
+   "parent": "body",
+   "role": "wing",
+   "x": 710,
+   "y": 487,
+   "w": 479,
+   "h": 238,
+   "px": 431.1,
+   "py": 185.6,
+   "ox": 96.6,
+   "oy": 133.6,
+   "order": 4
+  },
+  {
+   "name": "leg_n",
+   "parent": "body",
+   "role": "leg_n",
+   "x": 717,
+   "y": 26,
+   "w": 219,
+   "h": 427,
+   "px": 92.5,
+   "py": 397.1,
+   "ox": 100.5,
+   "oy": -150.3,
+   "order": 3
+  },
+  {
+   "name": "leg_f",
+   "parent": "body",
+   "role": "leg_f",
+   "x": 313,
+   "y": 19,
+   "w": 199,
+   "h": 435,
+   "px": 138.5,
+   "py": 404.6,
+   "ox": 16.6,
+   "oy": -142.9,
+   "order": 0
+  }
+ ]
+}
