@@ -88,11 +88,24 @@ namespace DededenKalma
         {
             RigDef r;
             if (Cache.TryGetValue("char." + id, out r)) return r;
-            r = LoadArtRig("Art/Characters/" + id) ?? LoadSingleSprite("Art/Characters/" + id, 1.75f) ?? Placeholders.HumanRig(id);
+            r = LoadArtRig("Art/Characters/" + id) ?? LoadSingleSprite("Art/Characters/" + id, CharacterHeight(id)) ?? Placeholders.HumanRig(id);
             r.Id = "char." + id;
             r.BuildMeshes();
             Cache["char." + id] = r;
             return r;
+        }
+
+        /// <summary>Karakter boyları (metre): baba 1,78, Zeynep 1,65, Elif (11) 1,45, Ali (8) 1,28, Hasan Amca 1,70.</summary>
+        public static float CharacterHeight(string id)
+        {
+            switch (id)
+            {
+                case "zeynep": return 1.65f;
+                case "elif": return 1.45f;
+                case "ali": return 1.28f;
+                case "hasan_amca": return 1.7f;
+                default: return 1.78f;
+            }
         }
 
         static RigDef LoadArtRig(string path)

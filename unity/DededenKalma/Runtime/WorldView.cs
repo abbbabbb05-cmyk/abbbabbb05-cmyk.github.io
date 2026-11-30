@@ -18,7 +18,7 @@ namespace DededenKalma
 
     public sealed class WorldView : MonoBehaviour
     {
-        MeshRenderer _ground, _barn, _coop, _tractor, _pickup, _moto, _silo, _fieldCrop;
+        MeshRenderer _ground, _barn, _coop, _tractor, _trailer, _pickup, _moto, _silo, _fieldCrop;
         readonly List<Material> _snowMats = new List<Material>();
         readonly List<MeshRenderer> _windy = new List<MeshRenderer>();
         readonly Dictionary<Spot, Interactable> _spots = new Dictionary<Spot, Interactable>();
@@ -55,6 +55,10 @@ namespace DededenKalma
             Art.Billboard("Yalak", Art.LoadOr("Props/yalak", Placeholders.Trough), t, FarmLayout.Trough, 2.6f);
             Art.Billboard("Saman", Art.LoadOr("Props/saman", Placeholders.Haystack), t, FarmLayout.Haystack, 3.4f);
             Art.Billboard("Bidonlar", Art.LoadOr("Props/bidon", Placeholders.MilkCans), t, FarmLayout.MilkCans, 1.5f);
+            var wood = Art.Load("Props/odun");
+            if (wood != null) Art.Billboard("Odun", wood, t, new Vector3(-8.8f, 0, 11.6f), 3f);
+            var manure = Art.Load("Props/gubre");
+            if (manure != null) Art.Billboard("Gubre", manure, t, new Vector3(-24.6f, 0, 3.2f), 3f);
 
             // Çitler (ön ve arka sıralar; billboard olduğu için yan kenarlarda yalnızca direkler)
             Fences(FarmLayout.BarnYard);
@@ -79,6 +83,8 @@ namespace DededenKalma
 
             // Araçlar ve ekinler (sahip olunca görünür)
             _tractor = Art.Billboard("Traktor", Art.LoadOr("Props/traktor", Placeholders.Tractor), t, FarmLayout.TractorSpot, 3.4f);
+            var trailerTex = Art.Load("Props/romork");
+            if (trailerTex != null) _trailer = Art.Billboard("Romork", trailerTex, t, FarmLayout.TractorSpot + new Vector3(-3.8f, 0, 0.5f), 3.4f);
             _pickup = Art.Billboard("Pikap", Art.LoadOr("Props/pikap", Placeholders.Pickup), t, FarmLayout.PickupSpot, 4.4f);
             _moto = Art.Billboard("Motosiklet", Art.LoadOr("Props/motor", Placeholders.Moto), t, FarmLayout.MotoSpot, 2f);
             _silo = Art.Billboard("Silo", Art.LoadOr("Buildings/bina_silo", () => Placeholders.Well()), t, FarmLayout.Shed + new Vector3(-4.2f, 0, 0.6f), 2.4f);
@@ -122,23 +128,30 @@ namespace DededenKalma
 
         MeshRenderer Lamp(Vector3 pos)
         {
-            var p = new Paint(64, 64);
-            p.Circle(32, 32, 14, new Color(1f, 0.85f, 0.5f), 0f, 0f);
-            for (int i = 0; i < 3; i++) p.Circle(32, 32, 18 + i * 6, new Color(1f, 0.8f, 0.4f, 0.18f), 0f, 0f);
-            var tex = p.ToTexture("PH_lamp");
-            var r = Art.Billboard("Lamba", tex, transform, pos, 0.9f, 0f, false);
+            // ChatGPT fener görseli varsa o, yoksa basit bir ışık halesi. Geceleri emisyonla parlar.
+            var art = Art.Load("Props/lamba");
+            Texture2D tex;
+            if (art != null) tex = art;
+            else
+            {
+                var p = new Paint(64, 64);
+                p.Circle(32, 32, 14, new Color(1f, 0.85f, 0.5f), 0f, 0f);
+                for (int i = 0; i < 3; i++) p.Circle(32, 32, 18 + i * 6, new Color(1f, 0.8f, 0.4f, 0.18f), 0f, 0f);
+                tex = p.ToTexture("PH_lamp");
+            }
+            var r = Art.Billboard("Lamba", tex, transform, pos, art != null ? 0.75f : 0.9f, 0f, false);
             var m = Art.CreateMaterial(tex, 0f);
-            m.SetFloat(Art.Cutoff, 0.1f);
+            m.SetFloat(Art.Cutoff, art != null ? 0.5f : 0.1f);
             r.sharedMaterial = m;
-            r.enabled = false;
+            r.enabled = art != null; // gerçek fener gündüz de görünür, yer tutucu hale yalnızca gece
+            _lampIsArt = art != null;
             return r;
         }
 
+        bool _lampIsArt;
+
         void BuildGround()
         {
-            var tex = Placeholders.Ground(640, FarmLayout.GroundSize, FarmLayout.GroundOrigin,
-                p => Mathf.Max(FarmLayout.DirtMask(p), FarmLayout.FieldMask(p) * 0.9f), FarmLayout.PastureMask,
-                Art.Load("Ground/cimen"), Art.Load("Ground/toprak"));
             var go = new GameObject("Zemin");
             go.transform.SetParent(transform, false);
             var mf = go.AddComponent<MeshFilter>();
@@ -151,13 +164,52 @@ namespace DededenKalma
             m.RecalculateBounds();
             mf.sharedMesh = m;
             _ground = go.AddComponent<MeshRenderer>();
-            _groundMat = Art.CreateMaterial(tex, 0f);
-            _ground.sharedMaterial = _groundMat;
             _ground.shadowCastingMode = ShadowCastingMode.Off;
             _ground.receiveShadows = true;
-            _snowMats.Add(_groundMat);
 
+            // Gerçek zemin dokuları varsa: dokuları tekrar eden, maskeyle karıştıran zemin shader'ı
+            var grass = Art.Load("Ground/cimen");
+            var dirt = Art.Load("Ground/toprak");
+            var stone = Art.Load("Ground/tas_yol");
+            var shader = Art.IsUrp ? Resources.Load<Shader>("Shaders/DK_Ground") : null;
+            if (grass != null && dirt != null && shader != null && shader.isSupported)
+            {
+                _groundMat = new Material(shader) { name = "DK_Ground" };
+                _groundMat.SetTexture("_Grass", grass);
+                _groundMat.SetTexture("_Dirt", dirt);
+                _groundMat.SetTexture("_Stone", stone != null ? stone : dirt);
+                _groundMat.SetTexture("_Mask", GroundMask(256));
+                _groundMat.SetFloat("_Tile", 7f);
+            }
+            else
+            {
+                var tex = Placeholders.Ground(640, FarmLayout.GroundSize, FarmLayout.GroundOrigin,
+                    p => Mathf.Max(FarmLayout.DirtMask(p), FarmLayout.FieldMask(p) * 0.9f), FarmLayout.PastureMask, grass, dirt);
+                _groundMat = Art.CreateMaterial(tex, 0f);
+            }
+            _ground.sharedMaterial = _groundMat;
+            _snowMats.Add(_groundMat);
             // Zemin dokunuşları için düzlem çarpıştırıcısı yerine matematiksel düzlem kullanılır (Plane.Raycast).
+        }
+
+        /// <summary>Zemin maskesi: R toprak avlu, G taş yol (köy yolu ve eve giden patika), B otlak/tarla.</summary>
+        static Texture2D GroundMask(int size)
+        {
+            var px = new Color32[size * size];
+            float k = FarmLayout.GroundSize / size;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    var w = new Vector2(FarmLayout.GroundOrigin.x + (x + 0.5f) * k, FarmLayout.GroundOrigin.y + (y + 0.5f) * k);
+                    float road = FarmLayout.RoadMask(w);
+                    float dirt = Mathf.Max(FarmLayout.DirtMask(w) - road, FarmLayout.FieldMask(w) * 0.9f);
+                    float past = Mathf.Max(FarmLayout.PastureMask(w), FarmLayout.FieldMask(w) * 0.5f);
+                    px[y * size + x] = new Color32((byte)(Mathf.Clamp01(dirt) * 255), (byte)(Mathf.Clamp01(road) * 255), (byte)(Mathf.Clamp01(past) * 255), 255);
+                }
+            var t = new Texture2D(size, size, TextureFormat.RGBA32, false, true) { name = "DK_GroundMask", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            t.SetPixels32(px);
+            t.Apply(false, true);
+            return t;
         }
 
         /// <summary>Oyun durumuna göre görselleri günceller (seviye değişince doku değişir).</summary>
@@ -182,6 +234,7 @@ namespace DededenKalma
                 _coop.transform.localScale = new Vector3(w, w * r.height / Mathf.Max(1f, r.width), 1f);
             }
             _tractor.gameObject.SetActive(s.HasVehicle("tractor"));
+            if (_trailer != null) _trailer.gameObject.SetActive(s.HasVehicle("tractor"));
             _pickup.gameObject.SetActive(s.HasVehicle("pickup"));
             _moto.gameObject.SetActive(s.HasVehicle("moto"));
             _silo.gameObject.SetActive(s.HasEquipment("silo"));
@@ -193,13 +246,17 @@ namespace DededenKalma
         public void SetNight(float night)
         {
             bool on = night > 0.5f;
-            if (_lampHouse.enabled != on) { _lampHouse.enabled = on; _lampBarn.enabled = on; }
-            if (on)
+            if (!_lampIsArt && _lampHouse.enabled != on) { _lampHouse.enabled = on; _lampBarn.enabled = on; }
+            float e = on ? 2.2f * night : 0f;
+            if (!Mathf.Approximately(e, _lampEmission))
             {
-                _lampHouse.sharedMaterial.SetFloat(Art.Emission, 2.2f * night);
-                _lampBarn.sharedMaterial.SetFloat(Art.Emission, 2.2f * night);
+                _lampEmission = e;
+                _lampHouse.sharedMaterial.SetFloat(Art.Emission, e);
+                _lampBarn.sharedMaterial.SetFloat(Art.Emission, e);
             }
         }
+
+        float _lampEmission = -1f;
 
         void Update()
         {

@@ -1,5 +1,7 @@
 # ChatGPT görsel listesi — Dededen Kalma (detaylı, kopyala-yapıştır)
 
+> **Durum (30 Kasım):** Listedeki görsellerin tamamı geldi ve oyuna eklendi. 21 hayvanın hepsi parçalı (animasyonlu). Yeni görsel gerektiğinde bu dosyadaki tarz ve ekler kullanılabilir.
+
 Her promptu **evi ve ahırı ürettiğin aynı ChatGPT sohbetinde** tek tek gönder. Her kod kutusu eksiksiz bir prompttur; olduğu gibi kopyala.
 Çıkanları bana at, adlarını değiştirmene gerek yok. ✅ = oyunda var.
 

@@ -17,6 +17,8 @@ namespace DededenKalma
 
         // HUD öğeleri
         Label _dateTitle, _dateSub, _clock, _money, _energy, _feed, _morale;
+        VisualElement _clockIcon;
+        bool _clockNight = true;
         VisualElement _energyFill, _feedFill, _moraleFill, _notices;
         Label _hint;
         Button _sleepBtn;
@@ -183,7 +185,8 @@ namespace DededenKalma
             dateRow.style.alignItems = Align.Center;
             _dateTitle = L("", "date-title");
             _clock = L("", "clock");
-            dateRow.Add(_dateTitle); dateRow.Add(_clock);
+            _clockIcon = Div("clock-icon");
+            dateRow.Add(_dateTitle); dateRow.Add(_clockIcon); dateRow.Add(_clock);
             date.Add(dateRow);
             _dateSub = L("", "date-sub");
             date.Add(_dateSub);
@@ -199,12 +202,12 @@ namespace DededenKalma
             _hud.Add(top);
 
             var right = Div("hud-right");
-            right.Add(B(T("ui.menu.animals"), () => ShowAnimals(), "side-btn"));
-            right.Add(B(T("ui.menu.market"), () => ShowMarket(0), "side-btn"));
-            right.Add(B(T("ui.menu.build"), () => ShowBuild(), "side-btn"));
-            right.Add(B(T("ui.menu.family"), () => ShowFamily(0), "side-btn"));
-            right.Add(B(T("ui.menu.log"), () => ShowLog(), "side-btn"));
-            right.Add(B(T("ui.menu.settings"), () => ShowSettings(), "side-btn"));
+            right.Add(SideButton("animals", "ui.menu.animals", () => ShowAnimals()));
+            right.Add(SideButton("market", "ui.menu.market", () => ShowMarket(0)));
+            right.Add(SideButton("build", "ui.menu.build", () => ShowBuild()));
+            right.Add(SideButton("family", "ui.menu.family", () => ShowFamily(0)));
+            right.Add(SideButton("log", "ui.menu.log", () => ShowLog()));
+            right.Add(SideButton("settings", "ui.menu.settings", () => ShowSettings()));
             _hud.Add(right);
 
             var bottom = Div("hud-bottom");
@@ -221,6 +224,22 @@ namespace DededenKalma
             _sleepBtn = B(T("ui.sleep"), () => _app.Sleep(), "sleep-btn");
             bottom.Add(_sleepBtn);
             _hud.Add(bottom);
+        }
+
+        /// <summary>Simgeli yan menü düğmesi (simge yoksa yalnızca yazı).</summary>
+        VisualElement SideButton(string icon, string labelKey, Action onClick)
+        {
+            var b = B(T(labelKey), onClick, "side-btn");
+            var tex = Art.Load("UI/ikon_" + icon);
+            if (tex != null)
+            {
+                var ic = Div("side-icon");
+                ic.pickingMode = PickingMode.Ignore;
+                ic.style.backgroundImage = new StyleBackground(tex);
+                b.Insert(0, ic);
+                b.AddToClassList("with-icon");
+            }
+            return b;
         }
 
         VisualElement Stat(string icon, string labelKey, out Label value, out VisualElement fill)
@@ -258,6 +277,14 @@ namespace DededenKalma
         {
             int h = Mathf.Clamp((int)hour, 0, 23), m = Mathf.Clamp((int)((hour - (int)hour) * 60f) / 10 * 10, 0, 50);
             _clock.text = h.ToString("00") + ":" + m.ToString("00");
+            bool night = hour >= 19.5f || hour < 6f;
+            if (night != _clockNight)
+            {
+                _clockNight = night;
+                var tex = Art.Load(night ? "UI/ikon_moon" : "UI/ikon_sun");
+                _clockIcon.style.display = tex != null ? DisplayStyle.Flex : DisplayStyle.None;
+                if (tex != null) _clockIcon.style.backgroundImage = new StyleBackground(tex);
+            }
         }
 
         /// <summary>Durum değişince HUD'u ve açık paneli günceller (her karede değil).</summary>

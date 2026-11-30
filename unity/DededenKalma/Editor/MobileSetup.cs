@@ -39,6 +39,17 @@ namespace DededenKalma.EditorTools
             PlayerSettings.iOS.targetOSVersionString = "13.0";
             EditorUserBuildSettings.buildAppBundle = true; // Google Play .aab ister
 
+            // Uygulama simgesi (ChatGPT'den gelen 1024x1024 görsel)
+            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/DededenKalma/Store/uygulama_simgesi.png");
+            if (icon != null)
+            {
+#if UNITY_2021_2_OR_NEWER
+                PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
+#else
+                PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Unknown, new[] { icon });
+#endif
+            }
+
             Debug.Log("[DededenKalma] Mobil ayarlar uygulandı. Paket adı: " + PackageId + " (değiştirmek için Player Settings).");
         }
     }

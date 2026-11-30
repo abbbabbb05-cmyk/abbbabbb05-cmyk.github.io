@@ -1,0 +1,90 @@
+{
+ "texture": "Art/Animals/kaz_embden_parca",
+ "ppu": 1263.6,
+ "parts": [
+  {
+   "name": "body",
+   "parent": "",
+   "role": "body",
+   "x": 63,
+   "y": 693,
+   "w": 722,
+   "h": 431,
+   "px": 376.2,
+   "py": 214.7,
+   "ox": -11.6,
+   "oy": 408.2,
+   "order": 2
+  },
+  {
+   "name": "wing",
+   "parent": "body",
+   "role": "wing",
+   "x": 481,
+   "y": 391,
+   "w": 711,
+   "h": 269,
+   "px": 639.9,
+   "py": 201.8,
+   "ox": 129.2,
+   "oy": 130.1,
+   "order": 4
+  },
+  {
+   "name": "neck",
+   "parent": "body",
+   "role": "neck",
+   "x": 858,
+   "y": 670,
+   "w": 356,
+   "h": 545,
+   "px": 24.0,
+   "py": 97.6,
+   "ox": 169.7,
+   "oy": 79.8,
+   "order": 5
+  },
+  {
+   "name": "tail",
+   "parent": "body",
+   "role": "tail",
+   "x": 65,
+   "y": 388,
+   "w": 287,
+   "h": 254,
+   "px": 243.9,
+   "py": 101.6,
+   "ox": -332.9,
+   "oy": 87.0,
+   "order": 1
+  },
+  {
+   "name": "leg_n",
+   "parent": "body",
+   "role": "leg_n",
+   "x": 724,
+   "y": 25,
+   "w": 219,
+   "h": 352,
+   "px": 95.0,
+   "py": 327.4,
+   "ox": 90.7,
+   "oy": -80.8,
+   "order": 3
+  },
+  {
+   "name": "leg_f",
+   "parent": "body",
+   "role": "leg_f",
+   "x": 319,
+   "y": 22,
+   "w": 197,
+   "h": 362,
+   "px": 83.0,
+   "py": 336.7,
+   "ox": -69.3,
+   "oy": -71.5,
+   "order": 0
+  }
+ ]
+}

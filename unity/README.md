@@ -57,8 +57,8 @@ ChatGPT görselleri olduğu gibi de çalışır ama `tools/art_prep.py` kenar ha
 kırpar, mobil için küçültür ve sayfaları (ikon seti, karakter görünüşleri) parçalara böler.
 Parçalı hayvanlar için `tools/make_rig.py` + `tools/rig_inek_yerlikara.py` örneği kukla tanımını üretir.
 
-**Şu an oyunda olan görseller:** ev, harap ahır, Yerli Kara inek (parçalı, tam animasyonlu), baba karakteri,
-9 simge, hikâye ekranı resmi.
+**Şu an oyunda olan görseller:** hepsi — 11 bina, 13 avlu objesi ve araç, 3 zemin dokusu, 21 hayvan (hepsi parçalı ve animasyonlu), 5 karakter, 20 simge, hikâye ve açılış resmi, uygulama simgesi ve mağaza görseli (`Store/`).
+Hayvan kuklaları `tools/auto_rig.py` ile otomatik çıkarılır: `python3 tools/auto_rig.py cow tam.png parcalar.png Resources/Art/Animals inek_holstein onizleme.png`
 
 ## Oyunun yapısı
 

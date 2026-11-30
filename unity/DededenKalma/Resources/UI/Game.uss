@@ -23,7 +23,7 @@
 }
 .date-title { font-size: 34px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(43, 88, 151); }
 .date-sub { font-size: 21px; color: rgb(102, 94, 82); }
-.clock { font-size: 26px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(110, 86, 58); margin-left: 14px; }
+.clock { font-size: 26px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(110, 86, 58); margin-left: 8px; }
 .stats { flex-direction: row; margin-left: 14px; }
 .stat { flex-direction: row; align-items: center; margin-right: 10px; min-width: 150px; }
 .stat-icon { width: 40px; height: 40px; margin-right: 8px; -unity-background-scale-mode: scale-to-fit; }
@@ -43,6 +43,9 @@
     font-size: 25px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(60, 52, 42);
     -unity-text-align: middle-center; padding: 0;
 }
+.side-btn.with-icon { flex-direction: row; justify-content: flex-start; padding-left: 10px; -unity-text-align: middle-left; }
+.side-icon { width: 46px; height: 46px; margin-right: 10px; -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; }
+.clock-icon { width: 34px; height: 34px; margin-left: 14px; -unity-background-scale-mode: scale-to-fit; }
 .side-btn:hover { background-color: rgb(255, 255, 255); border-color: rgb(43, 88, 151); }
 .side-btn:active { scale: 0.96 0.96; }
 

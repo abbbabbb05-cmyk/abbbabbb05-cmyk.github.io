@@ -85,6 +85,13 @@ namespace DededenKalma
             return m;
         }
 
+        /// <summary>0..1 taş yol: köy yolu ve evden yola inen patika.</summary>
+        public static float RoadMask(Vector2 p)
+        {
+            float m = 1f - Mathf.Clamp01((Mathf.Abs(p.y - RoadZ) - RoadHalfWidth) / 0.8f);
+            return Mathf.Max(m, Segment(p, new Vector2(2f, RoadZ), new Vector2(1.5f, 4f), 1.8f));
+        }
+
         public static float PastureMask(Vector2 p) => SmoothRect(p, Pasture, 2.5f);
         public static float FieldMask(Vector2 p) => SmoothRect(p, Field, 0.8f);
     }
