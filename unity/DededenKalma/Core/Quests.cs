@@ -21,20 +21,16 @@ namespace DededenKalma.Core
 
     public static class Quests
     {
-        static int CowCost(Simulation s) => s.BuyPrice(Defs.Breed("cow.yerli"), false) + s.TransportFee(Species.Cow);
-
         public static readonly QuestDef[] All =
         {
-            new QuestDef { Id = "dayjob", Target = Spot.Road, Done = s => s.S.statDayJobs >= 1, RewardMorale = 2 },
-            new QuestDef { Id = "sleep", Target = Spot.House, Done = s => s.S.day >= 2 },
-            new QuestDef { Id = "save", Target = Spot.Road, Done = s => s.S.money >= CowCost(s) || s.Count(Species.Cow) > 0,
-                           Progress = s => Math.Max(0, s.S.money), Max = s => CowCost(s) },
             new QuestDef { Id = "market", Target = Spot.Road, Done = s => s.S.today.market || s.Count(Species.Cow) > 0 },
             new QuestDef { Id = "buycow", Menu = "market", Done = s => s.Count(Species.Cow) >= 1, RewardMorale = 5 },
             new QuestDef { Id = "buyfeed", Target = Spot.Shed, Done = s => s.S.statFeedOrders >= 1, RewardMoney = 300 },
             new QuestDef { Id = "feed", Target = Spot.Barn, Done = s => s.S.statFed >= 1 },
             new QuestDef { Id = "milk", Target = Spot.Barn, Done = s => s.S.statMilked >= 1 },
             new QuestDef { Id = "sellmilk", Target = Spot.House, Done = s => s.S.totalMilkLitres > 0, RewardMoney = 500 },
+            new QuestDef { Id = "dayjob", Target = Spot.Road, Done = s => s.S.statDayJobs >= 1, RewardMorale = 2 },
+            new QuestDef { Id = "sleep", Target = Spot.House, Done = s => s.S.day >= 2 },
             new QuestDef { Id = "clean", Target = Spot.Barn, Done = s => s.S.statCleanBarn >= 1, RewardMorale = 2 },
             new QuestDef { Id = "dog", Target = Spot.DogHouse, Done = s => s.Count(Species.Dog) >= 1 },
             new QuestDef { Id = "vaccinate", Menu = "animals", Done = s => s.S.statVaccinated >= 1, RewardMoney = 400 },

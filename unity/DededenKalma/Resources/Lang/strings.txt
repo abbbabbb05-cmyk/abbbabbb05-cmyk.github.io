@@ -577,10 +577,8 @@ quest.dayjob	Gündeliğe çalış	Do a day's work
 quest.dayjob.desc	Köy yolundaki tabelaya git, komşunun tarlasında çalış. Para kazanmanın ilk yolu bu.	Go to the signpost on the village road and work on the neighbour's field. It's your first way to earn money.
 quest.sleep	Eve git ve uyu	Go home and sleep
 quest.sleep.desc	Enerjin azalınca eve dokun, "Uyu" de. Gün biter, yeni gün başlar.	When your energy runs low, tap the house and choose Sleep. The day ends and a new one begins.
-quest.save	İlk inek için para biriktir	Save up for your first cow
-quest.save.desc	Her gün gündeliğe çalış. Zeynep de gündeliğe giderse daha çabuk biriktirirsin.	Take a day job every day. If Zeynep takes day jobs too, you'll save faster.
 quest.market	İlçe pazarına git	Go to the town market
-quest.market.desc	Pazar Çarşamba ve Cumartesi kurulur. Köy yolundaki tabelaya git ve "Pazara git" de.	The market is on Wednesday and Saturday. Go to the signpost and choose Go to market.
+quest.market.desc	Dedenin ahırı boş duruyor. Bugün ilçede pazar var: köy yolundaki tabelaya git, "Pazara git" de. Sonra Çarşamba ve Cumartesi kurulur.	Grandpa's barn is empty. There is a market in town today: go to the signpost and choose Go to market. After that it runs on Wednesday and Saturday.
 quest.buycow	İlk ineğini al	Buy your first cow
 quest.buycow.desc	Hayvan pazarında İnekler bölümünden Yerli Kara'yı satın al.	At the livestock market, buy a Native Black from the Cows section.
 quest.buyfeed	Yem al	Buy feed

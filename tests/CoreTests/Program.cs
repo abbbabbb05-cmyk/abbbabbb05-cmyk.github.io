@@ -210,7 +210,7 @@ static class Program
         }
         Check(sim.Count(Species.Cow) == 1, "ilk inek alındı (gün " + s.day + ")");
         Check(s.GoalDone("firstCow"), "hedef işlendi");
-        Check(s.day > 10, "ilk inek emek istiyor (gün " + s.day + ")");
+        Check(s.day == 1, "ilk inek taşınma günü alınabilir (gün " + s.day + ")");
         var cow = s.animals.First(a => a.Sp == Species.Cow);
         Check(cow.tag.StartsWith("TR") && cow.tag.Length == 12, "küpe numarası: " + cow.tag);
         Check(Simulation.IsMilking(cow), "alınan inek sağmal");
@@ -269,8 +269,10 @@ static class Program
         Check(s.firstCalf && s.GoalDone("firstCalf"), "ilk buzağı hedefi");
         // Pazar günü dışı
         var s2 = Simulation.NewGame(3); var sim2 = new Simulation(s2);
-        Check(sim2.GoMarket().Key == "err.notmarketday", "Pazartesi pazar yok");
-        sim2.EndDay(); sim2.EndDay();
+        Check(sim2.MarketDay, "taşınma günü pazar var");
+        sim2.EndDay();
+        Check(sim2.Today.Weekday == 1 && sim2.GoMarket().Key == "err.notmarketday", "Salı pazar yok");
+        sim2.EndDay();
         Check(sim2.Today.Weekday == 2 && sim2.GoMarket().Ok && s2.energy == s2.energyMax - 3, "Çarşamba pazar, 3 enerji");
         Check(sim2.GoMarket().Key == "task.done", "pazara günde bir kez");
         // Satış fiyatı pazarda daha yüksek

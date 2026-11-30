@@ -37,7 +37,7 @@ namespace DededenKalma.Core
         public Date Today => Calendar.Of(S.day);
         public Season Season => Calendar.SeasonOf(Today.Month);
         public bool GrazingOpen => Calendar.GrazingOpen(Today.Month);
-        public bool MarketDay => Calendar.IsMarketDay(Today.Weekday);
+        public bool MarketDay => S.day == 1 || Calendar.IsMarketDay(Today.Weekday);   // taşınma günü pazara uğranır
         public bool KurbanSeason => Calendar.DaysToKurban(S.day) <= Defs.KurbanWindow;
 
         // ------------------------------------------------------------------ Yeni oyun

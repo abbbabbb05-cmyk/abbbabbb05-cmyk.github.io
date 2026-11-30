@@ -71,7 +71,7 @@ namespace DededenKalma.Core
 
     public static class Defs
     {
-        public const int StartMoney = 40000;
+        public const int StartMoney = 70000;
         public const int MonthlyBill = 7500;
         public const int BillElectric = 1400, BillKitchen = 4800, BillSchool = 1300;
         public const int BankruptcyLimit = -20000;
