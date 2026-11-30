@@ -275,6 +275,8 @@ namespace DededenKalma.Core
             int m = d.Month;
             float p = m == 0 ? 0.5f : (m >= 1 && m <= 7) ? 0.7f : m == 8 ? 0.4f : 0.15f;
             S.today = new TodayState { jobAvailable = R.Chance(p), wifeJobAvailable = R.Chance(p) };
+            // İlk iki hafta ekim zamanı: komşuların tarlasında her gün iş var (yeni oyuncu ilk görevde takılmasın)
+            if (S.day <= 14) { S.today.jobAvailable = true; S.today.wifeJobAvailable = true; }
             int e = Defs.BaseEnergy;
             if (S.morale < 40) e -= 2;
             if (S.morale >= 80) e += 1;

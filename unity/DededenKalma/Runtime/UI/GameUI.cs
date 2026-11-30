@@ -47,7 +47,12 @@ namespace DededenKalma
             ps.match = 0.5f;
             // Tema: Resources'taki .tss; yüklenemezse boş tema (bütün görünüm zaten Game.uss'te tanımlı)
             ps.themeStyleSheet = Resources.Load<ThemeStyleSheet>("UI/DefaultTheme");
-            if (ps.themeStyleSheet == null) ps.themeStyleSheet = ScriptableObject.CreateInstance<ThemeStyleSheet>();
+            if (ps.themeStyleSheet == null)
+            {
+                var all = Resources.LoadAll<ThemeStyleSheet>("UI");
+                ps.themeStyleSheet = all.Length > 0 ? all[0] : ScriptableObject.CreateInstance<ThemeStyleSheet>();
+                if (all.Length == 0) Debug.Log("[DededenKalma] UI teması bulunamadı; Game.uss stilleri kullanılıyor (görünüm etkilenmez).");
+            }
             ps.clearColor = false;
             _doc.panelSettings = ps;
             gameObject.SetActive(true);

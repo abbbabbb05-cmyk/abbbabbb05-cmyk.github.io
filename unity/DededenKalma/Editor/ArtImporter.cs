@@ -50,14 +50,19 @@ namespace DededenKalma.EditorTools
         [MenuItem("Dededen Kalma/Kayıt klasörünü aç")]
         static void OpenSaveFolder() => EditorUtility.RevealInFinder(Application.persistentDataPath);
 
-        [MenuItem("Dededen Kalma/Kaydı sil (yeni oyun)")]
-        static void DeleteSave()
+        [MenuItem("Dededen Kalma/Oyunu sıfırla (yeni oyun)", false, 0)]
+        static void ResetGame()
         {
-            if (EditorUtility.DisplayDialog("Dededen Kalma", "Kayıtlı oyun silinsin mi?", "Sil", "Vazgeç"))
+            if (!EditorUtility.DisplayDialog("Dededen Kalma", "Oyun sıfırlansın mı? Bütün ilerleme silinir.", "Sıfırla", "Vazgeç")) return;
+            if (Application.isPlaying && GameApp.Instance != null)
             {
-                SaveSystem.Delete();
-                Debug.Log("[DededenKalma] Kayıt silindi.");
+                GameApp.Instance.NewGame();   // oyun açıkken anında yeni oyun
+                Debug.Log("[DededenKalma] Oyun sıfırlandı.");
+                return;
             }
+            SaveSystem.Delete();
+            PlayerPrefs.DeleteKey("dk.firstrun");
+            Debug.Log("[DededenKalma] Kayıt silindi. Play'e basınca yeni oyun başlar.");
         }
 
         [MenuItem("Dededen Kalma/Görselleri yeniden içe aktar")]
