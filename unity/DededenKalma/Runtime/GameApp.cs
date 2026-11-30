@@ -172,6 +172,8 @@ namespace DededenKalma
         }
 
         /// <summary>Durum değişince bütün görünümleri günceller.</summary>
+        float? _lastMoney;
+
         void Refresh(bool snap = false)
         {
             var s = Sim.S;
@@ -181,13 +183,14 @@ namespace DededenKalma
             var season = Sim.Season;
             _sky.SetTarget(DayNight.HourFor(s), season, snap);
             if (_lastSeasonDay != s.day) { _lastSeasonDay = s.day; _weather.Set(season, s.day); }
-            _ui.Refresh();
+            float before = s.money;
+            int paid = Orders.Settle(Sim);
             var done = Quests.Advance(Sim);
-            if (done != null)
-            {
-                _ui.Toast(Loc.T("ui.quest.done", Loc.K("quest." + done)));
-                _ui.Refresh();
-            }
+            if (done != null) _ui.Celebrate(Loc.T("quest." + done), (int)(s.money - before - paid));
+            else if (paid > 0) _ui.Toast(Loc.T("ui.order.paid", Loc.M(paid)));
+            _ui.Refresh();
+            if (_lastMoney.HasValue && Mathf.Abs(s.money - _lastMoney.Value) >= 1f) _ui.FloatMoney(s.money - _lastMoney.Value);
+            _lastMoney = s.money;
             if (!_busy) UpdateGuide();
             _markers.Refresh(Sim, Guide.Enabled);
             Changed?.Invoke();
@@ -247,8 +250,11 @@ namespace DededenKalma
         public void UpdateGuide()
         {
             var q = Quests.Current(Sim.S);
-            _arrow.Show(Guide.Enabled && q != null && q.Target.HasValue ? _world.Get(q.Target.Value) : null);
+            var target = Quests.TargetOf(Sim, q);
+            bool coach = Guide.Enabled || Sim.S.questIndex < 14;
+            _arrow.Show(coach && target.HasValue ? _world.Get(target.Value) : null);
             _ui.SetHint(null);
+            _ui.UpdateCoach();
         }
 
         /// <summary>Görev kartındaki "Git" düğmesi: yere yürü ya da ilgili menüyü aç.</summary>
@@ -256,7 +262,8 @@ namespace DededenKalma
         {
             var q = Quests.Current(Sim.S);
             if (q == null) return;
-            if (q.Target.HasValue) { GoTo(q.Target.Value); return; }
+            var target = Quests.TargetOf(Sim, q);
+            if (target.HasValue) { GoTo(target.Value); return; }
             switch (q.Menu)
             {
                 case "market": _ui.ShowMarket(2); break;
@@ -327,7 +334,7 @@ namespace DededenKalma
             {
                 if (spot != null) _player.Face(spot.transform.position);
                 if (t == FarmTask.Feed) _herd.Gather(FarmLayout.Trough, 14f, true, false);
-                float seconds = t == FarmTask.DayJob ? 0.4f : t == FarmTask.Graze ? 1.2f : 1.8f;
+                float seconds = t == FarmTask.DayJob ? 0.3f : t == FarmTask.Graze ? 0.7f : 0.9f;
                 _player.Work(seconds, () =>
                 {
                     if (t == FarmTask.DayJob)

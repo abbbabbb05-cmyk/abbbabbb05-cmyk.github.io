@@ -245,7 +245,7 @@ err.noruminants	Otlatacak hayvan yok.	No animals to graze.
 err.grazeclosed	Otlak Kasım–Mart arası kapalı.	Pasture is closed November–March.
 err.nomilking	Sağmal hayvan yok.	No animals in milk.
 err.nojob	Bugün gündelik iş yok.	No day work today.
-err.notmarketday	İlçe pazarı Çarşamba ve Cumartesi kurulur.	The town market is on Wednesday and Saturday.
+err.notmarketday	İlçe pazarı bugün kapalı.	The town market is closed today.
 err.needmarket	Bunun için önce pazara gitmelisin.	You need to go to the market first.
 err.toomanydogs	Üç köpek yeter, fazlası köyü ayağa kaldırır.	Three dogs is plenty; more would wake the whole village.
 err.barnfull	Ahırda yer yok. Ahırı büyüt.	No room in the barn. Expand it.
@@ -283,7 +283,7 @@ ui.fade.sleep	İyi geceler...	Good night...
 ui.fade.market	İlçe pazarına gidiliyor...	Heading to the town market...
 ui.fade.dayjob	Komşunun tarlasında gündelik...	A day's work on the neighbour's field...
 # --- Bildirimler
-ui.notice.firstcow	İlk hedef: kendi çabanla bir inek almak. En ucuz inek (Yerli Kara) {0} + nakliye. Gündeliğe git, birikim yap. Hayvan pazarı Çarşamba ve Cumartesi.	First goal: buy a cow through your own hard work. The cheapest (Native Black) costs {0} + transport. Take day jobs and save up. The livestock market is on Wednesday and Saturday.
+ui.notice.firstcow	İlk hedef: dedenin boş ahırına bir inek. En ucuz inek (Yerli Kara) {0} + nakliye. Köy yolundaki tabeladan pazara git.	First goal: a cow for grandpa's empty barn. The cheapest cow (Native Black) is {0} + transport. Go to market from the signpost on the village road.
 ui.notice.market	Bugün ilçe hayvan pazarı kurulu.	The town livestock market is open today.
 ui.notice.market.sat	Bugün ilçe pazarı kurulu. Cumartesi: köy pazarında yumurta da satılır.	The town market is open today. Saturday: you can also sell eggs at the village bazaar.
 ui.notice.kurban	Kurban Bayramı'na {0} gün var: erkek kuzu ve danaların fiyatı %60 yüksek.	{0} days to Eid al-Adha: male lambs and calves sell for 60% more.
@@ -354,7 +354,7 @@ ui.dogs.adopt	Köyden sokak köpeği sahiplen	Adopt a stray from the village
 ui.field.desc	Kendi tarlanda saman ve arpa ekiyorsun: yem %35 daha ucuza geliyor.	You grow your own hay and barley: feed costs 35% less.
 # --- Hayvanlar
 ui.herd.sub	{0} hayvan · toplam değer {1}	{0} animals · total value {1}
-ui.herd.empty	Ahır boş, kümes sessiz. İlk ineği almak için para biriktir; hayvan pazarı Çarşamba ve Cumartesi kurulur. Köyden bir sokak köpeğini hemen sahiplenebilirsin.	The barn is empty and the coop is quiet. Save up for your first cow; the livestock market is on Wednesday and Saturday. You can adopt a stray dog from the village right away.
+ui.herd.empty	Ahır boş, kümes sessiz. Köy yolundaki tabeladan ilçe pazarına git, ilk ineğini al. Köyden bir sokak köpeğini de hemen sahiplenebilirsin.	The barn is empty, the coop is quiet. Go to the town market from the signpost and buy your first cow. You can also adopt a stray dog right away.
 ui.poultry	Kanatlılar	Poultry
 ui.vet	Veteriner · {0}	Vet · {0}
 ui.vet.all	Bütün hastalara veteriner · {0}	Vet for all sick animals · {0}
@@ -508,7 +508,7 @@ tip.ok	Anladım	Got it
 tip.welcome.title	Köyde ilk gün	Your first day in the village
 tip.welcome.body	Ekranda bir yere dokun: karakterin oraya yürür. Binalara dokununca o binanın işleri açılır.\nHer işin bir enerji bedeli var. Enerjin bitince eve dokun ve uyu.\nİlk günlerde sarı ok ne yapacağını gösterecek.	Tap anywhere to walk there. Tap a building to see its jobs.\nEvery job costs energy. When you run out, tap the house and sleep.\nFor the first few days a yellow arrow will show you what to do.
 tip.market.title	İlçe pazarı	The town market
-tip.market.body	Pazar Çarşamba ve Cumartesi kurulur. Hayvanları burada tam fiyatla alıp satarsın.\nPazar dışında hayvanı köye gelen celep alır ama %20 ucuza.\nCumartesi köy pazarında yumurta bakkaldan daha iyi para eder.	The market is held on Wednesday and Saturday. Here you buy and sell animals at full price.\nOn other days the travelling dealer buys, but 20% cheaper.\nOn Saturday eggs fetch much more at the village bazaar than at the grocer.
+tip.market.body	İlçe pazarı her gün açık. Hayvanları burada tam fiyatla alıp satarsın.\nPazara gitmeden satarsan köye gelen celep alır ama %20 ucuza.\nCumartesi köy pazarında yumurta daha iyi fiyata gider.	The town market is open every day. Buy and sell animals here at full price.\nIf you sell without going, the village dealer pays 20% less.\nOn Saturday eggs fetch more at the village bazaar.
 tip.firstcow.title	İlk ineğin hayırlı olsun!	Congratulations on your first cow!
 tip.firstcow.body	Her sabah ahıra dokun: önce Yemle, sonra Sağım.\nSüt akşam mandıra aracına gider, parası gün sonunda kasana girer.\nSağmadığın gün süt boşa gider ve meme iltihabı riski artar.\nYem stoğuna dikkat: yem deposundan sipariş edebilirsin.	Every morning tap the barn: Feed first, then Milk.\nThe dairy truck collects the milk in the evening; the money arrives at day's end.\nIf you skip milking, the milk is wasted and the risk of mastitis rises.\nWatch your feed: order more from the feed store.
 tip.feed.title	Yem bitti!	Out of feed!
@@ -574,15 +574,15 @@ ui.chores.none	Bugün için iş kalmadı. Eve git ve uyu.	Nothing left to do tod
 log.quest	Görev tamamlandı: {0}.	Quest complete: {0}.
 log.quest.money	Görev tamamlandı: {0}. Ödül: {1}.	Quest complete: {0}. Reward: {1}.
 quest.dayjob	Gündeliğe çalış	Do a day's work
-quest.dayjob.desc	Köy yolundaki tabelaya git, komşunun tarlasında çalış. Para kazanmanın ilk yolu bu.	Go to the signpost on the village road and work on the neighbour's field. It's your first way to earn money.
+quest.dayjob.desc	Köy yolundaki tabelaya git, "Gündeliğe git"e bas. Komşunun tarlasında çalış, ek para kazan.	Go to the signpost and press Day job. Work the neighbour's field for extra money.
 quest.sleep	Eve git ve uyu	Go home and sleep
-quest.sleep.desc	Enerjin azalınca eve dokun, "Uyu" de. Gün biter, yeni gün başlar.	When your energy runs low, tap the house and choose Sleep. The day ends and a new one begins.
+quest.sleep.desc	Akşam oldu. Eve dokun, "Uyu"ya bas. Gece süt mandıraya gider, parası kasana girer.	Evening. Tap the house and press Sleep. At night the milk goes to the dairy and the money comes in.
 quest.market	İlçe pazarına git	Go to the town market
-quest.market.desc	Dedenin ahırı boş duruyor. Bugün ilçede pazar var: köy yolundaki tabelaya git, "Pazara git" de. Sonra Çarşamba ve Cumartesi kurulur.	Grandpa's barn is empty. There is a market in town today: go to the signpost and choose Go to market. After that it runs on Wednesday and Saturday.
+quest.market.desc	Dedenin ahırı boş duruyor. Köy yolundaki tabelaya git, "Pazara git"e bas.	Grandpa's barn is empty. Go to the signpost on the village road and press Go to market.
 quest.buycow	İlk ineğini al	Buy your first cow
-quest.buycow.desc	Hayvan pazarında İnekler bölümünden Yerli Kara'yı satın al.	At the livestock market, buy a Native Black from the Cows section.
+quest.buycow.desc	Pazarda İnekler bölümünde Yerli Kara'nın "Satın al" düğmesine bas.	At the market, press Buy on the Native Black in the Cows section.
 quest.buyfeed	Yem al	Buy feed
-quest.buyfeed.desc	İneğin aç kalmasın: yem deposuna git ve yem sipariş et.	Don't let your cow go hungry: go to the feed store and order feed.
+quest.buyfeed.desc	İneğin aç kalmasın: yem deposuna git, parlayan düğmeye basıp yem al.	Don't let your cow go hungry: go to the feed store and press the glowing button.
 quest.feed	İneği yemle	Feed the cow
 quest.feed.desc	Ahıra git ve "Yemle"ye dokun. Her gün yemlemen gerekir.	Go to the barn and tap Feed. You need to do this every day.
 quest.milk	İneği sağ	Milk the cow
@@ -598,13 +598,13 @@ quest.vaccinate.desc	Hayvanlar menüsünden aşılat. Aşılı hayvan çok daha 
 quest.graze	Sürüyü otlağa çıkar	Take the herd to pasture
 quest.graze.desc	Nisan–Ekim arası otlak kapısına git ve otlat: yem ihtiyacı %60 azalır.	From April to October go to the pasture gate and graze: feed needs drop by 60%.
 quest.chickens	3 tavuk al	Buy 3 hens
-quest.chickens.desc	Pazar günü hayvan pazarından tavuk al. Her gün yumurta verirler.	Buy hens at the livestock market on market day. They lay eggs every day.
+quest.chickens.desc	Pazara git, Tavuklar bölümünden 3 Köy Tavuğu al. Her gün yumurta verirler.	Go to market and buy 3 Village Hens from the Chickens section. They lay eggs every day.
 quest.eggs	Yumurta sat	Sell eggs
-quest.eggs.desc	Köy yolundan bakkala sat ya da Cumartesi köy pazarında daha iyi fiyata sat.	Sell to the grocer from the village road, or for more at the Saturday bazaar.
+quest.eggs.desc	Kümese git, "Yumurta sat"a bas. Cumartesi köy pazarında daha iyi fiyata gider.	Go to the coop and press Sell eggs. They fetch more at the Saturday bazaar.
 quest.barn	Ahırı onar	Repair the barn
 quest.barn.desc	Yapılar menüsünden ahırı onar: daha çok hayvan sığar, daha geç kirlenir.	Repair the barn from the Buildings menu: it holds more animals and stays cleaner.
 quest.cows2	İkinci ineği al	Buy a second cow
-quest.cows2.desc	Daha çok inek, daha çok süt. Pazar gününde hayvan pazarından al.	More cows, more milk. Buy one at the livestock market on market day.
+quest.cows2.desc	Daha çok inek, daha çok süt. Pazardan ikinci ineğini al.	More cows, more milk. Buy a second cow at the market.
 quest.breed	Bir ineği gebe bırak	Get a cow pregnant
 quest.breed.desc	Hayvanlar menüsünden ineğe suni tohumlama yaptır. Doğumdan sonra yeniden bol süt verir.	Have a cow inseminated from the Animals menu. After calving she gives plenty of milk again.
 quest.store	Yem deposu al	Buy a feed store
@@ -691,3 +691,41 @@ info.wife.help.sub	Her gün +3 enerji	+3 energy every day
 info.wife.work.sub	+750 ₺, moral −1	+750 ₺, morale −1
 info.kids.help.sub	+3 enerji, moral −1	+3 energy, morale −1
 info.kids.play.sub	Moral +1	Morale +1
+
+quest.order1	Komşunun siparişini yap	Do a neighbour's order
+quest.order1.desc	Görev kartının altında "Siparişler" var. Birini yap: para hemen kasana girer.	Under the quest card you'll find Orders. Do one: you get paid right away.
+quest.orders3	4 sipariş tamamla	Complete 4 orders
+quest.orders3.desc	Her gün komşulardan 3 yeni sipariş gelir. Siparişler düzenli para demek.	Every day neighbours send 3 new orders. Orders mean steady money.
+ui.orders	Siparişler	Orders
+ui.coach.tap	ŞİMDİ: {0} dokun	NOW: tap {0}
+ui.coach.press	Parlayan düğmeye bas	Press the glowing button
+ui.coach.menu	ŞİMDİ: "{0}" düğmesine bas	NOW: press "{0}"
+ui.coach.go	Görev kartındaki "Git"e bas	Press Go on the quest card
+ui.coach.where.House	eve	the house
+ui.coach.where.Barn	ahıra	the barn
+ui.coach.where.Coop	kümese	the coop
+ui.coach.where.Shed	yem deposuna	the feed store
+ui.coach.where.Road	köy yolundaki tabelaya	the signpost
+ui.coach.where.Pasture	otlak kapısına	the pasture gate
+ui.coach.where.DogHouse	köpek kulübesine	the kennel
+ui.coach.where.Field	tarlaya	the field
+ui.coach.where.Info	işarete	the marker
+ui.quest.badge	GÖREV	QUEST
+ui.order.paid	Sipariş parası geldi: +{0}	Order paid: +{0}
+log.order	{0} siparişin parasını verdi ({1}): {2}.	{0} paid for the order ({1}): {2}.
+order.feed	Hayvanları yemle	Feed the animals
+order.milk	Sağımı yap	Do the milking
+order.barn	Ahırı temizle	Clean the barn
+order.coop	Kümesi temizle	Clean the coop
+order.graze	Sürüyü otlat	Graze the herd
+order.job	Tarlada yardım et	Help in the field
+order.eggs	Yumurta sat	Sell eggs
+order.feedbuy	Yem siparişi ver	Order feed
+order.market	Pazara uğra	Visit the market
+npc.muhtar	Muhtar	The headman
+npc.hasan	Hasan Amca	Uncle Hasan
+npc.fatma	Fatma Teyze	Aunt Fatma
+npc.omer	Bakkal Ömer	Ömer the grocer
+npc.imam	İmam Efendi	The imam
+npc.ayse	Ayşe Abla	Sister Ayşe
+ui.quest.complete	GÖREV TAMAM	QUEST COMPLETE

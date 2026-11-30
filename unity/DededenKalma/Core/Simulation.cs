@@ -33,11 +33,11 @@ namespace DededenKalma.Core
         public readonly GameState S;
         public Simulation(GameState state) { S = state; }
 
-        RngState R => S.rng;
+        internal RngState R => S.rng;
         public Date Today => Calendar.Of(S.day);
         public Season Season => Calendar.SeasonOf(Today.Month);
         public bool GrazingOpen => Calendar.GrazingOpen(Today.Month);
-        public bool MarketDay => S.day == 1 || Calendar.IsMarketDay(Today.Weekday);   // taşınma günü pazara uğranır
+        public bool MarketDay => true;   // ilçe pazarı her gün açık
         public bool KurbanSeason => Calendar.DaysToKurban(S.day) <= Defs.KurbanWindow;
 
         // ------------------------------------------------------------------ Yeni oyun
@@ -508,7 +508,7 @@ namespace DededenKalma.Core
             if (S.money < cost) return ActionResult.Fail("err.money");
             S.money -= cost;
             S.feed += kg;
-            S.statFeedOrders++;
+            S.statFeedOrders++; S.today.feedBought = true;
             Log(0, FeedDeliveryFee > 0 ? "log.feed.delivered" : "log.feed", Loc.N(kg), Loc.M(cost));
             return ActionResult.Success("toast.feed", Loc.N(kg));
         }
@@ -526,7 +526,7 @@ namespace DededenKalma.Core
             if (n + g <= 0) return ActionResult.Fail("err.noeggs");
             float money = EggsShopValue;
             S.money += money; S.eggs -= n; S.gooseEggs -= g;
-            S.statEggsSold++;
+            S.statEggsSold++; S.today.eggsSold = true;
             Log(0, g > 0 ? "log.eggs.shop.goose" : "log.eggs.shop", Loc.N(n), Loc.M(money), Loc.N(g));
             return ActionResult.Success("toast.earned", Loc.M(money));
         }
@@ -538,7 +538,7 @@ namespace DededenKalma.Core
             int n = (int)Math.Min(Math.Floor(S.eggs), EggMarketCapacity);
             float money = n * S.prices.eggMarket;
             S.money += money; S.eggs -= n;
-            S.statEggsSold++;
+            S.statEggsSold++; S.today.eggsSold = true;
             Log(1, "log.eggs.bazaar", Loc.N(n), Loc.M(money));
             return ActionResult.Success("toast.earned", Loc.M(money));
         }
@@ -551,7 +551,7 @@ namespace DededenKalma.Core
             if (g <= 0) return ActionResult.Fail("err.noeggs");
             float money = g * S.prices.gooseEgg;
             S.money += money; S.gooseEggs -= g;
-            S.statEggsSold++;
+            S.statEggsSold++; S.today.eggsSold = true;
             Log(1, "log.gooseeggs.market", Loc.N(g), Loc.M(money));
             return ActionResult.Success("toast.earned", Loc.M(money));
         }

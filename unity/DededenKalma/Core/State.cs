@@ -34,6 +34,9 @@ namespace DededenKalma.Core
     {
         public bool fed, grazed, milked, cleanBarn, cleanCoop, worked, market;
         public bool jobAvailable, wifeJobAvailable;
+        public bool eggsSold, feedBought;
+        public int[] orders, orderGivers;
+        public bool[] ordersPaid;
     }
 
     [Serializable]
@@ -90,7 +93,7 @@ namespace DededenKalma.Core
         public List<string> tipsSeen = new List<string>();
         public int questIndex;
         // Görevler için sayaçlar
-        public int statDayJobs, statFed, statMilked, statCleanBarn, statGrazed, statFeedOrders, statVaccinated, statEggsSold, statPregnancies;
+        public int statDayJobs, statFed, statMilked, statCleanBarn, statGrazed, statFeedOrders, statVaccinated, statEggsSold, statPregnancies, statOrders;
         public bool firstLamb, firstCalf;
         public bool introSeen;
         public bool gameOver;

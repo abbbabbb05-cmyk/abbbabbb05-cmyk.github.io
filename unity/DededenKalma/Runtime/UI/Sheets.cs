@@ -14,23 +14,24 @@ namespace DededenKalma
         VisualElement _sheetLayer;
         VisualElement _questCard;
         Label _questTitle, _questDesc, _questReward, _questProgressText;
-        VisualElement _questFill, _questBar, _chores;
+        VisualElement _questFill, _questBar, _chores, _orders;
+        Label _ordersKicker;
         Button _questGo;
 
         struct SheetAction
         {
-            public string Icon, Label, Sub, Reason;
+            public string Icon, Label, Sub, Reason, Id;
             public bool Enabled, Primary;
             public Action OnClick;
         }
 
-        static SheetAction Act(string icon, string label, string sub, Action onClick, string blocker = null, bool primary = false) =>
-            new SheetAction { Icon = icon, Label = label, Sub = sub, OnClick = onClick, Enabled = blocker == null, Reason = blocker, Primary = primary };
+        static SheetAction Act(string icon, string label, string sub, Action onClick, string blocker = null, bool primary = false, string id = null) =>
+            new SheetAction { Icon = icon, Label = label, Sub = sub, OnClick = onClick, Enabled = blocker == null, Reason = blocker, Primary = primary, Id = id };
 
         // ------------------------------------------------------------------ Alt kart
         public bool SheetOpen => _sheetLayer != null && _sheetLayer.childCount > 0;
 
-        public void CloseSheet() { if (_sheetLayer != null) _sheetLayer.Clear(); }
+        public void CloseSheet() { if (_sheetLayer != null && _sheetLayer.childCount > 0) { _sheetLayer.Clear(); _sheetHasTarget = false; UpdateCoach(); } }
 
         void OpenSheet(string icon, string title, string desc, List<SheetAction> actions)
         {
@@ -46,24 +47,38 @@ namespace DededenKalma
             head.Add(Div("sheet-card-titles", L(title, "sheet-card-title"), L(desc, "sheet-card-desc")));
             head.Add(B("×", CloseSheet, "close-btn"));
             card.Add(head);
+            _sheetHasTarget = false;
             if (actions.Count > 0)
             {
-                var row = Div("sheet-actions");
-                foreach (var a in actions)
+                // Görevi ilerleten düğme parlar (önce tam eşleşen, yoksa aynı türden yapılabilir olan)
+                string want = CoachActive ? Quests.ActOf(Sim, Quests.Current(S)) : null;
+                int hi = -1;
+                if (want != null)
                 {
+                    for (int i = 0; i < actions.Count && hi < 0; i++) if (actions[i].Id == want && actions[i].Enabled) hi = i;
+                    for (int i = 0; i < actions.Count && hi < 0; i++) if (actions[i].Id != null && actions[i].Id.StartsWith(want) && actions[i].Enabled) hi = i;
+                    for (int i = 0; i < actions.Count && hi < 0; i++) if (actions[i].Id == want) hi = i;
+                }
+                _sheetHasTarget = hi >= 0;
+                var row = Div("sheet-actions");
+                for (int i = 0; i < actions.Count; i++)
+                {
+                    var a = actions[i];
                     var act = a;
-                    var b = B("", () => { CloseSheet(); act.OnClick?.Invoke(); }, "big-action" + (a.Primary ? " primary" : ""), a.Enabled);
+                    var b = B("", () => { CloseSheet(); act.OnClick?.Invoke(); }, "big-action" + (a.Primary ? " primary" : "") + (i == hi ? " quest-target" : ""), a.Enabled);
                     var tex = Art.Load("UI/" + a.Icon);
                     if (tex != null) { var ic = Div("big-action-icon"); ic.pickingMode = PickingMode.Ignore; ic.style.backgroundImage = new StyleBackground(tex); b.Add(ic); }
                     var lb = L(a.Label, "big-action-label"); lb.pickingMode = PickingMode.Ignore; b.Add(lb);
                     var sub = L(a.Enabled ? (a.Sub ?? "") : T(a.Reason), "big-action-sub" + (a.Enabled ? "" : " blocked"));
                     sub.pickingMode = PickingMode.Ignore;
                     b.Add(sub);
+                    if (i == hi) { var badge = L(T("ui.quest.badge"), "quest-badge"); badge.pickingMode = PickingMode.Ignore; b.Add(badge); }
                     row.Add(b);
                 }
                 card.Add(row);
             }
             _sheetLayer.Add(card);
+            UpdateCoach();
         }
 
         string Energy(int e) => T("ui.energy.cost", Loc.N(e));
@@ -73,7 +88,7 @@ namespace DededenKalma
             var block = Sim.TaskBlocker(t);
             string sub = Energy(Sim.TaskCost(t));
             if (t == FarmTask.DayJob) sub = "+" + Money(Defs.DayJobPay) + " · " + sub;
-            return Act(icon, T(labelKey), sub, () => _app.RunTask(t), block, block == null);
+            return Act(icon, T(labelKey), sub, () => _app.RunTask(t), block, block == null, "task:" + t);
         }
 
         // ------------------------------------------------------------------ Yerler
@@ -83,7 +98,7 @@ namespace DededenKalma
             switch (spot)
             {
                 case Spot.House:
-                    a.Add(Act("ikon_bed", T("ui.act.sleep"), T("ui.act.sleep.sub"), () => _app.Sleep(), S.gameOver ? "err.gameover" : null, true));
+                    a.Add(Act("ikon_bed", T("ui.act.sleep"), T("ui.act.sleep.sub"), () => _app.Sleep(), S.gameOver ? "err.gameover" : null, true, "sleep"));
                     a.Add(Act("ikon_family", T("ui.act.family"), "", () => ShowFamily(0)));
                     a.Add(Act("ikon_log", T("ui.act.log"), "", () => ShowLog()));
                     OpenSheet("Buildings/bina_ev", T("ui.spot.house"), T("info.house.desc"), a);
@@ -100,7 +115,7 @@ namespace DededenKalma
                 case Spot.Coop:
                     a.Add(TaskAction(FarmTask.Feed, "ikon_feed", "ui.act.feed"));
                     a.Add(TaskAction(FarmTask.CleanCoop, "ikon_pitchfork", "ui.act.clean"));
-                    a.Add(Act("ikon_egg", T("ui.act.sellEggs"), Money(Sim.EggsShopValue), () => _app.Act(() => Sim.SellEggsShop()), S.eggs + S.gooseEggs >= 1 ? null : "err.noeggs"));
+                    a.Add(Act("ikon_egg", T("ui.act.sellEggs"), Money(Sim.EggsShopValue), () => _app.Act(() => Sim.SellEggsShop()), S.eggs + S.gooseEggs >= 1 ? null : "err.noeggs", false, "eggs"));
                     OpenSheet("Buildings/" + Art.CoopArt[S.coopLevel], T(Defs.Coop[S.coopLevel].Key),
                         T("info.coop.desc", Loc.N(Sim.Count(Species.Chicken) + Sim.Count(Species.Goose)), Loc.N(Mathf.Floor(S.eggs)), Loc.N(Mathf.Round(S.hygCoop))), a);
                     break;
@@ -112,11 +127,11 @@ namespace DededenKalma
                         int order = kg;
                         float cost = Sim.FeedOrderCost(order);
                         a.Add(Act("ikon_feed", Loc.N(Mathf.Min(kg, room)) + " kg", Money(cost), () => _app.Act(() => Sim.BuyFeed(order)),
-                            room <= 0 ? "err.storefull" : S.money < cost ? "err.money" : null));
+                            room <= 0 ? "err.storefull" : S.money < cost ? "err.money" : null, false, "feed" + kg));
                     }
                     float fill = Sim.FeedOrderCost(room);
                     a.Add(Act("ikon_hay", T("ui.act.fillStore"), Loc.N(room) + " kg · " + Money(fill), () => _app.Act(() => Sim.BuyFeed(room)),
-                        room <= 0 ? "err.storefull" : S.money < fill ? "err.money" : null, true));
+                        room <= 0 ? "err.storefull" : S.money < fill ? "err.money" : null, true, "feed"));
                     OpenSheet("Buildings/bina_depo", T("ui.spot.shed"),
                         T("info.shed.desc", Loc.N(Mathf.Floor(S.feed)), Loc.N(Sim.FeedCapacity), S.animals.Count > 0 ? Loc.N(Mathf.Floor(Sim.FeedDaysLeft())) : "-", Loc.Number(Sim.FeedPrice, 2)), a);
                     break;
@@ -125,9 +140,9 @@ namespace DededenKalma
                 {
                     var mb = Sim.MarketBlocker();
                     a.Add(Act("ikon_market", T("ui.act.market"), Sim.MarketDay ? Energy(Sim.MarketEnergy) : T("ui.road.nomarket", Loc.N(Calendar.NextMarketIn(Sim.Today.Weekday))),
-                        () => _app.GoMarket(), mb, mb == null));
+                        () => _app.GoMarket(), mb, mb == null, "market"));
                     a.Add(TaskAction(FarmTask.DayJob, "ikon_money", "ui.act.dayjob"));
-                    a.Add(Act("ikon_egg", T("ui.act.sellEggs"), Money(Sim.EggsShopValue), () => _app.Act(() => Sim.SellEggsShop()), S.eggs + S.gooseEggs >= 1 ? null : "err.noeggs"));
+                    a.Add(Act("ikon_egg", T("ui.act.sellEggs"), Money(Sim.EggsShopValue), () => _app.Act(() => Sim.SellEggsShop()), S.eggs + S.gooseEggs >= 1 ? null : "err.noeggs", false, "eggs"));
                     OpenSheet("Props/tabela", T("ui.spot.road"), T("info.road.desc"), a);
                     break;
                 }
@@ -138,7 +153,7 @@ namespace DededenKalma
                 case Spot.DogHouse:
                 {
                     var stray = Defs.Breed("dog.sokak");
-                    a.Add(Act("ikon_animals", T("ui.dogs.adopt"), T("ui.free"), () => _app.Act(() => Sim.BuyAnimal(stray.Id, false)), Sim.BuyBlocker(stray, false), true));
+                    a.Add(Act("ikon_animals", T("ui.dogs.adopt"), T("ui.free"), () => _app.Act(() => Sim.BuyAnimal(stray.Id, false)), Sim.BuyBlocker(stray, false), true, "dog"));
                     if (Sim.Count(Species.Dog) > 0) a.Add(Act("ikon_animals", T("ui.act.animals"), T("ui.dogs.count", Loc.N(Sim.Count(Species.Dog))), () => ShowAnimals()));
                     OpenSheet("Buildings/bina_kulube", T("ui.spot.doghouse"), T("ui.dogs.desc"), a);
                     break;
@@ -232,6 +247,10 @@ namespace DededenKalma
             _questCard.Add(L(T("ui.today").ToUpperInvariant(), "quest-kicker today-kicker"));
             _chores = Div("chores");
             _questCard.Add(_chores);
+            _ordersKicker = L(T("ui.orders").ToUpperInvariant(), "quest-kicker today-kicker");
+            _questCard.Add(_ordersKicker);
+            _orders = Div("chores");
+            _questCard.Add(_orders);
             _hud.Add(_questCard);
         }
 
@@ -259,11 +278,11 @@ namespace DededenKalma
                 {
                     float p = q.Progress(Sim), m = Mathf.Max(1f, q.Max(Sim));
                     _questFill.style.width = new Length(Mathf.Clamp01(p / m) * 100f, LengthUnit.Percent);
-                    _questProgressText.text = q.Id == "save" ? Money(p) + " / " + Money(m) : Loc.N(Mathf.Floor(p)) + " / " + Loc.N(m);
+                    _questProgressText.text = Loc.N(Mathf.Floor(p)) + " / " + Loc.N(m);
                 }
                 _questReward.text = q.RewardMoney > 0 ? T("ui.quest.reward", Money(q.RewardMoney)) : q.RewardMorale > 0 ? T("ui.quest.reward.morale", Loc.N(q.RewardMorale)) : "";
                 _questGo.style.display = DisplayStyle.Flex;
-                _questGo.text = T(q.Target.HasValue ? "ui.quest.go" : "ui.quest.open");
+                _questGo.text = T(Quests.TargetOf(Sim, q).HasValue ? "ui.quest.go" : "ui.quest.open");
             }
 
             // Bugünün işleri: yalnızca bugün anlamlı olanlar
@@ -290,6 +309,29 @@ namespace DededenKalma
             if ((Sim.Count(Species.Chicken) + Sim.Count(Species.Goose) > 0) && (S.hygCoop < 70 || S.today.cleanCoop)) Chore(FarmTask.CleanCoop, "ikon_pitchfork", "ui.act.cleanCoop");
             Chore(FarmTask.DayJob, "ikon_money", "ui.act.dayjob");
             if (_chores.childCount == 0) _chores.Add(L(T("ui.chores.none"), "muted"));
+
+            // Komşu siparişleri: dokun → karakter gidip yapar; yapılınca para hemen gelir
+            _orders.Clear();
+            var td = S.today;
+            _ordersKicker.style.display = td.orders != null ? DisplayStyle.Flex : DisplayStyle.None;
+            if (td.orders != null)
+            {
+                for (int k = 0; k < td.orders.Length; k++)
+                {
+                    var o = Orders.Def(td.orders[k]);
+                    if (o == null) continue;
+                    bool paid = td.ordersPaid[k];
+                    var od = o;
+                    var b = B("", () => _app.GoTo(od.Target), "chore order" + (paid ? " done" : ""), !paid);
+                    var ic = Div("chore-icon"); ic.pickingMode = PickingMode.Ignore;
+                    var tex = Art.Load("UI/ikon_money"); if (tex != null) ic.style.backgroundImage = new StyleBackground(tex);
+                    b.Add(ic);
+                    var lb = L(T(Orders.Giver(S, k)) + ": " + T("order." + o.Id), "chore-label"); lb.pickingMode = PickingMode.Ignore; b.Add(lb);
+                    var st = L(paid ? T("ui.chore.done") : "+" + Money(Orders.Reward(Sim, k)), "chore-state ok"); st.pickingMode = PickingMode.Ignore; b.Add(st);
+                    _orders.Add(b);
+                }
+            }
+            UpdateCoach();
         }
     }
 }

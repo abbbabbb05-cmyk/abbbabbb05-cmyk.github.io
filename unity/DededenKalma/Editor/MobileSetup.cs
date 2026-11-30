@@ -1,7 +1,9 @@
 // Tek tıkla mobil yayın ayarları: menü "Dededen Kalma/Mobil ayarlarını uygula".
 // Android: IL2CPP + ARM64 (Google Play şartı), min API 24, yatay ekran. iOS: yatay ekran, min iOS 13.
 using UnityEditor;
+using System.IO;
 using UnityEditor.Build;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace DededenKalma.EditorTools
@@ -50,7 +52,47 @@ namespace DededenKalma.EditorTools
 #endif
             }
 
+            EnsureBootScene();
             Debug.Log("[DededenKalma] Mobil ayarlar uygulandı. Paket adı: " + PackageId + " (değiştirmek için Player Settings).");
+        }
+    
+        const string ScenePath = "Assets/DededenKalma/Oyun.unity";
+
+        /// <summary>Oyun kendini koddan kurar; derleme için içinde kamera olmayan boş bir sahne yeterli.</summary>
+        static void EnsureBootScene()
+        {
+            if (!File.Exists(ScenePath))
+            {
+                if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                EditorSceneManager.SaveScene(scene, ScenePath);
+            }
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+        }
+
+        /// <summary>Telefona doğrudan kurulacak APK üretir (Masaüstü/DededenKalma.apk).</summary>
+        [MenuItem("Dededen Kalma/Telefon için APK oluştur", false, 20)]
+        public static void BuildApk()
+        {
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
+            {
+                if (!EditorUtility.DisplayDialog("Dededen Kalma", "Önce platform Android'e geçirilecek (birkaç dakika sürebilir).", "Tamam", "Vazgeç")) return;
+                EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+            }
+            Apply();
+            EditorUserBuildSettings.buildAppBundle = false;
+            string path = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.DesktopDirectory), "DededenKalma.apk");
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath }, locationPathName = path, target = BuildTarget.Android, options = BuildOptions.None
+            });
+            EditorUserBuildSettings.buildAppBundle = true;
+            if (report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            {
+                Debug.Log("[DededenKalma] APK hazır: " + path);
+                EditorUtility.RevealInFinder(path);
+            }
+            else Debug.LogError("[DededenKalma] APK oluşturulamadı: " + report.summary.result + " (Console'daki kırmızı hatalara bak)");
         }
     }
 }

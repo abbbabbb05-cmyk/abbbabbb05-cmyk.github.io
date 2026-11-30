@@ -7,7 +7,7 @@ namespace DededenKalma
 {
     public sealed class PlayerAvatar : MonoBehaviour
     {
-        public const float WalkSpeed = 3.4f;
+        public const float WalkSpeed = 5.2f;   // mobilde beklemesin
         Puppet _puppet;
         readonly List<Vector3> _path = new List<Vector3>(4);
         Action _onArrive;

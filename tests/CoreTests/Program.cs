@@ -271,7 +271,7 @@ static class Program
         var s2 = Simulation.NewGame(3); var sim2 = new Simulation(s2);
         Check(sim2.MarketDay, "taşınma günü pazar var");
         sim2.EndDay();
-        Check(sim2.Today.Weekday == 1 && sim2.GoMarket().Key == "err.notmarketday", "Salı pazar yok");
+        Check(sim2.Today.Weekday == 1 && sim2.MarketDay, "pazar her gün açık");
         sim2.EndDay();
         Check(sim2.Today.Weekday == 2 && sim2.GoMarket().Ok && s2.energy == s2.energyMax - 3, "Çarşamba pazar, 3 enerji");
         Check(sim2.GoMarket().Key == "task.done", "pazara günde bir kez");
@@ -303,7 +303,7 @@ static class Program
                 {
                     RandomActions(sim, rnd);
                     sim.EndDay();
-                    Quests.Advance(sim);
+                    Orders.Settle(sim); Quests.Advance(sim);
                     if (!Invariants(sim, out var why)) { invariantFails++; if (invariantFails < 5) Console.WriteLine($"  seed {seed} gün {s.day}: {why}"); break; }
                 }
                 catch (Exception e) { exceptions++; if (exceptions < 3) Console.WriteLine($"  seed {seed}: {e}"); break; }
@@ -381,9 +381,10 @@ static class Program
             while (s.day <= 365 && !s.gameOver)
             {
                 SmartBot(sim);
+                Orders.Settle(sim); Quests.Advance(sim);
                 if (firstCow == 0 && sim.Count(Species.Cow) > 0) firstCow = s.day;
                 sim.EndDay();
-                Quests.Advance(sim);
+                Orders.Settle(sim); Quests.Advance(sim);
             }
             if (firstCow > 0) firstCowDays.Add(firstCow);
             if (s.gameOver) { if (s.gameOverKey == "over.bankrupt") bankrupt++; else familyLeft++;

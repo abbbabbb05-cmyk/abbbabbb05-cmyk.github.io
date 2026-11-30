@@ -88,6 +88,7 @@ namespace DededenKalma
             _toast.pickingMode = PickingMode.Ignore;
             _toastWrap.Add(_toast);
             _root.Add(_toastWrap);
+            BuildCoach();
             _edgeArrow = Div("edge-arrow");
             _edgeArrow.pickingMode = PickingMode.Ignore;
             _edgeArrow.style.backgroundImage = new StyleBackground(GuideArrow.ArrowTexture());

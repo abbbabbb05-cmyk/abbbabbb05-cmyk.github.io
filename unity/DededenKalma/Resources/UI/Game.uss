@@ -244,3 +244,38 @@
 .big-action-label { font-size: 21px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(43, 40, 34); -unity-text-align: middle-center; white-space: normal; margin-top: 4px; }
 .big-action-sub { font-size: 15px; color: rgb(110, 102, 90); -unity-text-align: middle-center; white-space: normal; }
 .big-action-sub.blocked { color: rgb(173, 52, 41); }
+
+/* ---------- Öğretici koç, parlayan görev düğmesi, kutlama ---------- */
+.coach {
+    position: absolute; top: 118px; left: 30%; right: 30%;
+    background-color: rgb(255, 205, 70); color: rgb(60, 40, 10); border-radius: 26px; border-width: 4px; border-color: rgb(255, 255, 255);
+    padding: 10px 24px; font-size: 30px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial;
+    -unity-text-align: middle-center; white-space: normal;
+    transition-property: scale; transition-duration: 0.5s; transition-timing-function: ease-in-out-sine;
+}
+.coach.pulse { scale: 1.06 1.06; }
+.quest-target { border-width: 5px; border-color: rgb(255, 176, 0); background-color: rgb(255, 246, 214); transition-property: scale, border-color; transition-duration: 0.5s; transition-timing-function: ease-in-out-sine; }
+.quest-target.pulse { scale: 1.07 1.07; border-color: rgb(255, 120, 0); }
+.quest-badge {
+    position: absolute; top: -14px; right: -10px; background-color: rgb(230, 80, 40); color: rgb(255, 255, 255);
+    border-radius: 12px; padding: 2px 10px; font-size: 15px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial;
+}
+.quest-btn { background-color: rgb(255, 150, 0); border-color: rgb(220, 110, 0); }
+.order .chore-state { color: rgb(36, 110, 66); }
+.celebrate {
+    position: absolute; left: 25%; right: 25%; top: 30%; align-items: center;
+    background-color: rgba(251, 249, 243, 0.97); border-radius: 28px; border-width: 5px; border-color: rgb(255, 205, 70); padding: 18px 24px;
+    opacity: 0; scale: 0.6 0.6; transition-property: opacity, scale; transition-duration: 0.35s; transition-timing-function: ease-out-back;
+}
+.celebrate.show { opacity: 1; scale: 1 1; }
+.celebrate-kicker { font-size: 20px; letter-spacing: 3px; color: rgb(156, 100, 16); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+.celebrate-title { font-size: 40px; color: rgb(43, 88, 151); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; -unity-text-align: middle-center; white-space: normal; }
+.celebrate-money { font-size: 36px; color: rgb(36, 130, 66); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; margin-top: 4px; }
+.confetti { position: absolute; width: 14px; height: 22px; border-radius: 3px; }
+.float-money {
+    position: absolute; font-size: 30px; color: rgb(60, 170, 80); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial;
+    -unity-text-outline-width: 2px; -unity-text-outline-color: rgb(255, 255, 255);
+    transition-property: translate, opacity; transition-duration: 1.4s; transition-timing-function: ease-out-cubic;
+}
+.float-money.neg { color: rgb(200, 60, 50); }
+.float-money.go { translate: 0 70px; opacity: 0; }

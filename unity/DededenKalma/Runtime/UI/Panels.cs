@@ -285,7 +285,9 @@ namespace DededenKalma
                     var blk = Sim.BuyBlocker(b, false);
                     var act = Div("actions");
                     string id = b.Id;
-                    act.Add(B(T(b.Free ? "ui.adopt" : "ui.buy"), () => _app.Act(() => Sim.BuyAnimal(id, false)), blk == null ? "btn primary" : "btn", blk == null));
+                    bool qt = CoachActive && Quests.ActOf(Sim, Quests.Current(S)) == "buy:" + b.Id;
+                    if (qt) { tile.AddToClassList("quest-target"); var badge = L(T("ui.quest.badge"), "quest-badge"); badge.pickingMode = PickingMode.Ignore; tile.Add(badge); }
+                    act.Add(B(T(b.Free ? "ui.adopt" : "ui.buy"), () => _app.Act(() => Sim.BuyAnimal(id, false)), (blk == null ? "btn primary" : "btn") + (qt ? " quest-btn" : ""), blk == null));
                     if (sp == Species.Sheep)
                     {
                         var blkM = Sim.BuyBlocker(b, true);
@@ -294,6 +296,7 @@ namespace DededenKalma
                     tile.Add(act);
                     if (blk != null && blk != "err.needmarket" && blk != "err.money") tile.Add(L(T(blk), "muted"));
                     grid.Add(tile);
+                    if (qt) { var tt = tile; tile.schedule.Execute(() => { if (_panelScroll != null) _panelScroll.ScrollTo(tt); }).StartingIn(120); }
                 }
                 sec.Add(grid);
                 c.Add(sec);
