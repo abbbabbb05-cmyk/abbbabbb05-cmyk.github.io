@@ -63,6 +63,7 @@ namespace DededenKalma.Core
             if (S.vehicles == null) S.vehicles = new List<string>();
             if (S.log == null) S.log = new List<LogEntry>();
             if (S.goals == null) S.goals = new List<GoalDone>();
+            if (S.tipsSeen == null) S.tipsSeen = new List<string>();
             if (S.rng == null) { S.rng = new RngState(); S.rng.Seed(S.day * 7919 + 17); }
             S.animals.RemoveAll(a => a == null || Defs.Breed(a.breed) == null);
             foreach (var a in S.animals)

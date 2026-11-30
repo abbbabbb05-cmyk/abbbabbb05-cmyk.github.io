@@ -87,6 +87,7 @@ namespace DededenKalma.Core
         public bool kidsHelp;
         public List<LogEntry> log = new List<LogEntry>();
         public List<GoalDone> goals = new List<GoalDone>();
+        public List<string> tipsSeen = new List<string>();
         public bool firstLamb, firstCalf;
         public bool introSeen;
         public bool gameOver;

@@ -111,7 +111,8 @@ namespace DededenKalma
             _herd.Scatter();
 
             if (Sim.S.gameOver) _ui.ShowGameOver(NewGame);
-            else if (!Sim.S.introSeen) _ui.ShowIntro(() => { Sim.S.introSeen = true; MarkDirty(); });
+            else if (!Sim.S.introSeen) _ui.ShowIntro(() => { Sim.S.introSeen = true; MarkDirty(); TryShowTip(); });
+            else TryShowTip();
         }
 
         void Update()
@@ -126,6 +127,15 @@ namespace DededenKalma
             _family.Hour = _sky.Hour;
             _world.SetNight(_sky.Night);
             _ui.SetClock(_sky.Hour);
+            // Rehber hedefi ekran dışındaysa kenarda yön oku
+            var tgt = _arrow.Target;
+            if (tgt.HasValue && !_busy)
+            {
+                var sp = _rig.Cam.WorldToScreenPoint(tgt.Value);
+                if (sp.z < 0) sp = -sp;
+                _ui.SetEdgeArrow(new Vector2(sp.x, sp.y));
+            }
+            else _ui.SetEdgeArrow(null);
 
             if (_dirty)
             {
@@ -169,6 +179,7 @@ namespace DededenKalma
             _ui.Refresh();
             if (!_busy) UpdateGuide();
             Changed?.Invoke();
+            TryShowTip();
             MarkDirty();
         }
 
@@ -216,8 +227,19 @@ namespace DededenKalma
             _ui.SetHintText(Loc.T(step.Key, step.Args ?? new string[0]));
         }
 
+        /// <summary>Koşulu sağlanan ilk öğretici kartı (bir kez) gösterir; kapanınca sıradakine bakar.</summary>
+        public void TryShowTip()
+        {
+            if (_busy || _ui.Blocking || _ui.PanelOpen || !Sim.S.introSeen) return;
+            var tip = Tips.Next(Sim);
+            if (tip == null) return;
+            Tips.MarkSeen(Sim.S, tip.Id);
+            MarkDirty();
+            _ui.ShowTip("tip." + tip.Id, Art.Load(tip.Icon), () => TryShowTip());
+        }
+
         public void OnPanelOpened() { }
-        public void OnPanelClosed() { _herd.Highlight(-1); }
+        public void OnPanelClosed() { _herd.Highlight(-1); TryShowTip(); }
 
         public void FocusAnimal(int id)
         {
@@ -311,6 +333,7 @@ namespace DededenKalma
                     _ui.ShowReport(report, () =>
                     {
                         if (Sim.S.gameOver) _ui.ShowGameOver(NewGame);
+                        else TryShowTip();
                     });
                 }, () => { _busy = false; });
             });
@@ -354,7 +377,7 @@ namespace DededenKalma
             Refresh(true);
             _world.SnapSnow();
             _rig.FocusOn(FarmLayout.PlayerSpawn);
-            _ui.ShowIntro(() => { Sim.S.introSeen = true; MarkDirty(); });
+            _ui.ShowIntro(() => { Sim.S.introSeen = true; MarkDirty(); TryShowTip(); });
         }
     }
 }

@@ -125,6 +125,7 @@ static class Program
         foreach (var g in Defs.Goals) used.Add("goal." + g);
         foreach (var k in Calendar.MonthKeys.Concat(Calendar.WeekdayKeys).Concat(Calendar.SeasonKeys)) used.Add(k);
         used.Add("over.bankrupt.desc"); used.Add("over.family.desc");
+        foreach (var k in Tips.Keys()) used.Add(k);
 
         var missing = used.Where(k => !Loc.Has(k)).OrderBy(k => k).ToList();
         Check(missing.Count == 0, "eksik anahtarlar: " + string.Join(", ", missing));

@@ -502,3 +502,60 @@ guide.milk	Ahıra git ve sağımı yap. Süt akşam mandıraya gider.	Go to the 
 guide.clean	Ahır kirlendi. Temizlemezsen hastalık riski artar.	The barn is dirty. If you don't clean it, disease risk rises.
 guide.chickens	Biraz para birikti: pazar gününde birkaç tavuk al, yumurta satarsın.	You've saved a bit: buy a few hens on market day and sell eggs.
 guide.sleep	Bugünlük bu kadar. Eve git ve uyu.	That's it for today. Go home and sleep.
+# --- Öğretici kartlar
+tip.kicker	Bilgi	Tip
+tip.ok	Anladım	Got it
+tip.welcome.title	Köyde ilk gün	Your first day in the village
+tip.welcome.body	Ekranda bir yere dokun: karakterin oraya yürür. Binalara dokununca o binanın işleri açılır.\nHer işin bir enerji bedeli var. Enerjin bitince eve dokun ve uyu.\nİlk günlerde sarı ok ne yapacağını gösterecek.	Tap anywhere to walk there. Tap a building to see its jobs.\nEvery job costs energy. When you run out, tap the house and sleep.\nFor the first few days a yellow arrow will show you what to do.
+tip.market.title	İlçe pazarı	The town market
+tip.market.body	Pazar Çarşamba ve Cumartesi kurulur. Hayvanları burada tam fiyatla alıp satarsın.\nPazar dışında hayvanı köye gelen celep alır ama %20 ucuza.\nCumartesi köy pazarında yumurta bakkaldan daha iyi para eder.	The market is held on Wednesday and Saturday. Here you buy and sell animals at full price.\nOn other days the travelling dealer buys, but 20% cheaper.\nOn Saturday eggs fetch much more at the village bazaar than at the grocer.
+tip.firstcow.title	İlk ineğin hayırlı olsun!	Congratulations on your first cow!
+tip.firstcow.body	Her sabah ahıra dokun: önce Yemle, sonra Sağım.\nSüt akşam mandıra aracına gider, parası gün sonunda kasana girer.\nSağmadığın gün süt boşa gider ve meme iltihabı riski artar.\nYem stoğuna dikkat: yem deposundan sipariş edebilirsin.	Every morning tap the barn: Feed first, then Milk.\nThe dairy truck collects the milk in the evening; the money arrives at day's end.\nIf you skip milking, the milk is wasted and the risk of mastitis rises.\nWatch your feed: order more from the feed store.
+tip.feed.title	Yem bitti!	Out of feed!
+tip.feed.body	Aç kalan hayvanın sağlığı her gün düşer, süt ve yumurta azalır.\nYem deposuna dokun ve yem sipariş et. Teslimat aynı gün gelir.\nNisan–Ekim arası sürüyü otlağa çıkarırsan yem ihtiyacı %60 azalır.	Hungry animals lose health every day and give less milk and fewer eggs.\nTap the feed store and order feed. It's delivered the same day.\nFrom April to October, grazing the herd cuts feed needs by 60%.
+tip.chicken.title	Tavuklar geldi	Your hens have arrived
+tip.chicken.body	Tavuklar her gün kendiliğinden yumurtlar; yumurtalar kümeste birikir.\nBekleyen yumurta her gün biraz bozulur, çok bekletme.\nGece tilki gelebilir: bir köpek ve sağlam kümes korur.	Hens lay every day on their own; eggs collect in the coop.\nStored eggs spoil a little each day, so don't wait too long.\nFoxes may come at night: a dog and a sturdy coop protect them.
+tip.sheep.title	Koyunlar	Your sheep
+tip.sheep.body	Koyun sütü inek sütünden daha pahalıya satılır.\nKoça verirsen 5 ay sonra kuzu doğar; bazı ırklar ikiz doğurur.\nKurban Bayramı'ndan önce erkek kuzular çok daha pahalı satılır.	Sheep's milk sells for more than cow's milk.\nAfter mating, a lamb is born about 5 months later; some breeds often have twins.\nMale lambs sell for much more just before Eid al-Adha.
+tip.goose.title	Kazlar	Your geese
+tip.goose.body	Kazlar yalnızca ilkbaharda yumurtlar; kaz yumurtası pahalıdır.\nKışın kaz eti çok aranır: kazlar kışın en iyi fiyatı bulur.	Geese only lay in spring, and goose eggs are valuable.\nGoose meat is in demand in winter, so geese sell best then.
+tip.dog.title	Çiftliğin bekçisi	Your farm's guardian
+tip.dog.body	Köpek geceleri tilkiyi kümesten, kurdu ağıldan uzak tutar.\nKangal ve Akbaş kurda karşı en iyisidir; iki köpek daha da iyi korur.\nKöpeğin de yem yer ve aşı ister.	Dogs keep foxes away from the coop and wolves away from the fold at night.\nKangals and Akbash dogs are best against wolves; two dogs protect even better.\nDogs also eat feed and need vaccinations.
+tip.sick.title	Hasta hayvan!	A sick animal!
+tip.sick.body	Hasta hayvan süt ve yumurta vermez, sağlığı her gün düşer; tedavi edilmezse ölebilir.\nHayvanlar menüsünden veteriner çağır.\nAşılı hayvan çok daha az hastalanır; ahırı temiz tutmak da riski azaltır.	A sick animal gives no milk or eggs and loses health every day; untreated, it can die.\nCall the vet from the Animals menu.\nVaccinated animals get sick much less often, and a clean barn lowers the risk too.
+tip.pregnant.title	Gebe!	Pregnant!
+tip.pregnant.body	Doğuma kalan gün hayvanın kartında yazar.\nDoğumdan sonra hayvan yeniden bol süt verir.\nGebe hayvanı iyi besle: zayıf düşerse ölü doğum olabilir.	The days left until birth are shown on the animal's card.\nAfter giving birth she gives plenty of milk again.\nFeed her well: if she gets too weak, the birth may fail.
+tip.dry.title	Süt kesildi	Her milk has dried up
+tip.dry.body	Sağmal hayvanlar doğumdan bir süre sonra kurur ve süt vermez.\nYeniden süt için gebe kalıp doğurması gerekir: hayvan kartından tohumlat ya da koça ver.\nKuru hayvan daha az yem yer ama yine de beslenmeli.	Dairy animals dry off some time after giving birth and stop giving milk.\nTo milk again she must get pregnant and give birth: breed her from her card.\nA dry animal eats less but still needs feeding.
+tip.newborn.title	Yeni doğan	A newborn
+tip.newborn.body	Yavru büyüdükçe değeri artar; ergin olunca dişiler sağmal olabilir.\nYavrular hastalığa daha yatkındır: aşılat ve iyi besle.\nErkek yavruyu Kurban öncesi satmak iyi kazandırır.	Young animals gain value as they grow; grown females can be milked.\nYoung animals catch diseases more easily: vaccinate and feed them well.\nSelling young males just before Eid al-Adha pays well.
+tip.bills.title	Ay sonu yaklaşıyor	Month end is coming
+tip.bills.body	Her 30 günde elektrik, su, mutfak ve okul servisi ödenir.\nKasa eksiye düşerse aile morali bozulur; −20.000 ₺'nin altı iflas demek.\nAile ve Banka menüsünden giderleri görebilirsin.	Every 30 days you pay electricity, water, groceries and the school bus.\nIf your cash goes negative, family morale drops; below −20,000 ₺ you go bankrupt.\nSee your bills in the Family & Bank menu.
+tip.morale.title	Aile morali düşüyor	Family morale is falling
+tip.morale.body	Moral 40'ın altına inerse her gün daha az enerjiyle başlarsın.\nZeynep'i bir süre evde bırak, çocuklar hafta sonu oynasın.\nBorçlar, ölen hayvanlar ve uzun kış morali düşürür.	Below 40 morale you start each day with less energy.\nLet Zeynep stay home for a while and let the kids play at weekends.\nDebt, dead animals and a long winter all hurt morale.
+tip.wifework.title	Zeynep gündelikte	Zeynep is taking day jobs
+tip.wifework.body	İş olan günler 750 ₺ getirir ama yorulur; aile morali her gün biraz düşer.\nKışın iş bulmak zordur.\nGörevini Aile ve Banka menüsünden değiştirebilirsin.	On days with work she brings home 750 ₺, but she gets tired and morale drops a little each day.\nWork is hard to find in winter.\nChange her task in the Family & Bank menu.
+tip.loan.title	Kredi çektin	You took a loan
+tip.loan.body	Taksit her ay faturalarla birlikte kasadan düşer.\nParan yeterse Banka sekmesinden borcu erken kapatabilirsin.\nAynı anda yalnızca bir kredi çekilebilir.	The instalment is taken from your cash each month with the bills.\nIf you have enough money, pay it off early from the Bank tab.\nYou can only have one loan at a time.
+tip.winter.title	Kış geldi	Winter is here
+tip.winter.body	Otlak kapalı: büyükbaş ve koyunlar tamamen yemle beslenir, yem de pahalanır.\nGündelik iş azalır, soba için odun parası çıkar.\nHayvanlar kışın daha kolay hastalanır; aşıları ve yem stoğunu kontrol et.	The pasture is closed: cattle and sheep eat only feed, and feed costs more.\nThere's little day work, and you'll need money for firewood.\nAnimals fall ill more easily in winter; check vaccinations and feed stock.
+tip.grazing.title	Otlak açık	The pasture is open
+tip.grazing.body	Otlak kapısına dokun ve sürüyü otlağa çıkar.\nOtlayan inek ve koyunlar %60 daha az yem yer.\nOtlatma 3 enerji alır ama yem parasından çok tasarruf ettirir.	Tap the pasture gate and take the herd out to graze.\nGrazing cows and sheep eat 60% less feed.\nGrazing costs 3 energy but saves a lot of money on feed.
+tip.barn.title	Ahır büyüdü	The barn is bigger
+tip.barn.body	Ahıra artık daha çok hayvan sığar ve daha geç kirlenir.\nİnek 2, koyun 1 birim yer kaplar; yavrular yarım.\nKapasiteyi aşarsan hastalık riski artar.	The barn now holds more animals and gets dirty more slowly.\nA cow takes 2 units, a sheep 1, young animals half.\nGoing over capacity raises the risk of disease.
+tip.coop.title	Kümes yenilendi	The coop is upgraded
+tip.coop.body	Kümese daha çok kanatlı sığar.\nSağlam kümes tilkiye karşı çok daha güvenlidir.	The coop now holds more birds.\nA sturdy coop is much safer against foxes.
+tip.store.title	Yem deposu	The feed store
+tip.store.body	Artık 3.000 kg yem stoklayabilirsin.\nYazın yem ucuzken stok yap, kışı rahat geçir.	You can now store 3,000 kg of feed.\nStock up in summer when feed is cheap and get through winter easily.
+tip.milker.title	Sağım makinesi	Milking machine
+tip.milker.body	Sağım artık sürü büyüse de yalnızca 1–2 enerji alır.\nArtan enerjiyle başka işlere yetişirsin.	Milking now costs only 1–2 energy, however big the herd.\nUse the energy you save for other jobs.
+tip.tank.title	Süt soğutma tankı	Milk cooling tank
+tip.tank.body	Soğuk süt özel alıcıya gider: litre fiyatı %20 daha yüksek.	Chilled milk goes to a private buyer: 20% more per litre.
+tip.moto.title	Motosiklet	Motorbike
+tip.moto.body	Pazara gitmek artık 2 enerji alır.\nKöy pazarına 300 yumurtaya kadar taşıyabilirsin.	A market trip now costs 2 energy.\nYou can carry up to 300 eggs to the village bazaar.
+tip.pickup.title	Pikap	Pickup truck
+tip.pickup.body	Pazar 1 enerji; hayvan nakliyesi ve yem teslimatı bedava.\nPazarda hayvanlara %8 daha iyi fiyat alırsın.	A market trip costs 1 energy; animal transport and feed delivery are free.\nYou get 8% better prices for animals at the market.
+tip.tractor.title	Traktör ve tarla	Tractor and field
+tip.tractor.body	Kendi saman ve arpanı ekiyorsun: yem %35 daha ucuza geliyor.\nBüyük sürü artık çok daha kârlı.	You grow your own hay and barley: feed costs 35% less.\nA big herd is now far more profitable.
+tip.kurban.title	Kurban yaklaşıyor	Eid al-Adha is coming
+tip.kurban.body	Bayramdan önceki 20 gün erkek kuzu ve danaların fiyatı %60 artar.\nSatmak için en iyi zaman: pazar gününü kaçırma.	In the 20 days before the holiday, male lambs and calves sell for 60% more.\nIt's the best time to sell, so don't miss market day.

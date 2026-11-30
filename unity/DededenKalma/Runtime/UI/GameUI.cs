@@ -18,6 +18,7 @@ namespace DededenKalma
         // HUD öğeleri
         Label _dateTitle, _dateSub, _clock, _money, _energy, _feed, _morale;
         VisualElement _clockIcon;
+        VisualElement _edgeArrow;
         bool _clockNight = true;
         VisualElement _energyFill, _feedFill, _moraleFill, _notices;
         Label _hint;
@@ -44,7 +45,9 @@ namespace DededenKalma
             ps.referenceResolution = new Vector2Int(1920, 1080);
             ps.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
             ps.match = 0.5f;
+            // Tema: Resources'taki .tss; yüklenemezse boş tema (bütün görünüm zaten Game.uss'te tanımlı)
             ps.themeStyleSheet = Resources.Load<ThemeStyleSheet>("UI/DefaultTheme");
+            if (ps.themeStyleSheet == null) ps.themeStyleSheet = ScriptableObject.CreateInstance<ThemeStyleSheet>();
             ps.clearColor = false;
             _doc.panelSettings = ps;
             gameObject.SetActive(true);
@@ -77,6 +80,11 @@ namespace DededenKalma
             _toast.pickingMode = PickingMode.Ignore;
             _toastWrap.Add(_toast);
             _root.Add(_toastWrap);
+            _edgeArrow = Div("edge-arrow");
+            _edgeArrow.pickingMode = PickingMode.Ignore;
+            _edgeArrow.style.backgroundImage = new StyleBackground(GuideArrow.ArrowTexture());
+            _edgeArrow.style.display = DisplayStyle.None;
+            _root.Add(_edgeArrow);
             _fade = Layer("fade");
             _fade.AddToClassList("fade");
             _fadeText = new Label();
@@ -229,16 +237,17 @@ namespace DededenKalma
         /// <summary>Simgeli yan menü düğmesi (simge yoksa yalnızca yazı).</summary>
         VisualElement SideButton(string icon, string labelKey, Action onClick)
         {
-            var b = B(T(labelKey), onClick, "side-btn");
             var tex = Art.Load("UI/ikon_" + icon);
-            if (tex != null)
-            {
-                var ic = Div("side-icon");
-                ic.pickingMode = PickingMode.Ignore;
-                ic.style.backgroundImage = new StyleBackground(tex);
-                b.Insert(0, ic);
-                b.AddToClassList("with-icon");
-            }
+            if (tex == null) return B(T(labelKey), onClick, "side-btn");
+            // Simge + yazı ayrı öğeler: Button'ın kendi metni simgenin altında kalıyordu.
+            var b = B("", onClick, "side-btn with-icon");
+            var ic = Div("side-icon");
+            ic.pickingMode = PickingMode.Ignore;
+            ic.style.backgroundImage = new StyleBackground(tex);
+            var lb = L(T(labelKey), "side-label");
+            lb.pickingMode = PickingMode.Ignore;
+            b.Add(ic);
+            b.Add(lb);
             return b;
         }
 
@@ -312,17 +321,69 @@ namespace DededenKalma
         {
             _notices.Clear();
             var d = Sim.Today;
-            void N(string text, string cls) { var n = L(text, "notice " + cls); n.pickingMode = PickingMode.Ignore; _notices.Add(n); }
-            if (Sim.Count(Species.Cow) == 0)
-                N(T("ui.notice.firstcow", Loc.M(Sim.BuyPrice(Defs.Breed("cow.yerli"), false))), "");
-            if (Sim.MarketDay) N(T(Calendar.IsVillageBazaar(d.Weekday) ? "ui.notice.market.sat" : "ui.notice.market"), "good");
-            if (Sim.KurbanSeason) N(T("ui.notice.kurban", Loc.N(Calendar.DaysToKurban(S.day))), "warn");
+            // Öncelik sırasıyla en fazla 2 bildirim; ekranın altını kaplamasın
+            var list = new System.Collections.Generic.List<(string text, string cls)>();
             int sick = 0; foreach (var a in S.animals) if (a.IsSick) sick++;
-            if (sick > 0) N(T("ui.notice.sick", Loc.N(sick)), "bad");
-            if (S.animals.Count > 0 && Sim.FeedDaysLeft() < 3) N(T("ui.notice.feed", Loc.N(Mathf.Floor(Sim.FeedDaysLeft()))), "bad");
-            if (Sim.DaysToBill <= 3) N(T(Sim.DaysToBill == 0 ? "ui.notice.bills.today" : "ui.notice.bills", Loc.N(Sim.DaysToBill), Loc.M(Sim.MonthlyTotal)), "warn");
-            if (!Sim.GrazingOpen && Sim.HasRuminants()) N(T("ui.notice.nograze"), "warn");
-            if (S.energy == 0) N(T("ui.notice.tired"), "warn");
+            if (sick > 0) list.Add((T("ui.notice.sick", Loc.N(sick)), "bad"));
+            if (S.animals.Count > 0 && Sim.FeedDaysLeft() < 3) list.Add((T("ui.notice.feed", Loc.N(Mathf.Floor(Sim.FeedDaysLeft()))), "bad"));
+            if (Sim.DaysToBill <= 3) list.Add((T(Sim.DaysToBill == 0 ? "ui.notice.bills.today" : "ui.notice.bills", Loc.N(Sim.DaysToBill), Loc.M(Sim.MonthlyTotal)), "warn"));
+            if (S.energy == 0) list.Add((T("ui.notice.tired"), "warn"));
+            if (Sim.KurbanSeason) list.Add((T("ui.notice.kurban", Loc.N(Calendar.DaysToKurban(S.day))), "warn"));
+            if (Sim.MarketDay) list.Add((T(Calendar.IsVillageBazaar(d.Weekday) ? "ui.notice.market.sat" : "ui.notice.market"), "good"));
+            if (!Sim.GrazingOpen && Sim.HasRuminants()) list.Add((T("ui.notice.nograze"), "warn"));
+            if (Sim.Count(Species.Cow) == 0 && !Guide.Active(S))
+                list.Add((T("ui.notice.firstcow", Loc.M(Sim.BuyPrice(Defs.Breed("cow.yerli"), false))), ""));
+            for (int i = 0; i < list.Count && i < 2; i++)
+            {
+                var n = L(list[i].text, "notice " + list[i].cls);
+                n.pickingMode = PickingMode.Ignore;
+                _notices.Add(n);
+            }
+        }
+
+        /// <summary>
+        /// Rehber hedefi ekran dışındaysa ekranın kenarında hedefi gösteren ok. screen: hedefin ekran konumu (piksel);
+        /// null ise ok gizlenir.
+        /// </summary>
+        public void SetEdgeArrow(Vector2? screen)
+        {
+            var panel = _root?.panel;
+            if (screen == null || panel == null || Blocking || PanelOpen) { _edgeArrow.style.display = DisplayStyle.None; return; }
+            var p = screen.Value;
+            float m = 70f;
+            bool inside = p.x > m && p.x < Screen.width - m && p.y > m && p.y < Screen.height - m;
+            if (inside) { _edgeArrow.style.display = DisplayStyle.None; return; }
+            var c = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
+            var dir = (p - c).normalized;
+            float sx = (Screen.width * 0.5f - m) / Mathf.Max(0.001f, Mathf.Abs(dir.x));
+            float sy = (Screen.height * 0.5f - m) / Mathf.Max(0.001f, Mathf.Abs(dir.y));
+            var edge = c + dir * Mathf.Min(sx, sy);
+            var pp = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(edge.x, Screen.height - edge.y));
+            _edgeArrow.style.display = DisplayStyle.Flex;
+            _edgeArrow.style.left = pp.x - 42f;
+            _edgeArrow.style.top = pp.y - 42f;
+            // Ok dokusu aşağıyı gösteriyor; ekran y'si yukarı, panel y'si aşağı
+            float ang = Mathf.Atan2(-dir.y, dir.x) * Mathf.Rad2Deg - 90f;
+            _edgeArrow.style.rotate = new Rotate(new Angle(ang, AngleUnit.Degree));
+        }
+
+        /// <summary>Öğretici kart: başlık, 2-4 madde, "Anladım". Kapanınca onClose.</summary>
+        public void ShowTip(string key, Texture2D icon, Action onClose)
+        {
+            var card = Div("tip");
+            var head = Div("tip-head");
+            if (icon != null) { var ic = Div("tip-icon"); ic.style.backgroundImage = new StyleBackground(icon); head.Add(ic); }
+            head.Add(Div(null, L(T("tip.kicker").ToUpperInvariant(), "tip-kicker"), L(T(key + ".title"), "tip-title")));
+            card.Add(head);
+            foreach (var line in T(key + ".body").Split('\n'))
+            {
+                if (string.IsNullOrWhiteSpace(line)) continue;
+                card.Add(Div("tip-line", Div("tip-dot"), L(line.Trim(), "tip-text")));
+            }
+            var ok = B(T("tip.ok"), () => { CloseBlocking(); onClose?.Invoke(); }, "btn primary big");
+            ok.style.marginTop = 14;
+            card.Add(ok);
+            OpenBlocking(card);
         }
 
         public void SetHint(string key)

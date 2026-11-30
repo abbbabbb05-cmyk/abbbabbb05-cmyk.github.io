@@ -22,14 +22,16 @@ namespace DededenKalma
             set { PlayerPrefs.SetInt(PrefKey, value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
-        public static bool Finished(GameState s) => s.goals.Count >= 3 || s.day > 60;
+        /// <summary>Oklu rehber oyunun ilk 4 gününde çalışır; sonra yerini öğretici kartlara bırakır.</summary>
+        public static bool Finished(GameState s) => s.day > 4;
+        public static bool Active(GameState s) => Enabled && !Finished(s) && !s.gameOver;
 
         /// <summary>Şu anki önerilen adım (yoksa Key null).</summary>
         public static GuideStep Next(Simulation sim)
         {
             var s = sim.S;
             var none = new GuideStep();
-            if (!Enabled || s.gameOver || Finished(s)) return none;
+            if (!Active(s)) return none;
             var t = s.today;
             var yerli = Defs.Breed("cow.yerli");
             int cowCost = sim.BuyPrice(yerli, false) + sim.TransportFee(Species.Cow);
@@ -62,23 +64,38 @@ namespace DededenKalma
         MeshRenderer _r;
         Vector3 _base;
         float _t;
+        static Texture2D _tex;
+
+        /// <summary>Hedef dünya konumu (ekran kenarı oku için); ok gizliyse null.</summary>
+        public Vector3? Target { get; private set; }
+
+        public static Texture2D ArrowTexture()
+        {
+            if (_tex != null) return _tex;
+            var p = new Paint(128, 160);
+            var c = new Color(1f, 0.8f, 0.22f);
+            var shadow = new Color(0.35f, 0.22f, 0.05f, 0.9f);
+            var pts = new[] { new Vector2(64, 4), new Vector2(120, 72), new Vector2(86, 72), new Vector2(86, 156), new Vector2(42, 156), new Vector2(42, 72), new Vector2(8, 72) };
+            var inner = new[] { new Vector2(64, 16), new Vector2(108, 68), new Vector2(80, 68), new Vector2(80, 150), new Vector2(48, 150), new Vector2(48, 68), new Vector2(20, 68) };
+            p.Polygon(pts, shadow, 0f);
+            p.Polygon(inner, c, 0.35f);
+            _tex = p.ToTexture("PH_arrow");
+            return _tex;
+        }
 
         public void Init()
         {
-            var p = new Paint(128, 160);
-            var c = new Color(1f, 0.82f, 0.25f);
-            p.Polygon(new[] { new Vector2(64, 4), new Vector2(118, 70), new Vector2(84, 70), new Vector2(84, 154), new Vector2(44, 154), new Vector2(44, 70), new Vector2(10, 70) }, c, 0.3f);
-            var tex = p.ToTexture("PH_arrow");
-            _r = Art.Billboard("RehberOku", tex, transform, Vector3.zero, 1.1f, 0f, false);
-            _r.sharedMaterial.SetFloat(Art.Emission, 0.35f);
+            _r = Art.Billboard("RehberOku", ArrowTexture(), transform, Vector3.zero, 1.2f, 0f, false);
+            _r.sharedMaterial.SetFloat(Art.Emission, 0.45f);
             _r.gameObject.SetActive(false);
         }
 
         public void Show(Interactable target)
         {
-            if (target == null) { _r.gameObject.SetActive(false); return; }
+            if (target == null) { _r.gameObject.SetActive(false); Target = null; return; }
             float h = target.Renderer != null ? target.Renderer.bounds.max.y : 3f;
             _base = target.transform.position + new Vector3(0f, h + 0.6f, 0f);
+            Target = _base;
             _r.gameObject.SetActive(true);
         }
 
