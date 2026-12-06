@@ -1,0 +1,281 @@
+/* Dededen Kalma arayüz stilleri (UI Toolkit). Referans çözünürlük 1920x1080 (yatay).
+   Renkler: kireç badanası beyazı, çivit mavisi, ahır tahtası kahvesi, saman sarısı. */
+
+.root {
+    flex-grow: 1;
+    -unity-font: url("../Fonts/Nunito-SemiBold.ttf");
+    -unity-font-definition: initial;
+    color: rgb(36, 33, 28);
+    font-size: 26px;
+}
+
+.layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
+/* ---------- Üst bilgi şeridi ---------- */
+.hud-top { flex-direction: row; justify-content: space-between; align-items: flex-start; padding: 18px 22px 0 22px; }
+.hud-left { flex-direction: row; align-items: flex-start; }
+.card {
+    background-color: rgba(251, 249, 243, 0.94);
+    border-radius: 18px;
+    border-width: 2px;
+    border-color: rgba(110, 86, 58, 0.25);
+    padding: 12px 18px;
+}
+.date-title { font-size: 34px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(43, 88, 151); }
+.date-sub { font-size: 21px; color: rgb(102, 94, 82); }
+.clock { font-size: 26px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(110, 86, 58); margin-left: 8px; }
+.stats { flex-direction: row; margin-left: 14px; }
+.stat { flex-direction: row; align-items: center; margin-right: 10px; min-width: 150px; }
+.stat-icon { width: 40px; height: 40px; margin-right: 8px; -unity-background-scale-mode: scale-to-fit; }
+.stat-label { font-size: 17px; color: rgb(110, 102, 90); letter-spacing: 1px; }
+.stat-value { font-size: 27px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+.stat-value.neg { color: rgb(176, 52, 41); }
+.meter { height: 7px; border-radius: 4px; background-color: rgba(90, 80, 60, 0.18); margin-top: 3px; overflow: hidden; width: 110px; }
+.meter-fill { height: 100%; border-radius: 4px; background-color: rgb(43, 88, 151); }
+.meter-fill.good { background-color: rgb(46, 125, 76); }
+.meter-fill.warn { background-color: rgb(190, 125, 25); }
+.meter-fill.bad { background-color: rgb(176, 52, 41); }
+
+.hud-right { position: absolute; right: 22px; top: 130px; align-items: flex-end; }
+.side-btn {
+    width: 250px; height: 66px; margin-bottom: 10px; border-radius: 16px;
+    background-color: rgba(251, 249, 243, 0.94); border-width: 2px; border-color: rgba(110, 86, 58, 0.25);
+    font-size: 25px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(60, 52, 42);
+    -unity-text-align: middle-center; padding: 0;
+}
+.side-btn.with-icon { flex-direction: row; justify-content: flex-start; align-items: center; padding-left: 12px; padding-right: 10px; }
+.side-label { font-size: 23px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(60, 52, 42); -unity-text-align: middle-left; white-space: nowrap; flex-shrink: 1; }
+.side-icon { width: 44px; height: 44px; margin-right: 12px; -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; }
+.clock-icon { width: 34px; height: 34px; margin-left: 14px; -unity-background-scale-mode: scale-to-fit; }
+.side-btn:hover { background-color: rgb(255, 255, 255); border-color: rgb(43, 88, 151); }
+.side-btn:active { scale: 0.96 0.96; }
+
+.hud-bottom { position: absolute; left: 22px; right: 22px; bottom: 20px; flex-direction: row; justify-content: space-between; align-items: flex-end; }
+.notices { flex-direction: column; max-width: 760px; }
+.notice { background-color: rgba(43, 88, 151, 0.92); color: rgb(255, 255, 255); border-radius: 12px; padding: 6px 14px; margin-top: 6px; font-size: 19px; white-space: normal; -unity-text-align: middle-left; }
+.notice.warn { background-color: rgba(156, 100, 16, 0.94); }
+.notice.bad { background-color: rgba(173, 52, 41, 0.94); }
+.notice.good { background-color: rgba(43, 120, 73, 0.94); }
+.hint { color: rgb(255, 255, 255); font-size: 21px; background-color: rgba(30, 28, 24, 0.72); border-radius: 12px; padding: 8px 16px; margin-top: 8px; white-space: normal; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; border-left-width: 6px; border-color: rgb(255, 205, 70); }
+
+.sleep-btn {
+    -unity-text-align: middle-center;
+    height: 96px; min-width: 270px; border-radius: 24px; padding: 0 30px;
+    background-color: rgb(43, 88, 151); color: rgb(255, 255, 255); border-width: 0;
+    font-size: 30px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial;
+}
+.sleep-btn:hover { background-color: rgb(54, 104, 175); }
+.sleep-btn:active { scale: 0.97 0.97; }
+
+/* ---------- Paneller ---------- */
+.backdrop { background-color: rgba(18, 16, 12, 0.55); align-items: center; justify-content: center; }
+.sheet {
+    width: 86%; max-width: 1360px; max-height: 92%;
+    background-color: rgb(247, 244, 236); border-radius: 26px; border-width: 3px; border-color: rgba(110, 86, 58, 0.3);
+    padding: 22px 26px 18px 26px;
+}
+.sheet.narrow { width: 62%; max-width: 920px; }
+.sheet-head { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-shrink: 0; }
+.sheet-title { font-size: 40px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(43, 88, 151); }
+.sheet-sub { font-size: 22px; color: rgb(110, 102, 90); }
+.close-btn { width: 64px; height: 64px; border-radius: 32px; background-color: rgb(232, 226, 212); border-width: 0; font-size: 34px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(80, 70, 56); padding: 0; -unity-text-align: middle-center; }
+.close-btn:hover { background-color: rgb(220, 212, 196); }
+.scroll { flex-grow: 1; flex-shrink: 1; }
+
+.tabs { flex-direction: row; margin-bottom: 12px; flex-wrap: wrap; flex-shrink: 0; }
+.tab { -unity-text-align: middle-center; height: 54px; padding: 0 22px; margin-right: 8px; margin-bottom: 6px; border-radius: 27px; background-color: rgb(232, 226, 212); border-width: 0; font-size: 23px; color: rgb(80, 70, 56); }
+.tab.on { background-color: rgb(43, 88, 151); color: rgb(255, 255, 255); }
+
+.section { margin-bottom: 16px; }
+.section-title { font-size: 28px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; margin-bottom: 8px; color: rgb(60, 52, 42); }
+.muted { color: rgb(110, 102, 90); font-size: 21px; white-space: normal; }
+.para { white-space: normal; font-size: 23px; margin-bottom: 8px; }
+
+.row { flex-direction: row; align-items: center; background-color: rgb(255, 253, 248); border-radius: 16px; border-width: 2px; border-color: rgb(226, 219, 204); padding: 12px 16px; margin-bottom: 8px; }
+.row.done { background-color: rgb(238, 234, 224); }
+.row-body { flex-grow: 1; flex-shrink: 1; margin-right: 12px; }
+.row-title { font-size: 25px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; white-space: normal; }
+.row-desc { font-size: 20px; color: rgb(110, 102, 90); white-space: normal; }
+.cost { font-size: 19px; color: rgb(110, 102, 90); margin-right: 12px; -unity-text-align: middle-right; }
+
+.grid { flex-direction: row; flex-wrap: wrap; }
+.tile {
+    width: 31.5%; margin-right: 1.2%; margin-bottom: 12px;
+    background-color: rgb(255, 253, 248); border-radius: 18px; border-width: 2px; border-color: rgb(226, 219, 204); padding: 14px 16px;
+}
+.tile.wide { width: 48%; }
+.tile-head { flex-direction: row; justify-content: space-between; align-items: center; }
+.tile-title { font-size: 25px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; white-space: normal; flex-shrink: 1; }
+.price { font-size: 24px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(110, 86, 58); }
+.tag { background-color: rgb(196, 152, 44); color: rgb(36, 28, 10); border-radius: 6px; padding: 2px 8px; font-size: 17px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+
+.pills { flex-direction: row; flex-wrap: wrap; margin-top: 6px; }
+.pill { font-size: 17px; padding: 3px 10px; border-radius: 12px; background-color: rgb(232, 226, 212); color: rgb(90, 82, 70); margin-right: 6px; margin-bottom: 5px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+.pill.good { background-color: rgb(214, 236, 221); color: rgb(36, 110, 66); }
+.pill.warn { background-color: rgb(245, 230, 200); color: rgb(140, 90, 12); }
+.pill.bad { background-color: rgb(245, 214, 208); color: rgb(160, 46, 36); }
+.pill.acc { background-color: rgb(219, 228, 242); color: rgb(43, 88, 151); }
+
+.kv { flex-direction: row; justify-content: space-between; margin-top: 3px; }
+.kv-k { color: rgb(110, 102, 90); font-size: 20px; }
+.kv-v { font-size: 20px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+
+.actions { flex-direction: row; flex-wrap: wrap; margin-top: 10px; }
+.btn {
+    -unity-text-align: middle-center;
+    height: 56px; padding: 0 20px; margin: 0 8px 6px 0; border-radius: 14px;
+    background-color: rgb(255, 255, 255); border-width: 2px; border-color: rgb(206, 198, 182);
+    font-size: 22px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(60, 52, 42);
+}
+.btn:hover { border-color: rgb(43, 88, 151); }
+.btn:active { scale: 0.97 0.97; }
+.btn.primary { background-color: rgb(43, 88, 151); border-color: rgb(43, 88, 151); color: rgb(255, 255, 255); }
+.btn.primary:hover { background-color: rgb(54, 104, 175); }
+.btn.danger { color: rgb(173, 52, 41); }
+.btn:disabled { opacity: 0.42; }
+.btn.big { height: 80px; font-size: 28px; }
+
+.seg { flex-direction: row; flex-wrap: wrap; margin-top: 8px; }
+.seg-btn { -unity-text-align: middle-center; height: 52px; padding: 0 18px; margin: 0 8px 6px 0; border-radius: 26px; background-color: rgb(255, 255, 255); border-width: 2px; border-color: rgb(206, 198, 182); font-size: 21px; color: rgb(60, 52, 42); }
+.seg-btn.on { background-color: rgb(43, 88, 151); border-color: rgb(43, 88, 151); color: rgb(255, 255, 255); }
+
+.log-row { flex-direction: row; padding: 6px 0; border-bottom-width: 1px; border-color: rgb(226, 219, 204); }
+.log-day { width: 110px; font-size: 18px; color: rgb(130, 122, 110); flex-shrink: 0; }
+.log-text { flex-grow: 1; flex-shrink: 1; white-space: normal; font-size: 21px; }
+.log-text.good { color: rgb(36, 110, 66); }
+.log-text.bad { color: rgb(160, 46, 36); }
+
+/* Mandıra fişi */
+.receipt { background-color: rgb(255, 252, 240); border-width: 2px; border-color: rgb(196, 186, 160); border-radius: 10px; padding: 14px 18px; margin-bottom: 12px; }
+.receipt-head { -unity-text-align: middle-center; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; letter-spacing: 3px; font-size: 21px; margin-bottom: 6px; color: rgb(90, 80, 60); }
+.receipt-row { flex-direction: row; justify-content: space-between; font-size: 21px; }
+.receipt-total { border-top-width: 2px; border-color: rgb(196, 186, 160); margin-top: 6px; padding-top: 6px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+.event { padding: 8px 12px; border-radius: 10px; background-color: rgb(236, 232, 222); margin-bottom: 6px; white-space: normal; font-size: 21px; }
+.event.good { background-color: rgb(214, 236, 221); }
+.event.bad { background-color: rgb(245, 214, 208); }
+.net { font-size: 30px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+.net.good { color: rgb(36, 110, 66); }
+.net.bad { color: rgb(173, 52, 41); }
+
+.goal { flex-direction: row; align-items: center; padding: 6px 0; }
+.goal-mark { width: 34px; height: 34px; border-radius: 17px; border-width: 3px; border-color: rgb(206, 198, 182); margin-right: 12px; -unity-text-align: middle-center; font-size: 20px; color: rgb(255, 255, 255); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+.goal.ok .goal-mark { background-color: rgb(46, 125, 76); border-color: rgb(46, 125, 76); }
+.goal.ok .goal-text { color: rgb(130, 122, 110); }
+.goal-text { flex-grow: 1; font-size: 22px; white-space: normal; }
+
+/* Hikâye ekranı */
+.story { width: 70%; max-width: 1100px; background-color: rgb(247, 244, 236); border-radius: 28px; padding: 34px 40px; border-width: 3px; border-color: rgba(110, 86, 58, 0.3); }
+.story-kicker { font-size: 20px; letter-spacing: 3px; color: rgb(110, 102, 90); }
+.story-title { font-size: 64px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(43, 88, 151); margin-bottom: 12px; }
+.story-art { height: 300px; border-radius: 18px; margin-bottom: 16px; -unity-background-scale-mode: scale-and-crop; }
+
+/* Bildirim (toast) ve geçiş perdesi */
+.toast-wrap { position: absolute; left: 0; right: 0; bottom: 140px; align-items: center; }
+.toast { background-color: rgba(30, 28, 24, 0.9); color: rgb(255, 255, 255); border-radius: 16px; padding: 12px 22px; font-size: 24px; max-width: 1000px; white-space: normal; -unity-text-align: middle-center; opacity: 0; transition-property: opacity, translate; transition-duration: 0.25s; translate: 0 20px; }
+.toast.show { opacity: 1; translate: 0 0; }
+.fade { background-color: rgb(10, 12, 20); opacity: 0; transition-property: opacity; transition-duration: 0.6s; }
+.fade.on { opacity: 1; }
+.fade-text { position: absolute; left: 0; right: 0; top: 46%; -unity-text-align: middle-center; color: rgb(240, 236, 226); font-size: 38px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+
+/* Ekran kenarı rehber oku (hedef ekran dışındayken) */
+.edge-arrow { position: absolute; width: 84px; height: 84px; -unity-background-scale-mode: scale-to-fit; }
+
+/* Öğretici kart */
+.tip { width: 56%; max-width: 860px; background-color: rgb(247, 244, 236); border-radius: 24px; padding: 24px 28px; border-width: 3px; border-color: rgb(255, 205, 70); }
+.tip-head { flex-direction: row; align-items: center; margin-bottom: 10px; }
+.tip-icon { width: 64px; height: 64px; margin-right: 16px; -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; }
+.tip-kicker { font-size: 18px; letter-spacing: 2px; color: rgb(156, 100, 16); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+.tip-title { font-size: 32px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(43, 88, 151); white-space: normal; }
+.tip-line { flex-direction: row; margin-bottom: 6px; }
+.tip-dot { width: 10px; height: 10px; border-radius: 5px; background-color: rgb(196, 152, 44); margin: 10px 12px 0 4px; flex-shrink: 0; }
+.tip-text { font-size: 22px; white-space: normal; flex-shrink: 1; }
+
+/* ---------- Görev kartı (sol üst) ---------- */
+.quest-card {
+    position: absolute; left: 22px; top: 140px; width: 470px;
+    background-color: rgba(251, 249, 243, 0.95); border-radius: 18px; border-width: 3px; border-color: rgb(255, 205, 70);
+    padding: 12px 16px;
+}
+.quest-kicker { font-size: 16px; letter-spacing: 2px; color: rgb(156, 100, 16); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+.today-kicker { margin-top: 10px; border-top-width: 2px; border-color: rgb(232, 224, 205); padding-top: 8px; }
+.quest-title { font-size: 25px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(43, 88, 151); white-space: normal; margin-top: 2px; }
+.quest-desc { font-size: 18px; color: rgb(90, 82, 70); white-space: normal; margin-top: 2px; }
+.quest-meter { width: 100%; height: 10px; margin-top: 8px; }
+.quest-progress { font-size: 17px; color: rgb(90, 82, 70); -unity-text-align: middle-right; }
+.quest-row { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 6px; }
+.quest-reward { font-size: 17px; color: rgb(36, 110, 66); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; flex-shrink: 1; }
+.quest-go { height: 48px; margin: 0; padding: 0 24px; }
+.chores { margin-top: 4px; }
+.chore {
+    flex-direction: row; align-items: center; height: 46px; margin: 4px 0 0 0; padding: 0 10px; border-radius: 12px;
+    background-color: rgb(255, 255, 255); border-width: 2px; border-color: rgb(226, 219, 204);
+}
+.chore:hover { border-color: rgb(43, 88, 151); }
+.chore.done { background-color: rgb(236, 244, 238); border-color: rgb(206, 228, 212); }
+.chore:disabled { opacity: 1; }
+.chore-icon { width: 32px; height: 32px; margin-right: 10px; -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; }
+.chore-label { flex-grow: 1; font-size: 19px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(60, 52, 42); -unity-text-align: middle-left; }
+.chore.done .chore-label { color: rgb(120, 140, 125); }
+.chore-state { font-size: 16px; color: rgb(110, 102, 90); -unity-text-align: middle-right; }
+.chore-state.ok { color: rgb(36, 110, 66); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+
+/* ---------- Alt etkileşim kartı ---------- */
+.sheet-layer { justify-content: flex-end; align-items: center; padding-bottom: 18px; }
+.sheet-card {
+    width: 62%; max-width: 1050px; background-color: rgb(247, 244, 236); border-radius: 24px;
+    border-width: 3px; border-color: rgba(110, 86, 58, 0.3); padding: 16px 20px;
+}
+.sheet-card-head { flex-direction: row; align-items: center; }
+.sheet-card-icon { width: 86px; height: 86px; margin-right: 16px; -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; }
+.sheet-card-titles { flex-grow: 1; flex-shrink: 1; margin-right: 12px; }
+.sheet-card-title { font-size: 30px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(43, 88, 151); white-space: normal; }
+.sheet-card-desc { font-size: 19px; color: rgb(90, 82, 70); white-space: normal; margin-top: 2px; }
+.sheet-actions { flex-direction: row; flex-wrap: wrap; margin-top: 12px; }
+.big-action {
+    width: 180px; height: 150px; margin: 0 12px 6px 0; padding: 8px; border-radius: 18px;
+    background-color: rgb(255, 255, 255); border-width: 3px; border-color: rgb(226, 219, 204);
+    align-items: center; justify-content: center;
+}
+.big-action:hover { border-color: rgb(43, 88, 151); }
+.big-action:active { scale: 0.96 0.96; }
+.big-action.primary { border-color: rgb(43, 88, 151); background-color: rgb(232, 240, 252); }
+.big-action:disabled { opacity: 0.6; }
+.big-action-icon { width: 62px; height: 62px; -unity-background-scale-mode: scale-to-fit; }
+.big-action-label { font-size: 21px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; color: rgb(43, 40, 34); -unity-text-align: middle-center; white-space: normal; margin-top: 4px; }
+.big-action-sub { font-size: 15px; color: rgb(110, 102, 90); -unity-text-align: middle-center; white-space: normal; }
+.big-action-sub.blocked { color: rgb(173, 52, 41); }
+
+/* ---------- Öğretici koç, parlayan görev düğmesi, kutlama ---------- */
+.coach {
+    position: absolute; top: 118px; left: 30%; right: 30%;
+    background-color: rgb(255, 205, 70); color: rgb(60, 40, 10); border-radius: 26px; border-width: 4px; border-color: rgb(255, 255, 255);
+    padding: 10px 24px; font-size: 30px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial;
+    -unity-text-align: middle-center; white-space: normal;
+    transition-property: scale; transition-duration: 0.5s; transition-timing-function: ease-in-out-sine;
+}
+.coach.pulse { scale: 1.06 1.06; }
+.quest-target { border-width: 5px; border-color: rgb(255, 176, 0); background-color: rgb(255, 246, 214); transition-property: scale, border-color; transition-duration: 0.5s; transition-timing-function: ease-in-out-sine; }
+.quest-target.pulse { scale: 1.07 1.07; border-color: rgb(255, 120, 0); }
+.quest-badge {
+    position: absolute; top: -14px; right: -10px; background-color: rgb(230, 80, 40); color: rgb(255, 255, 255);
+    border-radius: 12px; padding: 2px 10px; font-size: 15px; -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial;
+}
+.quest-btn { background-color: rgb(255, 150, 0); border-color: rgb(220, 110, 0); }
+.order .chore-state { color: rgb(36, 110, 66); }
+.celebrate {
+    position: absolute; left: 25%; right: 25%; top: 30%; align-items: center;
+    background-color: rgba(251, 249, 243, 0.97); border-radius: 28px; border-width: 5px; border-color: rgb(255, 205, 70); padding: 18px 24px;
+    opacity: 0; scale: 0.6 0.6; transition-property: opacity, scale; transition-duration: 0.35s; transition-timing-function: ease-out-back;
+}
+.celebrate.show { opacity: 1; scale: 1 1; }
+.celebrate-kicker { font-size: 20px; letter-spacing: 3px; color: rgb(156, 100, 16); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; }
+.celebrate-title { font-size: 40px; color: rgb(43, 88, 151); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; -unity-text-align: middle-center; white-space: normal; }
+.celebrate-money { font-size: 36px; color: rgb(36, 130, 66); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial; margin-top: 4px; }
+.confetti { position: absolute; width: 14px; height: 22px; border-radius: 3px; }
+.float-money {
+    position: absolute; font-size: 30px; color: rgb(60, 170, 80); -unity-font: url("../Fonts/Nunito-ExtraBold.ttf"); -unity-font-definition: initial;
+    -unity-text-outline-width: 2px; -unity-text-outline-color: rgb(255, 255, 255);
+    transition-property: translate, opacity; transition-duration: 1.4s; transition-timing-function: ease-out-cubic;
+}
+.float-money.neg { color: rgb(200, 60, 50); }
+.float-money.go { translate: 0 70px; opacity: 0; }

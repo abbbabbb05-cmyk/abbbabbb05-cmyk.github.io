@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Unity kodunu Unity olmadan derleyerek tip/API hatalarını yakalar (çalıştırmaz).
+       UNITY_REFS ortam değişkeni UnityEngine.Modules referans DLL klasörünü göstermelidir. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>CS0618;CS0649;CS0414</NoWarn>
+    <DefineConstants>$(DefineConstants);$(ExtraDefines)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../unity/DededenKalma/Core/*.cs" />
+    <Compile Include="../../unity/DededenKalma/Runtime/**/*.cs" />
+    <Compile Include="Stubs/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(UNITY_REFS)/UnityEngine.CoreModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.UIElementsModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.TextRenderingModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.InputLegacyModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.PhysicsModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.ParticleSystemModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.JSONSerializeModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.IMGUIModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.AudioModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.SharedInternalsModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.TextCoreFontEngineModule.dll" />
+    <Reference Include="$(UNITY_REFS)/UnityEngine.TextCoreTextEngineModule.dll" />
+  </ItemGroup>
+</Project>

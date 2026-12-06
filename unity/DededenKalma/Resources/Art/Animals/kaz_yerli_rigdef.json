@@ -1,0 +1,90 @@
+{
+ "texture": "Art/Animals/kaz_yerli_parca",
+ "ppu": 1445.6,
+ "parts": [
+  {
+   "name": "body",
+   "parent": "",
+   "role": "body",
+   "x": 50,
+   "y": 706,
+   "w": 755,
+   "h": 470,
+   "px": 397.4,
+   "py": 228.9,
+   "ox": -9.3,
+   "oy": 448.3,
+   "order": 2
+  },
+  {
+   "name": "wing",
+   "parent": "body",
+   "role": "wing",
+   "x": 420,
+   "y": 413,
+   "w": 769,
+   "h": 279,
+   "px": 692.1,
+   "py": 209.2,
+   "ox": 135.8,
+   "oy": 152.4,
+   "order": 4
+  },
+  {
+   "name": "neck",
+   "parent": "body",
+   "role": "neck",
+   "x": 869,
+   "y": 708,
+   "w": 360,
+   "h": 514,
+   "px": 16.3,
+   "py": 90.1,
+   "ox": 209.1,
+   "oy": 179.5,
+   "order": 5
+  },
+  {
+   "name": "tail",
+   "parent": "body",
+   "role": "tail",
+   "x": 65,
+   "y": 434,
+   "w": 295,
+   "h": 217,
+   "px": 250.8,
+   "py": 86.8,
+   "ox": -364.8,
+   "oy": 103.7,
+   "order": 1
+  },
+  {
+   "name": "leg_f",
+   "parent": "body",
+   "role": "leg_f",
+   "x": 307,
+   "y": 26,
+   "w": 194,
+   "h": 381,
+   "px": 108.0,
+   "py": 354.3,
+   "ox": -44.0,
+   "oy": -93.9,
+   "order": 0
+  },
+  {
+   "name": "leg_n",
+   "parent": "body",
+   "role": "leg_n",
+   "x": 701,
+   "y": 31,
+   "w": 217,
+   "h": 370,
+   "px": 100.5,
+   "py": 344.1,
+   "ox": 94.8,
+   "oy": -104.2,
+   "order": 3
+  }
+ ]
+}

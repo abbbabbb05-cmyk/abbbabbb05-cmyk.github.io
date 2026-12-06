@@ -1,0 +1,90 @@
+{
+ "texture": "Art/Animals/kaz_kars_parca",
+ "ppu": 1479.8,
+ "parts": [
+  {
+   "name": "body",
+   "parent": "",
+   "role": "body",
+   "x": 58,
+   "y": 403,
+   "w": 733,
+   "h": 430,
+   "px": 379.8,
+   "py": 213.7,
+   "ox": 7.9,
+   "oy": 456.2,
+   "order": 2
+  },
+  {
+   "name": "wing",
+   "parent": "body",
+   "role": "wing",
+   "x": 59,
+   "y": 869,
+   "w": 720,
+   "h": 305,
+   "px": 648.0,
+   "py": 228.8,
+   "ox": 133.3,
+   "oy": 130.3,
+   "order": 4
+  },
+  {
+   "name": "neck",
+   "parent": "body",
+   "role": "neck",
+   "x": 866,
+   "y": 640,
+   "w": 350,
+   "h": 585,
+   "px": 23.2,
+   "py": 112.4,
+   "ox": 219.7,
+   "oy": 145.4,
+   "order": 5
+  },
+  {
+   "name": "tail",
+   "parent": "body",
+   "role": "tail",
+   "x": 851,
+   "y": 389,
+   "w": 277,
+   "h": 226,
+   "px": 235.4,
+   "py": 90.4,
+   "ox": -335.8,
+   "oy": 87.3,
+   "order": 1
+  },
+  {
+   "name": "leg_n",
+   "parent": "body",
+   "role": "leg_n",
+   "x": 659,
+   "y": 38,
+   "w": 251,
+   "h": 360,
+   "px": 80.0,
+   "py": 334.8,
+   "ox": 55.2,
+   "oy": -121.4,
+   "order": 3
+  },
+  {
+   "name": "leg_f",
+   "parent": "body",
+   "role": "leg_f",
+   "x": 298,
+   "y": 38,
+   "w": 210,
+   "h": 353,
+   "px": 81.0,
+   "py": 328.3,
+   "ox": -141.1,
+   "oy": -127.9,
+   "order": 0
+  }
+ ]
+}
