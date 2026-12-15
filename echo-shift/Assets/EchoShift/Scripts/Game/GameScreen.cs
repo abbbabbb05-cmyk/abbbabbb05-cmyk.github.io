@@ -29,6 +29,7 @@ namespace EchoShift.Game
         readonly List<SpriteRenderer> _dial = new List<SpriteRenderer>();
         readonly List<SpriteRenderer> _lives = new List<SpriteRenderer>();
         UiButton _echoBtn, _undoBtn, _retryBtn, _hintBtn;
+        Tutorial _tut;   // ilk 5 bölüm: adım adım rehber
         SpriteRenderer _vignette, _flash;
         Transform _overlay;
         Transform _clockRoot;
@@ -42,6 +43,9 @@ namespace EchoShift.Game
             _game = new EchoGame(def);
             _view.Build(root, _game.Sim, app.BoardYOffset);
             BuildHud();
+            if (def.Number <= 5)
+                _tut = new Tutorial(def.Number, root, _view, () => _echoBtn.transform.position,
+                                    Top - 3.25f, Bottom + 3.05f, app.BoardYOffset);
             OnRoundStarted(false);
             AudioManager.I.Duck(false);
         }
@@ -120,7 +124,7 @@ namespace EchoShift.Game
             _undoBtn.SetInteractable(_game.Echoes.Count > 0 && !_busy);
             _retryBtn.SetInteractable(!_busy);
             _hintBtn.SetInteractable(!_busy);
-            _startHint.gameObject.SetActive(_game.State == GameState.Ready && !_busy);
+            _startHint.gameObject.SetActive(_game.State == GameState.Ready && !_busy && (_tut == null || !_tut.Active));
         }
 
         // =============================================================
@@ -142,6 +146,11 @@ namespace EchoShift.Game
             }
             float k = _game.State == GameState.Running ? Mathf.Clamp01(_acc / Rules.TickDuration) : 1f;
             _view.Frame(k, dt, 0f);
+            if (_tut != null)
+            {
+                bool playing = _game.State == GameState.Running || _game.State == GameState.Ready;
+                _tut.Update(_game, dt, _busy || _paused || _overlay != null || !playing);
+            }
             Tension(dt);
             RefreshHud();
             if (_clockRoot != null)
@@ -315,8 +324,9 @@ namespace EchoShift.Game
                 Flash(Palette.WithA(Palette.TimeEnergy, 0.35f), 0.35f);
                 AudioManager.I.Play("rewind", 0.6f);
             }
-            if (_game.Round > 1 && _game.State == GameState.Ready)
+            if (_game.Round > 1 && _game.State == GameState.Ready && _tut == null)
                 Toast(Loc.Get("round") + " " + _game.Round + "  •  " + _game.SecondsLeft.ToString("0") + " " + Loc.Get("sec"), 1.6f);
+            if (_tut != null) _tut.OnRoundStart(_game.Round);
             else if (_game.Round == 1 && _def.Number <= 3 && !fx)
                 Toast(Loc.Tr ? _def.HintTr : _def.HintEn, 5f);
         }
@@ -576,6 +586,6 @@ namespace EchoShift.Game
             }, () => { if (t != null) t.localPosition = basePos; });
         }
 
-        public void Destroy() { _view.Destroy(); }
+        public void Destroy() { if (_tut != null) _tut.Destroy(); _view.Destroy(); }
     }
 }
