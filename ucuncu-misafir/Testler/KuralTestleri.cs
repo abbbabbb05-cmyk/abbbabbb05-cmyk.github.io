@@ -114,7 +114,7 @@ static class P {
       int kaz=0, N=2000; var kay=new int[5]; long top=0;
       for(int s=0;s<N;s++){ var (w,p,l)=IyiBot(n,s+n*10000,false); if(w)kaz++; else kay[l]++; top+=p; }
       int kaz2=0; for(int s=0;s<N;s++){ if(IyiBot(n,s+n*20000,true).kazandi) kaz2++; }
-      Console.WriteLine($"Gece {n}: iyi bot %{kaz*100/N} kazandi (ort. puan {top/N}, hedef {400+n*160}) | kayiplar panik {kay[1]}, ihlal {kay[2]}, puan {kay[3]} | hatali bot %{kaz2*100/N}");
+      Console.WriteLine($"Gece {n}: iyi bot %{kaz*100/N} kazandi (ort. puan {top/N}, hedef {MisafirKural.Goals[n-1]}) | kayiplar panik {kay[1]}, ihlal {kay[2]}, puan {kay[3]} | hatali bot %{kaz2*100/N}");
     }
     for(int s=0;s<3000;s++) RastgeleBot(s);
     Console.WriteLine("Rastgele bot: 3000 oyun x 12000 kare bitti.");

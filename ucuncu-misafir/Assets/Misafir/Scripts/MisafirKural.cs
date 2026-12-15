@@ -47,7 +47,9 @@ public sealed class MisafirKural
 
     public MisafirKural(Func<int, int> rand) { this.rand = rand; }
 
-    public int Goal => 400 + night * 160;
+    // Gece hedefleri. Benzetimle ayarlandı: iyi oynayan biri 1. geceyi ~%95, 2. geceyi ~%70, 3. geceyi ~%40 geçer.
+    public static readonly int[] Goals = { 600, 880, 1150 };
+    public int Goal => Goals[Math.Max(1, Math.Min(3, night)) - 1];
     public bool Donuk => bitis > 0;
     public bool CanRevive => page == Kayip && !revived && (lossKind == KayipPanik || lossKind == KayipIhlal);
     public int DogruHat => ghost < 0 ? -1 : (ghost + mode * 2) % 4;

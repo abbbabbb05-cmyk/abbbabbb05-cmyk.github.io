@@ -69,6 +69,16 @@ Reklam açıkken bütün sesler ve oyun durur, reklam kapanınca devam eder.
 - Eksik ses dosyasında hata vardı → kodla üretilen yedek ses.
 - Oyun iki kez kurulabiliyordu (sahne yeniden yüklenince ikinci kopya) → engellendi.
 
+## Hedef puanlar (zorluk)
+Gece 1: **600** · Gece 2: **880** · Gece 3: **1150** (eskiden 560 / 720 / 880). `MisafirKural.cs` içindeki `Goals` satırından değiştirebilirsin.
+Eski hedeflerde 3. gece 1. geceden kolaydı (sonraki gecelerde daha çok hayalet ve +60 puan geliyor). Benzetimle ölçülen kazanma oranları:
+
+| Oyuncu | Gece 1 | Gece 2 | Gece 3 |
+|---|---|---|---|
+| Usta | %100 | %100 | %100 |
+| İyi | %95 | %71 | %39 |
+| Orta | %13 | %5 | %1 |
+
 ## Yeni animasyonlar
 Ziyaretçiler nefes alıyor; her efekte ayrı tepki (kapı: sıçrama, fısıltı: ürperme, tel: eğilme, ışık: karanlıkta titreme) · kamera değişiminde parazit · kadın belirerek geliyor, titriyor, kayıyor · kırmızı alarm çerçevesi · yüksek panikte kalp atışıyla kızaran kenarlar · yükselen "+puan" yazısı · oda geçişinde karartma · yanıp sönen REC · telefon ekranında zil ile yanan kırmızı lamba · menüde yavaş yakınlaşan kapak ve titreyen başlık.
 "Az hareket" ayarında sarsıntı, parazit, korku görüntüsü ve titreşim kapanır.
@@ -78,6 +88,6 @@ Ziyaretçiler nefes alıyor; her efekte ayrı tepki (kapı: sıçrama, fısılt�
   IAP kodu Unity IAP 5.6.2'nin gerçek kaynağındaki imzalara göre yazıldı. AdMob kodu belgelere göre yazıldı ve taklit kütüphaneyle derlendi. Gerçek eklentiyle ilk derlemede bir uyumsuzluk çıkarsa hata mesajını bana gönder.
 - `Testler/KuralTestleri.cs`: her olayın doğru sesi çaldığını tek tek kontrol eden testler + 6.000 iyi, 6.000 hatalı, 3.000 rastgele oyun: 0 hata.
 - `ses-onizleme/`: kodla üretilen 14 sesin WAV hâli (dinleyebilirsin).
-- `ekran-kontrolu/`: oyunun gerçek çizim kodundan çıkarılan 13 ekran görüntüsü.
+- `ekran-kontrolu/`: oyunun gerçek çizim kodundan çıkarılan 12 oyun karesi.
 
 **Yapılamayan:** Unity editörü ve gerçek telefon burada yok. Telefonda menü, ses, reklam ve satın almayı mutlaka bir kez dene.
