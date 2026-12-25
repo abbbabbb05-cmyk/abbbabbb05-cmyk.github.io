@@ -13,10 +13,17 @@ Kendi telefonundaki WhatsApp mesajlarını ve arama kayıtlarını telefonda sak
 - Fotoğraf, video ve ses dosyaları saklanmaz; yalnızca bildirimde görünen yazı saklanır.
 - Uygulama kaldırılırsa arşiv de silinir.
 
+## Sürümler
+
+İki sürüm vardır (Gradle *product flavor*):
+
+- **tam** — bildirim erişimiyle gelen mesajları ve aramaları otomatik kaydeder.
+- **gizli** — "Notlar" adıyla ve ayrı simgeyle görünür, bildirim/internet izni istemez (Play Protect engeline takılmaz); yalnızca WhatsApp'ın *Sohbeti dışa aktar* dosyasını alır, silinenleri işaretler.
+
 ## Derleme
 
 ```
-gradle assembleRelease testReleaseUnitTest
+gradle assembleTamRelease assembleGizliRelease testTamReleaseUnitTest testGizliReleaseUnitTest
 ```
 
 Sürüm imzası için bu klasöre `imza.properties` (`dosya`, `parola`, `ad`) ve anahtar dosyası konur; ikisi de depoya girmez. Güncellemelerin eskisinin üzerine kurulabilmesi için hep aynı anahtar kullanılmalıdır.

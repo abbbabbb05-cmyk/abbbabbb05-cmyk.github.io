@@ -23,10 +23,13 @@ import java.util.List;
 
 public class MainActivity extends BaseActivity {
     private static final int PICK = 5;
-    private static final String[] TABS = {"Sohbetler", "Aramalar", "Silinenler"};
+    private final String[] TABS = BuildConfig.OTOMATIK
+            ? new String[]{"Sohbetler", "Aramalar", "Silinenler"}
+            : new String[]{"Sohbetler", "Silinenler"};
 
     private final Rows rows = new Rows();
     private final TextView[] tabs = new TextView[TABS.length];
+    private boolean onDeletedTab;
     private final Runnable refresh = () -> runOnUiThread(this::load);
     private LinearLayout setup;
     private TextView empty;
@@ -111,7 +114,7 @@ public class MainActivity extends BaseActivity {
     @Override protected void onDestroy() { Db.unlisten(refresh); super.onDestroy(); }
 
     @Override void onUnlocked() {
-        setup.setVisibility(hasAccess() ? View.GONE : View.VISIBLE);
+        setup.setVisibility(BuildConfig.OTOMATIK && !hasAccess() ? View.VISIBLE : View.GONE);
         load();
     }
 
@@ -131,22 +134,26 @@ public class MainActivity extends BaseActivity {
         }
         Db db = Db.get(this);
         String q = search.getText().toString().trim();
-        List<Db.Item> base = tab == 0 ? db.chats() : tab == 1 ? db.calls() : db.deleted();
+        String name = TABS[tab];
+        boolean callsTab = name.equals("Aramalar"), deletedTab = name.equals("Silinenler");
+        onDeletedTab = deletedTab;
+        List<Db.Item> base = deletedTab ? db.deleted() : callsTab ? db.calls() : db.chats();
         List<Db.Item> out = base;
         if (!q.isEmpty()) {
             String low = q.toLowerCase(Ui.TR);
             out = new ArrayList<>();
             for (Db.Item i : base)
-                if (i.chat.toLowerCase(Ui.TR).contains(low) || (tab != 0 && i.body.toLowerCase(Ui.TR).contains(low))) out.add(i);
-            if (tab == 0) out.addAll(db.search(q));
+                if (i.chat.toLowerCase(Ui.TR).contains(low) || (!name.equals("Sohbetler") && i.body.toLowerCase(Ui.TR).contains(low))) out.add(i);
+            if (name.equals("Sohbetler")) out.addAll(db.search(q));
         }
         rows.items = out;
         rows.notifyDataSetChanged();
         empty.setVisibility(out.isEmpty() ? View.VISIBLE : View.GONE);
         empty.setText(!q.isEmpty() ? "\"" + q + "\" için kayıt yok."
-                : tab == 1 ? "Kayıtlı arama yok. WhatsApp aramaların burada kişi ve süreyle listelenir."
-                : tab == 2 ? "Karşı tarafın sildiği mesajlar burada toplanır."
-                : "Henüz kayıtlı sohbet yok. Yeni mesaj geldikçe dolar; eski bir sohbeti eklemek için WhatsApp'ta sohbeti dışa aktarıp bu uygulamayı seç.");
+                : callsTab ? "Kayıtlı arama yok. WhatsApp aramaların burada kişi ve süreyle listelenir."
+                : deletedTab ? "Karşı tarafın sildiği mesajlar burada toplanır."
+                : BuildConfig.OTOMATIK ? "Henüz kayıtlı sohbet yok. Yeni mesaj geldikçe dolar; eski bir sohbeti eklemek için WhatsApp'ta sohbeti dışa aktarıp bu uygulamayı seç."
+                : "Henüz sohbet eklenmedi. WhatsApp'ta sohbeti aç, ⋮ › Diğer › Sohbeti dışa aktar de ve " + getString(R.string.app_name) + "'ı seç.");
     }
 
     private void open(Db.Item i) {
@@ -172,13 +179,18 @@ public class MainActivity extends BaseActivity {
     }
 
     private void help() {
-        new AlertDialog.Builder(this).setTitle("Nasıl çalışır?").setMessage(
-                "• Sana gelen mesajlar bildirim düştüğü anda kaydedilir. WhatsApp'tan silinse de burada kalır.\n\n"
+        String tam = "• Sana gelen mesajlar bildirim düştüğü anda kaydedilir. WhatsApp'tan silinse de burada kalır.\n\n"
                 + "• Aramalar kişi, saat ve süreyle kaydedilir. Ses kaydı yapılmaz.\n\n"
                 + "• Senin yazdıkların bildirim oluşturmaz. Sohbeti silmeden önce WhatsApp'ta ⋮ › Diğer › Sohbeti dışa aktar deyip "
-                + "Sohbet Arşivi'ni seçersen iki tarafın mesajları da eklenir.\n\n"
+                + getString(R.string.app_name) + "'ı seçersen iki tarafın mesajları da eklenir.\n\n"
                 + "• Sessize alınmış ya da o an ekranda açık olan sohbetin bildirimi gelmeyebilir; bunlar da dışa aktarımla eklenir.\n\n"
-                + "• Uygulamanın internet izni yoktur; kayıtlar telefondan çıkmaz. Uygulamayı silersen arşiv de silinir.")
+                + "• Uygulamanın internet izni yoktur; kayıtlar telefondan çıkmaz. Uygulamayı silersen arşiv de silinir.";
+        String gizli = "• Bir yazışmayı eklemek için WhatsApp'ta sohbeti aç, ⋮ › Diğer › Sohbeti dışa aktar de, \"Medyasız\"ı seç ve listeden "
+                + getString(R.string.app_name) + "'ı seç.\n\n"
+                + "• Aynı sohbeti sonra tekrar aktarırsan yalnızca yeni mesajlar eklenir, çift kayıt olmaz.\n\n"
+                + "• Karşı tarafın sildiği mesajlar dışa aktarımda \"silindi\" diye görünür ve Silinenler sekmesinde toplanır.\n\n"
+                + "• Uygulamanın internet izni yoktur; kayıtlar telefondan çıkmaz. Uygulamayı silersen kayıtlar da silinir.";
+        new AlertDialog.Builder(this).setTitle("Nasıl çalışır?").setMessage(BuildConfig.OTOMATIK ? tam : gizli)
                 .setPositiveButton("Tamam", null).show();
     }
 
@@ -239,7 +251,7 @@ public class MainActivity extends BaseActivity {
             t[1].setText(i.chat);
             t[2].setText(Ui.shortTime(i.time));
             boolean red = i.deleted || i.body.startsWith("Cevapsız") && i.kind == Db.CALL;
-            t[3].setText(i.deleted && tab != 2 ? "Silindi · " + preview(i) : preview(i));
+            t[3].setText(i.deleted && !onDeletedTab ? "Silindi · " + preview(i) : preview(i));
             t[3].setTextColor(getColor(red ? R.color.danger : R.color.muted));
             return v;
         }

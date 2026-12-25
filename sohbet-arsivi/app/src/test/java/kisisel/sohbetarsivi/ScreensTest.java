@@ -73,7 +73,7 @@ public class ScreensTest {
         View v = a.getWindow().getDecorView();
         Bitmap b = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
         v.draw(new Canvas(b));
-        File f = new File("build/ekran/" + name + ".png");
+        File f = new File("build/ekran/" + (BuildConfig.OTOMATIK ? "tam-" : "notlar-") + name + ".png");
         f.getParentFile().mkdirs();
         try (FileOutputStream o = new FileOutputStream(f)) { b.compress(Bitmap.CompressFormat.PNG, 100, o); }
     }
