@@ -1,0 +1,13 @@
+<resources>
+    <color name="bg">#F6F4F0</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#1D2433</color>
+    <color name="muted">#667085</color>
+    <color name="line">#E4E0D8</color>
+    <color name="accent">#3B4CCA</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="mine">#DEE3FF</color>
+    <color name="danger">#B42318</color>
+    <color name="danger_bg">#FDECEA</color>
+    <color name="icon_bg">#3B4CCA</color>
+</resources>
