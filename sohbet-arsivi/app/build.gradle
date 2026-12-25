@@ -1,0 +1,60 @@
+plugins { id "com.android.application" }
+
+// İmza bilgisi depoya girmez; dosya yoksa hata ayıklama anahtarı kullanılır.
+def imza = new Properties()
+def imzaDosyasi = rootProject.file("imza.properties")
+if (imzaDosyasi.exists()) imzaDosyasi.withInputStream { imza.load(it) }
+
+android {
+    namespace "kisisel.sohbetarsivi"
+    compileSdk 35
+    defaultConfig {
+        applicationId "kisisel.sohbetarsivi"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    buildFeatures { buildConfig true }
+    flavorDimensions "surum"
+    productFlavors {
+        tam {
+            dimension "surum"
+            buildConfigField "boolean", "OTOMATIK", "true"
+        }
+        gizli {
+            dimension "surum"
+            applicationId "kisisel.notlar"
+            buildConfigField "boolean", "OTOMATIK", "false"
+        }
+    }
+    signingConfigs {
+        if (imzaDosyasi.exists()) {
+            kisisel {
+                storeFile rootProject.file(imza["dosya"])
+                storePassword imza["parola"]
+                keyAlias imza["ad"]
+                keyPassword imza["parola"]
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig imzaDosyasi.exists() ? signingConfigs.kisisel : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    testOptions.unitTests {
+        includeAndroidResources = true
+        all { maxParallelForks = 2 }
+    }
+}
+
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.robolectric:robolectric:4.14.1"
+}
