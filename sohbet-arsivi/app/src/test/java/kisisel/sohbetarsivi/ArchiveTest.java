@@ -179,6 +179,17 @@ public class ArchiveTest {
         assertFalse(m.get(1).outgoing);
     }
 
+    @Test public void newExportAfterDeletingTheChatKeepsTheOldMessages() throws Exception {
+        db.importChat("Ali", false, "Ben", export("12.10.2025 14:05 - Ali: eski 1\n12.10.2025 14:06 - Ben: eski 2\n"));
+        // Sohbet WhatsApp'tan silindi; yeni dosyada yalnızca yeni mesajlar var.
+        String fresh = "20.10.2025 09:00 - Ben: yeni 1\n20.10.2025 09:01 - Ali: yeni 2\n";
+        assertEquals(2, db.importChat("Ali", false, "Ben", export(fresh)));
+        assertEquals(0, db.importChat("Ali", false, "Ben", export(fresh)));
+        StringBuilder all = new StringBuilder();
+        for (Db.Item i : only()) all.append(i.body).append('|');
+        assertEquals("eski 1|eski 2|yeni 1|yeni 2|", all.toString());
+    }
+
     @Test public void exportDoesNotDuplicateNotifications() throws Exception {
         List<ExportParser.Line> l = export("12.10.2025 14:05 - Ayşe: Selam\n12.10.2025 14:06 - Ben: Hey\n");
         post(chat(null, l.get(0).minute + 33_000, "Ayşe", "Selam"), 1, T);
