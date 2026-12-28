@@ -1,0 +1,33 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.gerigetir.app"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.gerigetir.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    // İmza anahtarı depoda tutulmaz: GG_KEYSTORE ve GG_KEYSTORE_PASS ile verilir.
+    def ks = System.getenv("GG_KEYSTORE")
+    if (ks) {
+        signingConfigs { release {
+            storeFile file(ks)
+            storePassword System.getenv("GG_KEYSTORE_PASS")
+            keyAlias "gerigetir"
+            keyPassword System.getenv("GG_KEYSTORE_PASS")
+        } }
+    }
+    buildTypes { release {
+        minifyEnabled false
+        if (ks) signingConfig signingConfigs.release
+    } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies { implementation project(":core") }
