@@ -149,7 +149,13 @@ public class MainActivity extends Activity {
                         startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
                                 Uri.parse("package:" + getPackageName())));
                     } catch (ActivityNotFoundException e) {
-                        startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
+                        // Bazı telefonlarda uygulamaya özel ekran yok, genel listeyi dene
+                        try {
+                            startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
+                        } catch (ActivityNotFoundException e2) {
+                            waitingPermission = false;
+                            toast("Ayarlar > Uygulamalar > Geri Getir > İzinler > Dosyalar bölümünden izin ver");
+                        }
                     }
                 })
                 .setNegativeButton("Vazgeç", null)

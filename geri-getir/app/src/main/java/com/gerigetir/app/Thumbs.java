@@ -37,14 +37,23 @@ final class Thumbs {
         v.setTag(key);
         Bitmap hit = cache.get(key);
         v.setImageBitmap(hit);
+        if (broken.contains(key)) markBroken(v);
         if (hit != null || broken.contains(key)) return;
         pool.execute(() -> {
             if (!key.equals(v.getTag())) return; // hızlı kaydırıldı, artık gerekmiyor
             Bitmap b = it.isVideo() ? videoFrame(it) : decode(it, SIZE);
-            if (b == null) { broken.add(key); return; }
+            if (b == null) {
+                broken.add(key);
+                ui.post(() -> { if (key.equals(v.getTag())) markBroken(v); });
+                return;
+            }
             cache.put(key, b);
             ui.post(() -> { if (key.equals(v.getTag())) v.setImageBitmap(b); });
         });
+    }
+
+    private static void markBroken(ImageView v) {
+        v.setImageResource(android.R.drawable.ic_menu_report_image);
     }
 
     void shutdown() { pool.shutdownNow(); }
