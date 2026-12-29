@@ -1,0 +1,7 @@
+<resources>
+    <color name="zemin">#17191F</color>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/zemin</item>
+        <item name="android:colorAccent">#FFB300</item>
+    </style>
+</resources>

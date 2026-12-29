@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyun Hızlandırıcı</title>
+<meta name="description" content="Telefonda oynanan web oyunlarını 10 kata kadar hızlandıran Android uygulaması. Demoyu hemen dene.">
+<script src="motor/motor.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #17191f; color: #f3f1ea; font: 17px/1.55 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { margin: 0 0 8px; font-size: clamp(34px, 9vw, 56px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { margin: 48px 0 12px; font-size: 24px; }
+  p { margin: 0 0 16px; max-width: 60ch; }
+  .sonuk { color: #b9b7b0; }
+  #sahne { display: block; width: 100%; aspect-ratio: 16 / 8; margin-top: 28px; border-radius: 12px; background: #3a7d44; }
+  .bilgi { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .hizlar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  button, .indir { min-height: 48px; border: 0; border-radius: 8px; background: #2a2d36; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  button:hover { background: #373b46; }
+  button[aria-pressed=true], .indir { background: #ffb300; color: #17191f; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #ileri { width: 100%; margin-top: 6px; }
+  .indir { display: inline-flex; align-items: center; padding: 0 22px; text-decoration: none; }
+  li { margin-bottom: 8px; }
+  code { background: #2a2d36; padding: 2px 6px; border-radius: 5px; font-size: .9em; }
+  @media (max-width: 460px) { .hizlar { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Oyun Hızlandırıcı</h1>
+  <p class="sonuk">Poki, CrazyGames gibi sitelerdeki oyunları telefonda 10 kata kadar hızlandırır, bekleme sürelerini ileri sarar. Önce burada dene:</p>
+
+  <canvas id="sahne" width="1440" height="720" role="img" aria-label="Pistte tur atan hamamböceği"></canvas>
+  <div class="bilgi"><span id="tur">Tur: 0</span><span id="sandik"></span></div>
+  <div class="hizlar" id="hizlar"></div>
+  <button id="ileri">Sandığı 1 dakika ileri sar</button>
+
+  <h2>Android telefona kur</h2>
+  <p><a class="indir" href="oyun-hizlandirici.apk" download>Uygulamayı indir (APK)</a></p>
+  <ol>
+    <li>İndirilen dosyaya dokun. Telefon sorarsa bu kaynaktan yüklemeye izin ver.</li>
+    <li>Uygulamada oyunun adını yaz ya da bir oyun sitesine gir.</li>
+    <li>Oyun açılınca sağ üstteki <b>1x</b> düğmesine dokun, hızı seç.</li>
+  </ol>
+
+  <h2>Nerede çalışmaz?</h2>
+  <ul>
+    <li>Play Store’dan yüklenmiş oyunlarda. Android bir uygulamanın başka uygulamayı hızlandırmasına izin vermez.</li>
+    <li>Süreyi kendi sunucusunda tutan oyunlarda.</li>
+    <li>Çok oyunculu oyunlarda kullanma, hesabın kapatılabilir.</li>
+  </ul>
+  <p class="sonuk">Uygulama senden veri toplamaz. Açtığın oyun siteleri kendi kurallarına tabidir.</p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const komut = (k) => window.dispatchEvent(new CustomEvent('oyun-hizlandirici', { detail: JSON.stringify(k) }));
+
+  for (const hiz of [0.5, 1, 2, 3, 5, 10]) {
+    const b = document.createElement('button');
+    b.textContent = String(hiz).replace('.', ',') + 'x';
+    b.setAttribute('aria-pressed', hiz === 1);
+    b.onclick = () => {
+      komut({ hiz });
+      for (const d of $('hizlar').children) d.setAttribute('aria-pressed', d === b);
+    };
+    $('hizlar').append(b);
+  }
+  $('ileri').onclick = () => komut({ ileri: 60000 });
+
+  // Demo oyun: sıradan setInterval + requestAnimationFrame kodu, hızdan haberi yok.
+  const SANDIK_SN = 180;
+  let kalan = SANDIK_SN, acilan = 0;
+  function sandikYaz() {
+    const sure = `${Math.floor(kalan / 60)}:${String(kalan % 60).padStart(2, '0')}`;
+    $('sandik').textContent = `Sandık: ${sure}` + (acilan ? ` (${acilan} açıldı)` : '');
+  }
+  setInterval(() => {
+    if (--kalan <= 0) { acilan++; kalan = SANDIK_SN; }
+    sandikYaz();
+  }, 1000);
+  sandikYaz();
+
+  const c = $('sahne').getContext('2d');
+  const RX = 520, RY = 215;
+  let onceki = null, yol = 0;
+  function ciz(an) {
+    if (onceki !== null) yol += Math.min(an - onceki, 50) / 8000; // 1x'te bir tur 8 sn
+    onceki = an;
+    $('tur').textContent = `Tur: ${Math.floor(yol)}`;
+
+    c.fillStyle = '#3a7d44'; c.fillRect(0, 0, 1440, 720);
+    c.lineWidth = 170; c.strokeStyle = '#c98b52';
+    c.beginPath(); c.ellipse(720, 360, RX, RY, 0, 0, 7); c.stroke();
+    c.lineWidth = 6; c.strokeStyle = '#f3f1ea'; c.setLineDash([34, 30]);
+    c.beginPath(); c.ellipse(720, 360, RX, RY, 0, 0, 7); c.stroke(); c.setLineDash([]);
+    c.fillStyle = '#f3f1ea'; c.fillRect(712, 490, 16, 170);
+
+    const a = yol * Math.PI * 2 + Math.PI / 2;
+    c.save();
+    c.translate(720 + RX * Math.cos(a), 360 + RY * Math.sin(a));
+    c.rotate(Math.atan2(RY * Math.cos(a), -RX * Math.sin(a)));
+    c.strokeStyle = '#2b1408'; c.lineWidth = 7; c.lineCap = 'round';
+    const salla = Math.sin(yol * 300) * 14;
+    for (const y of [-1, 1]) for (let i = -1; i <= 1; i++) {
+      c.beginPath(); c.moveTo(i * 26, y * 20); c.lineTo(i * 34 + salla * (i % 2 ? 1 : -1) * y, y * 62); c.stroke();
+    }
+    for (const y of [-1, 1]) { c.beginPath(); c.moveTo(60, y * 8); c.quadraticCurveTo(100, y * 14, 122, y * 40); c.stroke(); }
+    c.fillStyle = '#6b3216'; c.beginPath(); c.ellipse(0, 0, 62, 32, 0, 0, 7); c.fill();
+    c.fillStyle = '#8f4a22'; c.beginPath(); c.ellipse(52, 0, 23, 23, 0, 0, 7); c.fill();
+    c.lineWidth = 4; c.beginPath(); c.moveTo(-60, 0); c.lineTo(30, 0); c.stroke();
+    c.fillStyle = '#fff'; for (const y of [-10, 10]) { c.beginPath(); c.arc(62, y, 6, 0, 7); c.fill(); }
+    c.restore();
+    requestAnimationFrame(ciz);
+  }
+  requestAnimationFrame(ciz);
+</script>
+</body>
+</html>

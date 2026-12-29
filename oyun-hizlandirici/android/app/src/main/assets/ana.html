@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyun Hızlandırıcı</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 40px; background: #17191f; color: #f3f1ea; font: 17px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0 80px 20px 0; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+  h2 { margin: 32px 0 10px; font-size: 19px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; min-width: 0; height: 52px; padding: 0 14px; border: 1px solid #4a4f5c; border-radius: 10px; background: #22252d; color: inherit; font: inherit; }
+  input::placeholder { color: #a9a79f; }
+  button { height: 52px; padding: 0 20px; border: 0; border-radius: 10px; background: #ffb300; color: #17191f; font: inherit; font-weight: 700; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  a { display: flex; align-items: center; min-height: 56px; padding: 0 16px; margin-bottom: 8px; border-radius: 10px; background: #2a2d36; color: inherit; font-weight: 600; text-decoration: none; }
+  p { margin: 0 0 10px; color: #c4c2ba; }
+</style>
+</head>
+<body>
+  <h1>Hangi oyunu açalım?</h1>
+  <form id="ara">
+    <input id="adres" type="text" inputmode="url" autocapitalize="off" autocomplete="off" aria-label="Oyun adı veya adresi" placeholder="Oyun adı veya adresi">
+    <button>Aç</button>
+  </form>
+
+  <h2>Oyun siteleri</h2>
+  <a href="https://poki.com/tr">Poki</a>
+  <a href="https://www.crazygames.com/tr/">CrazyGames</a>
+  <a href="https://itch.io/games/html5/platform-web">itch.io</a>
+
+  <h2>Nasıl kullanılır?</h2>
+  <p>Oyunu aç, sağ üstteki 1x düğmesine dokun, hızı seç. Düğme oyunun önünü kapatırsa parmağınla sürükle.</p>
+  <p>Çok oyunculu oyunlarda kullanma, hesabın kapanabilir.</p>
+<script>
+  document.getElementById('ara').onsubmit = (o) => {
+    o.preventDefault();
+    const yazi = document.getElementById('adres').value.trim();
+    if (!yazi) return;
+    if (/^https?:\/\//i.test(yazi)) location.href = yazi;
+    else if (/^[^\s]+\.[a-z]{2,}(\/\S*)?$/i.test(yazi)) location.href = 'https://' + yazi;
+    else location.href = 'https://www.google.com/search?q=' + encodeURIComponent(yazi + ' tarayıcıda oyna');
+  };
+</script>
+</body>
+</html>
